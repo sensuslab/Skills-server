@@ -28,10 +28,10 @@ describe('MemoryManager - Auto-Load Functionality', () => {
     await fs.mkdir(memoriesDir, { recursive: true });
 
     // Save original portfolio dir
-    originalPortfolioDir = process.env.DOLLHOUSE_PORTFOLIO_DIR;
+    originalPortfolioDir = process.env.SENSUS_PORTFOLIO_DIR;
 
     // Set test directory as portfolio dir
-    process.env.DOLLHOUSE_PORTFOLIO_DIR = testDir;
+    process.env.SENSUS_PORTFOLIO_DIR = testDir;
 
     // Reset PortfolioManager singleton
     (PortfolioManager as any).instance = null;
@@ -40,9 +40,9 @@ describe('MemoryManager - Auto-Load Functionality', () => {
   afterAll(async () => {
     // Restore original portfolio dir
     if (originalPortfolioDir) {
-      process.env.DOLLHOUSE_PORTFOLIO_DIR = originalPortfolioDir;
+      process.env.SENSUS_PORTFOLIO_DIR = originalPortfolioDir;
     } else {
-      delete process.env.DOLLHOUSE_PORTFOLIO_DIR;
+      delete process.env.SENSUS_PORTFOLIO_DIR;
     }
 
     // Reset PortfolioManager singleton
@@ -109,7 +109,7 @@ This memory should not auto-load.
       const autoLoadContent = `---
 name: baseline-knowledge
 type: memory
-description: Baseline knowledge for DollhouseMCP
+description: Baseline knowledge for SensusSkillsLab
 version: 1.0.0
 autoLoad: true
 priority: 1
@@ -452,7 +452,7 @@ This is a custom version that should not be overwritten.
       // ENHANCED: Verify seed has substantial content (Issue #1442)
       const entries = seedMemory!.getAllEntries();
       expect(entries.length).toBeGreaterThan(0);
-      expect(entries[0].content).toContain('DollhouseMCP');
+      expect(entries[0].content).toContain('SensusSkillsLab');
       expect(entries[0].content.length).toBeGreaterThan(100);
     });
   });

@@ -1,6 +1,6 @@
 #!/bin/bash
 
-# Claude MCP Test Environment - Test script for Claude Code + DollhouseMCP Docker container
+# Claude MCP Test Environment - Test script for Claude Code + SensusSkillsLab Docker container
 # This script builds and tests the integrated environment
 
 set -e
@@ -28,7 +28,7 @@ DOCKERFILE="docker/test-configs/Dockerfile.claude-testing"
 DOCKERIGNORE="docker/test-configs/.dockerignore.claude-testing"
 
 echo -e "${BLUE}╔════════════════════════════════════════════════════════════════╗${NC}"
-echo -e "${BLUE}║     Claude Code + DollhouseMCP Docker Testing Environment       ║${NC}"
+echo -e "${BLUE}║     Claude Code + SensusSkillsLab Docker Testing Environment       ║${NC}"
 echo -e "${BLUE}╚════════════════════════════════════════════════════════════════╝${NC}"
 echo ""
 
@@ -84,9 +84,9 @@ run_tests() {
     echo ""
     
     # Test 2: MCP server test
-    echo -e "${BLUE}Test 2: DollhouseMCP server test${NC}"
+    echo -e "${BLUE}Test 2: SensusSkillsLab server test${NC}"
     if docker run --rm "$IMAGE_NAME" test-mcp > /tmp/test2.log 2>&1; then
-        if grep -q "DollhouseMCP" /tmp/test2.log || grep -q "Starting" /tmp/test2.log; then
+        if grep -q "SensusSkillsLab" /tmp/test2.log || grep -q "Starting" /tmp/test2.log; then
             echo -e "${GREEN}✅ MCP server responds${NC}"
         else
             echo -e "${YELLOW}⚠️  MCP server ran but output unclear${NC}"
@@ -100,7 +100,7 @@ run_tests() {
     echo -e "${BLUE}Test 3: Configuration check${NC}"
     if docker run --rm "$IMAGE_NAME" bash -c "cat /root/.config/claude-code/config.json" > /tmp/test3.log 2>&1; then
         if grep -q "dollhousemcp" /tmp/test3.log; then
-            echo -e "${GREEN}✅ Claude Code configured to use DollhouseMCP${NC}"
+            echo -e "${GREEN}✅ Claude Code configured to use SensusSkillsLab${NC}"
             echo "Configuration:"
             cat /tmp/test3.log | head -10
         else
@@ -129,7 +129,7 @@ run_with_api() {
         return 1
     fi
     
-    echo -e "${YELLOW}🤖 Running Claude Code with DollhouseMCP...${NC}"
+    echo -e "${YELLOW}🤖 Running Claude Code with SensusSkillsLab...${NC}"
     docker run -it --rm \
         -e ANTHROPIC_API_KEY="$ANTHROPIC_API_KEY" \
         "$IMAGE_NAME" claude-code

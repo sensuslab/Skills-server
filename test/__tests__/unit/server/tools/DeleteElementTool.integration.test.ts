@@ -6,12 +6,12 @@
 import { describe, it, expect, beforeEach, afterEach } from '@jest/globals';
 import * as fs from 'fs/promises';
 import * as path from 'path';
-import { DollhouseMCPServer } from '../../../../../src/index.js';
+import { SensusSkillsLabServer } from '../../../../../src/index.js';
 import { PortfolioManager } from '../../../../../src/portfolio/PortfolioManager.js';
 import { ElementType } from '../../../../../src/portfolio/types.js';
 
 describe('Delete Element Tool Integration', () => {
-  let server: DollhouseMCPServer;
+  let server: SensusSkillsLabServer;
   let portfolioManager: PortfolioManager;
   let testDir: string;
   
@@ -20,7 +20,7 @@ describe('Delete Element Tool Integration', () => {
     testDir = path.join(process.cwd(), 'test-delete-element-' + Date.now());
     
     // Set test portfolio directory
-    process.env.DOLLHOUSE_PORTFOLIO_DIR = testDir;
+    process.env.SENSUS_PORTFOLIO_DIR = testDir;
     
     // Create directory structure
     await fs.mkdir(testDir, { recursive: true });
@@ -34,7 +34,7 @@ describe('Delete Element Tool Integration', () => {
     portfolioManager = PortfolioManager.getInstance();
     
     // Initialize server
-    server = new DollhouseMCPServer();
+    server = new SensusSkillsLabServer();
     
     // Create test elements
     await createTestSkill('sample-skill');
@@ -45,7 +45,7 @@ describe('Delete Element Tool Integration', () => {
   afterEach(async () => {
     // Clean up test directory
     await fs.rm(testDir, { recursive: true, force: true });
-    delete process.env.DOLLHOUSE_PORTFOLIO_DIR;
+    delete process.env.SENSUS_PORTFOLIO_DIR;
     
     // Clear the singleton instance for next test
     (PortfolioManager as any).instance = undefined;

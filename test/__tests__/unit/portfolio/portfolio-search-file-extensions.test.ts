@@ -25,7 +25,7 @@ describe('Portfolio Search File Extension Display (Issue #1213)', () => {
   beforeEach(async () => {
     // Create a unique test portfolio directory
     testPortfolioDir = path.join(homedir(), '.dollhouse', 'portfolio-test-' + Date.now());
-    process.env.DOLLHOUSE_PORTFOLIO_DIR = testPortfolioDir;
+    process.env.SENSUS_PORTFOLIO_DIR = testPortfolioDir;
 
     // Initialize portfolio manager and index manager
     portfolioManager = PortfolioManager.getInstance({ baseDir: testPortfolioDir });
@@ -43,7 +43,7 @@ describe('Portfolio Search File Extension Display (Issue #1213)', () => {
       // and doesn't affect test results. Log for debugging purposes.
       console.debug('Test cleanup warning:', error instanceof Error ? error.message : String(error));
     }
-    delete process.env.DOLLHOUSE_PORTFOLIO_DIR;
+    delete process.env.SENSUS_PORTFOLIO_DIR;
 
     // Reset singleton
     (PortfolioManager as any).instance = null;

@@ -132,8 +132,8 @@ async function testClientIdConfiguration() {
   const sources = [
     {
       name: 'Environment Variable',
-      value: process.env.DOLLHOUSE_GITHUB_CLIENT_ID,
-      path: 'DOLLHOUSE_GITHUB_CLIENT_ID'
+      value: process.env.SENSUS_GITHUB_CLIENT_ID,
+      path: 'SENSUS_GITHUB_CLIENT_ID'
     }
   ];
   

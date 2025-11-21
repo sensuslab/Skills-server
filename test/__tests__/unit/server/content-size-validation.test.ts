@@ -1,12 +1,12 @@
 import { describe, it, expect, beforeEach, afterEach } from '@jest/globals';
-import { DollhouseMCPServer } from '../../../../src/index.js';
+import { SensusSkillsLabServer } from '../../../../src/index.js';
 import { SECURITY_LIMITS } from '../../../../src/security/constants.js';
 import path from 'path';
 import fs from 'fs/promises';
 import os from 'os';
 
 describe('Content Size Validation', () => {
-  let server: DollhouseMCPServer;
+  let server: SensusSkillsLabServer;
   let testDir: string;
 
   beforeEach(async () => {
@@ -15,7 +15,7 @@ describe('Content Size Validation', () => {
     await fs.mkdir(testDir, { recursive: true });
     
     // Initialize server with test directory
-    server = new DollhouseMCPServer();
+    server = new SensusSkillsLabServer();
     (server as any).personasDir = testDir;
     (server as any).portfolioDir = testDir;
   });

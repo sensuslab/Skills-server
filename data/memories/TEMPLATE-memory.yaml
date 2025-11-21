@@ -1,0 +1,162 @@
+# MEMORY TEMPLATE
+# Copy this file and customize it to create your own memory
+# Memories store persistent information across AI conversations
+# NOTE: Memories use YAML format (not Markdown with frontmatter)
+
+name: "Your Memory Name"
+description: "A clear description of what information this memory stores"
+type: "memory"
+version: "1.0.0"
+author: "Your Name or Organization"
+created: "YYYY-MM-DD"
+category: "general"  # Options: personal, project, learning, context, reference, etc.
+tags:
+  - tag1
+  - tag2
+  - tag3
+  - memory
+
+# Memory-specific metadata
+autoLoad: false  # Whether to automatically load this memory at session start
+priority: 5  # Loading priority (1-10, higher loads first)
+retention: "permanent"  # permanent, session, 30days, 90days, 1year
+privacy_level: "private"  # private, shared, public
+
+# Search and retrieval settings
+searchable: true
+indexing:
+  - keywords
+  - dates
+  - entities
+  - topics
+
+# Content structure - customize based on your needs
+content:
+  # Basic information section
+  overview: |
+    [Provide a high-level overview of what this memory contains]
+    Multiple lines are supported.
+    Use YAML multi-line format with |
+
+  # Structured data
+  key_facts:
+    - fact: "First important fact"
+      date: "YYYY-MM-DD"
+      source: "Where this came from"
+      confidence: 0.95
+
+    - fact: "Second important fact"
+      date: "YYYY-MM-DD"
+      source: "Where this came from"
+      confidence: 0.90
+
+  # Nested structure example
+  project_context:
+    name: "Project Name"
+    status: "active"  # active, completed, archived
+    start_date: "YYYY-MM-DD"
+    key_objectives:
+      - "Objective 1"
+      - "Objective 2"
+      - "Objective 3"
+
+    stakeholders:
+      - name: "Person 1"
+        role: "Role"
+        contact: "contact@example.com"
+
+      - name: "Person 2"
+        role: "Role"
+        contact: "contact@example.com"
+
+  # Timeline of events
+  timeline:
+    - date: "YYYY-MM-DD"
+      event: "Event description"
+      significance: "Why this matters"
+
+    - date: "YYYY-MM-DD"
+      event: "Event description"
+      significance: "Why this matters"
+
+  # Learning progress tracking example
+  learning_progress:
+    topic: "What is being learned"
+    current_level: "beginner"  # beginner, intermediate, advanced, expert
+    goals:
+      - "Learning goal 1"
+      - "Learning goal 2"
+
+    completed_milestones:
+      - milestone: "Milestone 1"
+        date: "YYYY-MM-DD"
+        notes: "Additional notes"
+
+    next_steps:
+      - "Next step 1"
+      - "Next step 2"
+
+  # Reference information
+  references:
+    - title: "Reference 1"
+      type: "documentation"  # documentation, article, book, video, etc.
+      url: "https://example.com"
+      summary: "Brief summary"
+      relevance: "Why this is important"
+
+    - title: "Reference 2"
+      type: "article"
+      url: "https://example.com"
+      summary: "Brief summary"
+      relevance: "Why this is important"
+
+  # Preferences and settings
+  preferences:
+    preferred_approach: "Description of preferred methods"
+    avoid: "Things to avoid"
+    priority_order:
+      - "Priority 1"
+      - "Priority 2"
+      - "Priority 3"
+
+  # Custom sections - add as needed
+  custom_section:
+    field1: "value1"
+    field2: "value2"
+    nested_data:
+      - item: "Item 1"
+        details: "Details about item 1"
+      - item: "Item 2"
+        details: "Details about item 2"
+
+# Relationships to other elements
+related_elements:
+  personas:
+    - "persona-name"
+  skills:
+    - "skill-name"
+  agents:
+    - "agent-name"
+
+# Update tracking
+updates:
+  last_modified: "YYYY-MM-DD"
+  last_accessed: "YYYY-MM-DD"
+  update_count: 0
+  change_log:
+    - date: "YYYY-MM-DD"
+      change: "Description of what changed"
+      reason: "Why the change was made"
+
+# Usage notes
+usage_notes: |
+  [Add any notes about how to use this memory effectively]
+  [Include tips for querying or updating this memory]
+  [Mention any specific patterns or conventions used]
+
+# Example queries that work well with this memory
+example_queries:
+  - "What is [specific information]?"
+  - "When did [specific event] happen?"
+  - "Who is responsible for [specific area]?"
+  - "What are the next steps for [specific topic]?"

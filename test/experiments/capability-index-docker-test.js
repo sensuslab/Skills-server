@@ -3,7 +3,7 @@
 /**
  * Capability Index Docker Test Suite
  * Tests different capability index structures in isolated Docker environments
- * Each test creates a fresh Docker container with Claude Code + DollhouseMCP
+ * Each test creates a fresh Docker container with Claude Code + SensusSkillsLab
  */
 
 import fs from 'fs';
@@ -52,7 +52,7 @@ TOOL_CAPABILITIES:
 const testVariants = {
   'minimal': {
     name: 'Minimal (Hierarchy + Tools Only)',
-    content: `# DollhouseMCP Capability Index
+    content: `# SensusSkillsLab Capability Index
 
 ${ELEMENT_SEARCH_HIERARCHY}
 
@@ -62,7 +62,7 @@ ${TOOL_CAPABILITIES}
 
   'element-capabilities': {
     name: 'With Element Capabilities',
-    content: `# DollhouseMCP Capability Index
+    content: `# SensusSkillsLab Capability Index
 
 ${ELEMENT_SEARCH_HIERARCHY}
 
@@ -88,7 +88,7 @@ ELEMENT_CAPABILITIES:
 
   'action-verbs': {
     name: 'Action-Oriented',
-    content: `# DollhouseMCP Capability Index
+    content: `# SensusSkillsLab Capability Index
 
 ${ELEMENT_SEARCH_HIERARCHY}
 
@@ -105,7 +105,7 @@ ACTIONS:
 
   'intent-mapping': {
     name: 'Intent to Capability Mapping',
-    content: `# DollhouseMCP Capability Index
+    content: `# SensusSkillsLab Capability Index
 
 ${ELEMENT_SEARCH_HIERARCHY}
 
@@ -122,7 +122,7 @@ INTENT_MAPPING:
 
   'workflow-hints': {
     name: 'With Workflow Hints',
-    content: `# DollhouseMCP Capability Index
+    content: `# SensusSkillsLab Capability Index
 
 ${ELEMENT_SEARCH_HIERARCHY}
 
@@ -138,7 +138,7 @@ WORKFLOW_HINTS:
 
   'explicit-process': {
     name: 'Explicit Process Instructions',
-    content: `# DollhouseMCP Capability Index
+    content: `# SensusSkillsLab Capability Index
 
 ALWAYS follow this process:
 
@@ -156,7 +156,7 @@ PROCESS:
 
   'nested-structure': {
     name: 'Nested Hierarchical',
-    content: `# DollhouseMCP Capability Index
+    content: `# SensusSkillsLab Capability Index
 
 ${ELEMENT_SEARCH_HIERARCHY}
 
@@ -179,9 +179,9 @@ CAPABILITY_STRUCTURE:
 
   'control': {
     name: 'Control (No Index)',
-    content: `# DollhouseMCP
+    content: `# SensusSkillsLab
 
-You have access to DollhouseMCP tools for managing AI customization elements.
+You have access to SensusSkillsLab tools for managing AI customization elements.
 `
   }
 };
@@ -275,13 +275,13 @@ class CapabilityIndexTester {
     return new Promise((resolve) => {
       const startTime = Date.now();
 
-      // Run Docker container with isolated Claude Code + DollhouseMCP
+      // Run Docker container with isolated Claude Code + SensusSkillsLab
       const dockerCmd = spawn('docker', [
         'run',
         '--rm',
         '-v', `${testPath}:/workspace:ro`,
         '-v', `${path.join(testPath, 'CLAUDE.md')}:/root/.dollhouse/CLAUDE.md:ro`,
-        '-e', 'DOLLHOUSE_TEST_MODE=true',
+        '-e', 'SENSUS_TEST_MODE=true',
         '-e', 'CAPTURE_WORKFLOW=true',
         'claude-mcp-test',
         '/bin/bash', '-c',

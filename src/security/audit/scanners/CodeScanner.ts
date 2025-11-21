@@ -39,8 +39,8 @@ export class CodeScanner implements SecurityScanner {
         case 'CWE-Top-25':
           this.rules.push(...ruleLoader.getCWERules());
           break;
-        case 'DollhouseMCP-Security':
-          this.rules.push(...ruleLoader.getDollhouseMCPRules());
+        case 'SensusSkillsLab-Security':
+          this.rules.push(...ruleLoader.getSensusSkillsLabRules());
           break;
         default:
           // Custom rule sets can be added here

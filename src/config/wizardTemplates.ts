@@ -72,7 +72,7 @@ export const defaultWizardTemplates: WizardTemplates = {
     
     displayPreferences: {
       title: '🎨 Step 4: Display Preferences',
-      description: 'Customize how DollhouseMCP shows information.',
+      description: 'Customize how SensusSkillsLab shows information.',
       instructions: [
         'To show active persona: Say "Show persona indicators"',
         'To keep minimal: Say "Use minimal display"',

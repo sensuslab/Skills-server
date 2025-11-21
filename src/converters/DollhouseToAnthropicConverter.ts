@@ -1,24 +1,24 @@
 /**
- * DollhouseToAnthropicConverter - Converts single-file DollhouseMCP skills to multi-file Anthropic Skills
+ * DollhouseToAnthropicConverter - Converts single-file SensusSkillsLab skills to multi-file Anthropic Skills
  *
  * Based on the exact algorithm documented in:
  * business/documents/legal/evidence/anthropic-skills-decomposition-analysis.md (lines 108-163)
  *
  * Implements the mechanical transformation:
- * DollhouseMCP Skill (single .md file) → Anthropic Skill (directory with separated components)
+ * SensusSkillsLab Skill (single .md file) → Anthropic Skill (directory with separated components)
  *
  * SECURITY MODEL:
  * - This is a FORMAT TRANSFORMER, not a security boundary
  * - Preserves content fidelity - no modification, sanitization, or validation
  * - YAML parsing uses CORE_SCHEMA to prevent deserialization attacks only
  * - Security validation happens at SkillManager.load() time, not conversion time
- * - Input skills should already be validated (they're from DollhouseMCP system)
+ * - Input skills should already be validated (they're from SensusSkillsLab system)
  */
 
 import * as fs from 'node:fs';
 import * as path from 'node:path';
 import * as yaml from 'js-yaml';
-import { SchemaMapper, type DollhouseMCPSkillMetadata, type AnthropicSkillMetadata } from './SchemaMapper.js';
+import { SchemaMapper, type SensusSkillsLabSkillMetadata, type AnthropicSkillMetadata } from './SchemaMapper.js';
 import { ContentExtractor, type ExtractedSection } from './ContentExtractor.js';
 
 export interface AnthropicSkillStructure {
@@ -41,7 +41,7 @@ export class DollhouseToAnthropicConverter {
     }
 
     /**
-     * Convert a DollhouseMCP skill (.md file) to Anthropic Skill format (directory structure)
+     * Convert a SensusSkillsLab skill (.md file) to Anthropic Skill format (directory structure)
      *
      * EXACT ALGORITHM from evidence/anthropic-skills-decomposition-analysis.md:
      * 1. Extract YAML frontmatter
@@ -133,7 +133,7 @@ export class DollhouseToAnthropicConverter {
             result['LICENSE.txt'] = this.createLicenseFile(metadata.license, metadata.author);
         }
 
-        // Always preserve full DollhouseMCP metadata for perfect roundtrip
+        // Always preserve full SensusSkillsLab metadata for perfect roundtrip
         result['metadata/'] = {
             'dollhouse.yaml': yaml.dump(metadata)
         };
@@ -188,7 +188,7 @@ export class DollhouseToAnthropicConverter {
         for (const [filename, content] of Object.entries(structure['scripts/'])) {
             fs.writeFileSync(path.join(scriptsDir, filename), content);
             // SECURITY (SonarCloud S2612): Do NOT auto-chmod scripts executable
-            // - Scripts from DollhouseMCP are markdown code blocks, not executable files
+            // - Scripts from SensusSkillsLab are markdown code blocks, not executable files
             // - Format transformer shouldn't make security decisions (chmod = security decision)
             // - Principle of least privilege: user can chmod if needed
             // - Prevents automatic execution of potentially malicious converted scripts
@@ -218,7 +218,7 @@ export class DollhouseToAnthropicConverter {
      * Extract YAML frontmatter from markdown
      */
     private extractYAMLFrontmatter(content: string): {
-        metadata: DollhouseMCPSkillMetadata;
+        metadata: SensusSkillsLabSkillMetadata;
         bodyContent: string;
     } {
         const yamlMatch = /^---\n([\s\S]*?)\n---\n([\s\S]*)$/.exec(content);
@@ -228,7 +228,7 @@ export class DollhouseToAnthropicConverter {
         }
 
         // FIX (DMCP-SEC-005): Use CORE_SCHEMA to prevent YAML deserialization attacks
-        const metadata = yaml.load(yamlMatch[1], { schema: yaml.CORE_SCHEMA }) as DollhouseMCPSkillMetadata;
+        const metadata = yaml.load(yamlMatch[1], { schema: yaml.CORE_SCHEMA }) as SensusSkillsLabSkillMetadata;
         const bodyContent = yamlMatch[2];
 
         return { metadata, bodyContent };

@@ -19,12 +19,12 @@ NC='\033[0m' # No Color
 # Configuration
 PORTFOLIO_DIR="$HOME/.dollhouse/portfolio/skills"
 SKILL_NAME="roundtrip-test-skill.md"
-COLLECTION_URL="https://raw.githubusercontent.com/DollhouseMCP/collection/main/library/skills/roundtrip-test-skill.md"
+COLLECTION_URL="https://raw.githubusercontent.com/SensusSkillsLab/collection/main/library/skills/roundtrip-test-skill.md"
 TIMESTAMP=$(date +"%Y-%m-%d %H:%M:%S")
 TEST_ID=$(date +"%s")
 
 echo -e "${BLUE}╔════════════════════════════════════════════════════════════════╗${NC}"
-echo -e "${BLUE}║           🔄 DollhouseMCP Roundtrip Workflow Test              ║${NC}"
+echo -e "${BLUE}║           🔄 SensusSkillsLab Roundtrip Workflow Test              ║${NC}"
 echo -e "${BLUE}╚════════════════════════════════════════════════════════════════╝${NC}"
 echo ""
 
@@ -122,11 +122,11 @@ echo ""
 echo -e "${GREEN}3. Test submission WITH auto-submit:${NC}"
 echo "   configure_collection_submission autoSubmit: true"
 echo "   submit_content \"Roundtrip Test Skill\""
-echo "   (Should create issue in DollhouseMCP/collection)"
+echo "   (Should create issue in SensusSkillsLab/collection)"
 echo ""
 echo -e "${GREEN}4. Verify results:${NC}"
 echo "   - Portfolio: https://github.com/\${YOUR_USERNAME}/dollhouse-portfolio"
-echo "   - Collection: https://github.com/DollhouseMCP/collection/issues"
+echo "   - Collection: https://github.com/SensusSkillsLab/collection/issues"
 echo ""
 
 # Step 6: Create verification script

@@ -1,14 +1,30 @@
                     GNU AFFERO GENERAL PUBLIC LICENSE
                        Version 3, 19 November 2007
 
-Copyright (C) 2024 Mick Darling <mick@mickdarling.com>
-
 ================================================================================
-⚠️  IMPORTANT: This software is licensed under AGPL-3.0-or-later WITH
-    ADDITIONAL TERMS pursuant to Section 7. All terms are binding and
-    must be complied with together.
-    
-    See LICENSE-ADDITIONAL-TERMS.md for complete terms.
+SENSUSSKILLSLAB - Derived from DollhouseMCP
+
+Original Copyright (C) 2024 Mick Darling <mick@mickdarling.com>
+Modified Work Copyright (C) 2025 Sensus Organization
+
+This project (SensusSkillsLab) is a derivative work of DollhouseMCP,
+originally created by Mick Darling and contributors.
+
+Original Project: https://github.com/DollhouseMCP/mcp-server
+Original Authors: Mick Darling, Jeet Singh, and contributors
+
+This derivative work maintains the AGPL-3.0-or-later license in accordance
+with the original project's licensing terms. All modifications and
+redistributions must comply with AGPL-3.0-or-later requirements and provide
+proper attribution to the original DollhouseMCP project.
+
+Key Changes in This Derivative:
+- Rebranded as SensusSkillsLab
+- Removed bundled example elements (personas, skills, agents, etc.)
+- Provided comprehensive template files for element creation
+- Updated documentation to reflect framework nature
+- Maintained all core server functionality
+
 ================================================================================
 
                             Preamble

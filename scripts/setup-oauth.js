@@ -1,10 +1,10 @@
 #!/usr/bin/env node
 
 /**
- * Standalone OAuth Setup Script for DollhouseMCP
+ * Standalone OAuth Setup Script for SensusSkillsLab
  * 
  * This script provides an interactive wizard to configure GitHub OAuth
- * for the DollhouseMCP server without needing the MCP server running.
+ * for the SensusSkillsLab server without needing the MCP server running.
  * 
  * Usage: node scripts/setup-oauth.js
  */
@@ -84,9 +84,9 @@ class OAuthSetup {
   // Display welcome message
   showWelcome() {
     console.log('\n' + colors.bright + colors.cyan + '╔══════════════════════════════════════════════════════════════╗' + colors.reset);
-    console.log(colors.bright + colors.cyan + '║           DollhouseMCP OAuth Configuration Setup             ║' + colors.reset);
+    console.log(colors.bright + colors.cyan + '║           SensusSkillsLab OAuth Configuration Setup             ║' + colors.reset);
     console.log(colors.bright + colors.cyan + '╚══════════════════════════════════════════════════════════════╝' + colors.reset);
-    console.log('\nThis wizard will help you configure GitHub OAuth for DollhouseMCP.\n');
+    console.log('\nThis wizard will help you configure GitHub OAuth for SensusSkillsLab.\n');
   }
 
   // Display instructions for creating GitHub OAuth app
@@ -96,8 +96,8 @@ class OAuthSetup {
     console.log('   ' + colors.cyan + 'https://github.com/settings/developers' + colors.reset);
     
     console.log('\n2. Click "New OAuth App" and fill in:');
-    console.log('   • ' + colors.bright + 'Application name:' + colors.reset + ' DollhouseMCP');
-    console.log('   • ' + colors.bright + 'Homepage URL:' + colors.reset + ' https://github.com/DollhouseMCP/mcp-server');
+    console.log('   • ' + colors.bright + 'Application name:' + colors.reset + ' SensusSkillsLab');
+    console.log('   • ' + colors.bright + 'Homepage URL:' + colors.reset + ' https://github.com/SensusSkillsLab/mcp-server');
     console.log('   • ' + colors.bright + 'Authorization callback URL:' + colors.reset + ' http://localhost:3000/callback');
     console.log('   • ' + colors.bright + 'Description:' + colors.reset + ' (optional)');
     
@@ -216,8 +216,8 @@ class OAuthSetup {
       console.log('\nYou can now:');
       console.log('1. Use ' + colors.cyan + 'setup_github_auth' + colors.reset + ' in Claude Desktop to authenticate');
       console.log('2. Or set the environment variable:');
-      console.log('   ' + colors.cyan + `export DOLLHOUSE_GITHUB_CLIENT_ID="<your_client_id>"` + colors.reset);
-      console.log('\n' + colors.magenta + 'Happy coding with DollhouseMCP! 🎭' + colors.reset + '\n');
+      console.log('   ' + colors.cyan + `export SENSUS_GITHUB_CLIENT_ID="<your_client_id>"` + colors.reset);
+      console.log('\n' + colors.magenta + 'Happy coding with SensusSkillsLab! 🎭' + colors.reset + '\n');
       
     } catch (error) {
       console.log(colors.red + '\n❌ Failed to save configuration:' + colors.reset, error.message);

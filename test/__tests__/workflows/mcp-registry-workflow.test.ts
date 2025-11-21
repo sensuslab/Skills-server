@@ -222,8 +222,8 @@ describe('MCP Registry Workflow Configuration', () => {
       expect(serverJson.packages.length).toBeGreaterThan(0);
     });
 
-    test('should use correct namespace casing (DollhouseMCP)', () => {
-      expect(serverJson.name).toMatch(/DollhouseMCP/);
+    test('should use correct namespace casing (SensusSkillsLab)', () => {
+      expect(serverJson.name).toMatch(/SensusSkillsLab/);
     });
 
     test('packages should have required fields', () => {

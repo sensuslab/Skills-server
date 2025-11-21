@@ -10,7 +10,7 @@ export function getConfigToolsV2(server: IToolHandler): Array<{ tool: ToolDefini
     {
       tool: {
         name: "dollhouse_config",
-        description: "Manage DollhouseMCP configuration settings. Replaces set_user_identity, get_user_identity, and clear_user_identity tools.",
+        description: "Manage SensusSkillsLab configuration settings. Replaces set_user_identity, get_user_identity, and clear_user_identity tools.",
         inputSchema: {
           type: "object",
           properties: {

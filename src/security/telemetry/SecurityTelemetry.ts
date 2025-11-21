@@ -1,5 +1,5 @@
 /**
- * Security Telemetry for DollhouseMCP
+ * Security Telemetry for SensusSkillsLab
  *
  * Tracks and aggregates security metrics for blocked attacks,
  * providing insights into threat patterns and system defense effectiveness.

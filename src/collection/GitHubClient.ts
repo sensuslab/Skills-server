@@ -52,7 +52,7 @@ export class GitHubClient {
       // Add GitHub token if available for higher rate limits
       const headers: Record<string, string> = {
         'Accept': 'application/vnd.github.v3+json',
-        'User-Agent': 'DollhouseMCP/1.0'
+        'User-Agent': 'SensusSkillsLab/1.0'
       };
       
       // Use TokenManager for secure token handling

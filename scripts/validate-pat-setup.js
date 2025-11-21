@@ -23,7 +23,7 @@ import {
 } from './utils/github-auth.js';
 import fs from 'fs/promises';
 
-// Required scopes for full DollhouseMCP functionality
+// Required scopes for full SensusSkillsLab functionality
 const REQUIRED_SCOPES = [
   { scope: 'repo', description: 'Full repository access (read/write)' },
   { scope: 'read:user', description: 'Read user profile information' },
@@ -70,7 +70,7 @@ function printInstructions() {
   console.log('   https://github.com/settings/tokens');
   console.log('');
   console.log('2. 🔧 Click "Generate new token (classic)"');
-  console.log('   - Give it a descriptive name like "DollhouseMCP Testing"');
+  console.log('   - Give it a descriptive name like "SensusSkillsLab Testing"');
   console.log('   - Set expiration (recommend 90 days for testing)');
   console.log('');
   console.log('3. ✅ Select these required scopes:');
@@ -289,7 +289,7 @@ function generateSummary(results) {
     console.log('');
     console.log('What you can do now:');
     console.log('  ✅ Run automated tests with full GitHub API access');
-    console.log('  ✅ Use all DollhouseMCP GitHub integration features');
+    console.log('  ✅ Use all SensusSkillsLab GitHub integration features');
     console.log('  ✅ Submit personas to collections');
     console.log('  ✅ Browse and install elements from GitHub');
     console.log('');

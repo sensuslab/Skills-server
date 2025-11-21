@@ -10,7 +10,7 @@
  *
  * ARCHITECTURE:
  * - Uses AES-256-GCM for authenticated encryption
- * - Derives keys from DOLLHOUSE_ENCRYPTION_SECRET via PBKDF2
+ * - Derives keys from SENSUS_ENCRYPTION_SECRET via PBKDF2
  * - Generates unique IV for each encryption operation
  * - Provides GCM authentication tags for integrity verification
  *
@@ -66,11 +66,11 @@ export interface EncryptionConfig {
  */
 const DEFAULT_CONFIG: EncryptionConfig = {
   enabled: process.env.NODE_ENV === 'production',
-  secret: process.env.DOLLHOUSE_ENCRYPTION_SECRET,
+  secret: process.env.SENSUS_ENCRYPTION_SECRET,
   iterations: 100000,
   // SECURITY FIX: Configurable salt to prevent rainbow table attacks
   // Falls back to default only if not configured
-  salt: process.env.DOLLHOUSE_ENCRYPTION_SALT || 'dollhouse-pattern-encryption-v1',
+  salt: process.env.SENSUS_ENCRYPTION_SALT || 'dollhouse-pattern-encryption-v1',
 };
 
 /**
@@ -106,7 +106,7 @@ export class PatternEncryptor {
 
     if (!this.config.secret) {
       throw new Error(
-        'DOLLHOUSE_ENCRYPTION_SECRET environment variable is required when encryption is enabled'
+        'SENSUS_ENCRYPTION_SECRET environment variable is required when encryption is enabled'
       );
     }
 

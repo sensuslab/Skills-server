@@ -1,5 +1,5 @@
 /**
- * Shared QA Utilities for DollhouseMCP Testing
+ * Shared QA Utilities for SensusSkillsLab Testing
  * 
  * Common functions used across all QA testing scripts to eliminate
  * code duplication and ensure consistent behavior.

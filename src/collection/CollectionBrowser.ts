@@ -41,7 +41,7 @@ export class CollectionBrowser {
   private githubClient: GitHubClient;
   private collectionCache: CollectionCache;
   private indexManager: CollectionIndexManager;
-  private baseUrl = 'https://api.github.com/repos/DollhouseMCP/collection/contents';
+  private baseUrl = 'https://api.github.com/repos/SensusSkillsLab/collection/contents';
   
   constructor(githubClient: GitHubClient, collectionCache?: CollectionCache, indexManager?: CollectionIndexManager) {
     this.githubClient = githubClient;
@@ -205,8 +205,8 @@ export class CollectionBrowser {
       path: item.path,
       sha: item.sha,
       type: 'file',
-      url: `https://api.github.com/repos/DollhouseMCP/collection/contents/${item.path}`,
-      html_url: `https://github.com/DollhouseMCP/collection/blob/main/${item.path}`
+      url: `https://api.github.com/repos/SensusSkillsLab/collection/contents/${item.path}`,
+      html_url: `https://github.com/SensusSkillsLab/collection/blob/main/${item.path}`
     }));
   }
   
@@ -327,8 +327,8 @@ export class CollectionBrowser {
       path: item.path,
       sha: item.sha,
       type: 'file',
-      url: `https://api.github.com/repos/DollhouseMCP/collection/contents/${item.path}`,
-      html_url: `https://github.com/DollhouseMCP/collection/blob/main/${item.path}`
+      url: `https://api.github.com/repos/SensusSkillsLab/collection/contents/${item.path}`,
+      html_url: `https://github.com/SensusSkillsLab/collection/blob/main/${item.path}`
     }));
   }
   
@@ -336,7 +336,7 @@ export class CollectionBrowser {
    * Format collection browse results
    */
   formatBrowseResults(items: any[], categories: any[], section?: string, type?: string, personaIndicator: string = ''): string {
-    const textParts = [`${personaIndicator}🏪 **DollhouseMCP Collection**\n\n`];
+    const textParts = [`${personaIndicator}🏪 **SensusSkillsLab Collection**\n\n`];
     
     // Show top-level sections if no section specified
     if (!section && categories.length > 0) {

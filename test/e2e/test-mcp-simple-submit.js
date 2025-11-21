@@ -14,7 +14,7 @@ console.log('This is the REAL MCP tool, not GitHub API.\n');
 
 async function testMCPSubmit() {
   // Load the built server
-  const { DollhouseMCPServer } = await import('../../dist/index.js');
+  const { SensusSkillsLabServer } = await import('../../dist/index.js');
   
   // Set token
   process.env.GITHUB_TOKEN = process.env.TEST_GITHUB_TOKEN || process.env.GITHUB_TOKEN;
@@ -27,7 +27,7 @@ async function testMCPSubmit() {
   
   console.log('Token available:', process.env.GITHUB_TOKEN ? 'Yes' : 'No');
   
-  const server = new DollhouseMCPServer();
+  const server = new SensusSkillsLabServer();
   
   console.log('\n1️⃣ Testing submitContent (this is what submit_content MCP tool calls)...\n');
   

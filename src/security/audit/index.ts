@@ -1,6 +1,6 @@
 /**
  * Security Audit Module - Main exports
- * Provides automated security scanning for DollhouseMCP
+ * Provides automated security scanning for SensusSkillsLab
  */
 
 export { SecurityAuditor } from './SecurityAuditor.js';

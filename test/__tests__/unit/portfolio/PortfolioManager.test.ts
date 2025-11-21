@@ -11,14 +11,14 @@ import { PortfolioManager, ElementType } from '../../../../src/portfolio/Portfol
 describe('PortfolioManager', () => {
   let testDir: string;
   let portfolioManager: PortfolioManager;
-  const originalEnv = process.env.DOLLHOUSE_PORTFOLIO_DIR;
+  const originalEnv = process.env.SENSUS_PORTFOLIO_DIR;
   
   beforeEach(async () => {
     // Create a unique test directory path (but don't create it yet)
     testDir = path.join(tmpdir(), `portfolio-test-${Date.now()}-${Math.random().toString(36).slice(2)}`);
     
     // Clear environment variable
-    delete process.env.DOLLHOUSE_PORTFOLIO_DIR;
+    delete process.env.SENSUS_PORTFOLIO_DIR;
     
     // Reset singleton
     (PortfolioManager as any).instance = undefined;
@@ -28,9 +28,9 @@ describe('PortfolioManager', () => {
   afterEach(async () => {
     // Restore environment variable
     if (originalEnv) {
-      process.env.DOLLHOUSE_PORTFOLIO_DIR = originalEnv;
+      process.env.SENSUS_PORTFOLIO_DIR = originalEnv;
     } else {
-      delete process.env.DOLLHOUSE_PORTFOLIO_DIR;
+      delete process.env.SENSUS_PORTFOLIO_DIR;
     }
     
     // Clean up test directory
@@ -68,7 +68,7 @@ describe('PortfolioManager', () => {
       const envDir = path.join(testDir, 'env-portfolio');
       const configDir = path.join(testDir, 'config-portfolio');
       
-      process.env.DOLLHOUSE_PORTFOLIO_DIR = envDir;
+      process.env.SENSUS_PORTFOLIO_DIR = envDir;
       portfolioManager = PortfolioManager.getInstance({ baseDir: configDir });
       
       expect(portfolioManager.getBaseDir()).toBe(envDir);

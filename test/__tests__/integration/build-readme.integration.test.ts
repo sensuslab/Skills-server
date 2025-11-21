@@ -3,7 +3,7 @@
  * These tests actually execute the build script and verify real output
  * 
  * @fileoverview Integration tests for scripts/build-readme.js
- * @author DollhouseMCP Team
+ * @author SensusSkillsLab Team
  */
 
 import { describe, test, expect, beforeAll, afterAll, beforeEach } from '@jest/globals';
@@ -80,7 +80,7 @@ describe('README Builder Integration Tests', () => {
       
       // Verify successful execution
       expect(stderr).toBe('');
-      expect(stdout).toContain('DollhouseMCP README Builder');
+      expect(stdout).toContain('SensusSkillsLab README Builder');
       expect(stdout).toContain('Configuration loaded and validated');
       expect(stdout).toContain('Building npm README');
       expect(stdout).toContain('Build complete!');
@@ -95,7 +95,7 @@ describe('README Builder Integration Tests', () => {
       
       // Verify content of generated README
       const content = await fs.readFile(outputPath, 'utf-8');
-      expect(content).toContain('# DollhouseMCP');
+      expect(content).toContain('# SensusSkillsLab');
       expect(content).toContain('## 🚀 Quick Start');
       expect(content).toContain('npm install -g @dollhousemcp/mcp-server');
       
@@ -141,7 +141,7 @@ describe('README Builder Integration Tests', () => {
         const content = await fs.readFile(outputPath, 'utf-8');
         
         // Should contain the chunks that do exist
-        expect(content).toContain('# DollhouseMCP');
+        expect(content).toContain('# SensusSkillsLab');
         expect(content).toContain('Quick Start');
         
         // Clean up test output

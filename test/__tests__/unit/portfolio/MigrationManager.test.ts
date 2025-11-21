@@ -15,7 +15,7 @@ describe('MigrationManager', () => {
   let portfolioDir: string;
   let portfolioManager: PortfolioManager;
   let migrationManager: MigrationManager;
-  const originalEnv = process.env.DOLLHOUSE_PORTFOLIO_DIR;
+  const originalEnv = process.env.SENSUS_PORTFOLIO_DIR;
   
   beforeEach(async () => {
     // Create test directories
@@ -28,7 +28,7 @@ describe('MigrationManager', () => {
     portfolioDir = path.join(dollhouseDir, 'portfolio');
     
     // Clear environment and reset singleton
-    delete process.env.DOLLHOUSE_PORTFOLIO_DIR;
+    delete process.env.SENSUS_PORTFOLIO_DIR;
     (PortfolioManager as any).instance = undefined;
     
     // Create portfolio manager with test directory
@@ -45,9 +45,9 @@ describe('MigrationManager', () => {
   afterEach(async () => {
     // Restore environment
     if (originalEnv) {
-      process.env.DOLLHOUSE_PORTFOLIO_DIR = originalEnv;
+      process.env.SENSUS_PORTFOLIO_DIR = originalEnv;
     } else {
-      delete process.env.DOLLHOUSE_PORTFOLIO_DIR;
+      delete process.env.SENSUS_PORTFOLIO_DIR;
     }
     
     // Clean up

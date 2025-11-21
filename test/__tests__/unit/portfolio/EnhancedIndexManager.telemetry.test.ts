@@ -50,10 +50,10 @@ describe('EnhancedIndexManager Telemetry', () => {
 
   beforeEach(() => {
     // Save original env
-    originalEnv = process.env.DOLLHOUSE_TELEMETRY_ENABLED;
+    originalEnv = process.env.SENSUS_TELEMETRY_ENABLED;
 
     // Enable telemetry for tests
-    process.env.DOLLHOUSE_TELEMETRY_ENABLED = 'true';
+    process.env.SENSUS_TELEMETRY_ENABLED = 'true';
 
     // Get manager instance
     manager = EnhancedIndexManager.getInstance();
@@ -65,9 +65,9 @@ describe('EnhancedIndexManager Telemetry', () => {
   afterEach(() => {
     // Restore original env
     if (originalEnv !== undefined) {
-      process.env.DOLLHOUSE_TELEMETRY_ENABLED = originalEnv;
+      process.env.SENSUS_TELEMETRY_ENABLED = originalEnv;
     } else {
-      delete process.env.DOLLHOUSE_TELEMETRY_ENABLED;
+      delete process.env.SENSUS_TELEMETRY_ENABLED;
     }
 
     // Clear telemetry timer
@@ -108,7 +108,7 @@ describe('EnhancedIndexManager Telemetry', () => {
 
     it('should not track metrics when telemetry is disabled', () => {
       // Disable telemetry
-      process.env.DOLLHOUSE_TELEMETRY_ENABLED = 'false';
+      process.env.SENSUS_TELEMETRY_ENABLED = 'false';
 
       const triggers: Record<string, string[]> = {};
       const elementDef: ElementDefinition = {

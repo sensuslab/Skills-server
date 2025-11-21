@@ -280,7 +280,7 @@ describe('TokenManager - Secure Storage', () => {
       const passphrase2 = getPassphrase();
 
       expect(passphrase1).toBe(passphrase2);
-      expect(passphrase1).toContain('DollhouseMCP-TokenStore-v1');
+      expect(passphrase1).toContain('SensusSkillsLab-TokenStore-v1');
     });
 
     it('should handle missing USER environment variable', () => {
@@ -290,8 +290,8 @@ describe('TokenManager - Secure Storage', () => {
       const getPassphrase = (TokenManager as any).getMachinePassphrase;
       const passphrase = getPassphrase();
 
-      // Should contain DollhouseMCP prefix but 'default' is hashed so we won't see it directly
-      expect(passphrase).toContain('DollhouseMCP-TokenStore-v1');
+      // Should contain SensusSkillsLab prefix but 'default' is hashed so we won't see it directly
+      expect(passphrase).toContain('SensusSkillsLab-TokenStore-v1');
 
       process.env.USER = originalUser;
     });

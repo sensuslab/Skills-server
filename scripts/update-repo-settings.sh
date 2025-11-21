@@ -1,9 +1,9 @@
 #!/bin/bash
 
-# Script to update GitHub repository settings for DollhouseMCP/mcp-server
+# Script to update GitHub repository settings for SensusSkillsLab/mcp-server
 # This ensures consistency between package.json and GitHub repository settings
 
-echo "📦 Updating GitHub repository settings for DollhouseMCP/mcp-server..."
+echo "📦 Updating GitHub repository settings for SensusSkillsLab/mcp-server..."
 
 # Check for required dependencies
 echo "🔍 Checking dependencies..."
@@ -51,7 +51,7 @@ fi
 echo "🌐 Setting homepage URL to: $HOMEPAGE_URL"
 
 # Update the GitHub repository settings with homepage
-gh repo edit DollhouseMCP/mcp-server --homepage "$HOMEPAGE_URL"
+gh repo edit SensusSkillsLab/mcp-server --homepage "$HOMEPAGE_URL"
 
 if [ $? -eq 0 ]; then
   echo "✅ Successfully updated repository homepage URL"
@@ -72,7 +72,7 @@ fi
 # Add topics to help with NPM package discovery
 echo ""
 echo "📝 Adding repository topics for better discoverability..."
-gh repo edit DollhouseMCP/mcp-server --add-topic "npm-package" --add-topic "mcp" --add-topic "model-context-protocol" --add-topic "ai" --add-topic "claude" --add-topic "persona-management"
+gh repo edit SensusSkillsLab/mcp-server --add-topic "npm-package" --add-topic "mcp" --add-topic "model-context-protocol" --add-topic "ai" --add-topic "claude" --add-topic "persona-management"
 
 if [ $? -eq 0 ]; then
   echo "✅ Successfully added repository topics"
@@ -94,17 +94,17 @@ echo "   3. The package.json 'repository' field points to this GitHub repo"
 echo ""
 echo "   Our package.json correctly has:"
 echo "   - name: $PACKAGE_NAME"
-echo "   - repository.url: git+https://github.com/DollhouseMCP/mcp-server.git"
+echo "   - repository.url: git+https://github.com/SensusSkillsLab/mcp-server.git"
 
 # Verify the update
 echo ""
 echo "📊 Current repository settings:"
 
 if [ "$JQ_AVAILABLE" = true ]; then
-  gh repo view DollhouseMCP/mcp-server --json name,description,homepageUrl,repositoryTopics | jq '.'
+  gh repo view SensusSkillsLab/mcp-server --json name,description,homepageUrl,repositoryTopics | jq '.'
 else
   echo "   (Install jq for formatted output)"
-  gh repo view DollhouseMCP/mcp-server --json name,description,homepageUrl,repositoryTopics
+  gh repo view SensusSkillsLab/mcp-server --json name,description,homepageUrl,repositoryTopics
 fi
 
 echo ""

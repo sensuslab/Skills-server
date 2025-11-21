@@ -1,5 +1,5 @@
 /**
- * Content Validator for DollhouseMCP
+ * Content Validator for SensusSkillsLab
  * 
  * Protects against prompt injection attacks in collection personas
  * by detecting and sanitizing malicious content patterns.

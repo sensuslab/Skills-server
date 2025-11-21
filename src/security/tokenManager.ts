@@ -221,7 +221,7 @@ export class TokenManager {
         headers: {
           'Authorization': `Bearer ${token}`,
           'Accept': 'application/vnd.github.v3+json',
-          'User-Agent': 'DollhouseMCP/1.0'
+          'User-Agent': 'SensusSkillsLab/1.0'
         }
       });
 
@@ -410,7 +410,7 @@ export class TokenManager {
     // Use a combination of hostname, username, and a fixed app identifier
     const hostname = crypto.createHash('sha256').update(homedir()).digest('hex').substring(0, 16);
     const username = crypto.createHash('sha256').update(process.env.USER || 'default').digest('hex').substring(0, 16);
-    const appId = 'DollhouseMCP-TokenStore-v1';
+    const appId = 'SensusSkillsLab-TokenStore-v1';
     
     return `${appId}-${hostname}-${username}`;
   }

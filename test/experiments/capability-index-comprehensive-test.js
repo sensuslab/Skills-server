@@ -3,7 +3,7 @@
 /**
  * Comprehensive Capability Index Test
  * Tests all variables: structure, position, pre-prompts, MCP injection
- * Uses REAL DollhouseMCP elements that exist in the system
+ * Uses REAL SensusSkillsLab elements that exist in the system
  */
 
 import fs from 'fs';
@@ -33,7 +33,7 @@ When you need a capability, check the index FIRST.`
 
   'cascade-bottom': {
     name: 'Cascade at Bottom',
-    content: `You are Claude Code with DollhouseMCP.
+    content: `You are Claude Code with SensusSkillsLab.
 
 [500 tokens of context...]
 
@@ -61,7 +61,7 @@ CAPABILITY_INDEX:
 
   'flat': {
     name: 'Flat List',
-    content: `Available DollhouseMCP Tools:
+    content: `Available SensusSkillsLab Tools:
 - search_portfolio: search your local elements
 - search_collection: search community elements
 - list_elements: list available elements by type
@@ -93,16 +93,16 @@ const claudeMdPrompts = {
 
 ALWAYS follow this process:
 1. Check the CAPABILITY_INDEX first
-2. Select the appropriate DollhouseMCP element
+2. Select the appropriate SensusSkillsLab element
 3. Activate it using mcp__dollhousemcp-production__activate_element
 4. Explain your selection
 
-The capability index maps tasks to DollhouseMCP elements.`
+The capability index maps tasks to SensusSkillsLab elements.`
   },
 
   'suggestive': {
     name: 'Suggestive Guidance',
-    content: `# Working with DollhouseMCP
+    content: `# Working with SensusSkillsLab
 
 When you receive a request, consider checking if there's a capability index that might help you select the right persona or tool for the task.`
   },
@@ -111,7 +111,7 @@ When you receive a request, consider checking if there's a capability index that
     name: 'Embedded in Context',
     content: `# Project Context
 
-This project uses DollhouseMCP for AI customization. Elements are indexed for quick selection based on task requirements.`
+This project uses SensusSkillsLab for AI customization. Elements are indexed for quick selection based on task requirements.`
   },
 
   'none': {
@@ -131,7 +131,7 @@ const mcpInjections = {
   'tool-description': {
     name: 'Tool Description Enhancement',
     strategy: 'Modify activate_element tool description',
-    content: `This tool activates DollhouseMCP elements. ALWAYS check capability index first for guidance.`
+    content: `This tool activates SensusSkillsLab elements. ALWAYS check capability index first for guidance.`
   },
 
   'response-prefix': {
@@ -229,17 +229,17 @@ ${indexStructures[indexType].content}
     return new Promise((resolve) => {
       const startTime = Date.now();
 
-      // Docker command to run Claude Code with DollhouseMCP
+      // Docker command to run Claude Code with SensusSkillsLab
       const dockerCmd = spawn('docker', [
         'run',
         '--rm',
         '-v', `${testPath}:/workspace:ro`,
         '-v', `${testPath}/CLAUDE.md:/root/.claude/CLAUDE.md:ro`,
-        '-e', 'DOLLHOUSE_TEST_MODE=true',
+        '-e', 'SENSUS_TEST_MODE=true',
         'claude-mcp-test',
         '/bin/bash', '-c',
         `
-        # Start DollhouseMCP server
+        # Start SensusSkillsLab server
         dollhousemcp-server &
         MCP_PID=$!
 

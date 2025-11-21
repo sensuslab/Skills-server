@@ -53,7 +53,7 @@ describe('ConfigWizardCheck', () => {
       
       const result = await wizardCheck.checkIfWizardNeeded();
       
-      expect(result).toContain('Welcome to DollhouseMCP!');
+      expect(result).toContain('Welcome to SensusSkillsLab!');
       expect(result).toContain('Ready to get started?');
       expect(mockConfigManager.initialize).toHaveBeenCalledTimes(1);
     });
@@ -83,7 +83,7 @@ describe('ConfigWizardCheck', () => {
       
       // First call
       const result1 = await wizardCheck.checkIfWizardNeeded();
-      expect(result1).toContain('Welcome to DollhouseMCP!');
+      expect(result1).toContain('Welcome to SensusSkillsLab!');
       
       // Second call should return null without checking config
       const result2 = await wizardCheck.checkIfWizardNeeded();
@@ -123,7 +123,7 @@ describe('ConfigWizardCheck', () => {
       const wrapped = await wizardCheck.wrapResponse(originalResponse);
       
       expect(wrapped.content).toHaveLength(3);
-      expect(wrapped.content[0].text).toContain('Welcome to DollhouseMCP!');
+      expect(wrapped.content[0].text).toContain('Welcome to SensusSkillsLab!');
       expect(wrapped.content[1].text).toBe('\n\n---\n\n');
       expect(wrapped.content[2]).toEqual({ type: 'text', text: 'Original content' });
     });
@@ -147,7 +147,7 @@ describe('ConfigWizardCheck', () => {
       const wrapped = await wizardCheck.wrapResponse(response);
       
       expect(wrapped.content).toHaveLength(3);
-      expect(wrapped.content[0].text).toContain('Welcome to DollhouseMCP!');
+      expect(wrapped.content[0].text).toContain('Welcome to SensusSkillsLab!');
       expect(wrapped.content[2].text).toBe('Simple text response');
     });
 
@@ -234,7 +234,7 @@ describe('ConfigWizardCheck', () => {
       
       // First interaction shows wizard
       const result1 = await wizardCheck.checkIfWizardNeeded();
-      expect(result1).toContain('Welcome to DollhouseMCP!');
+      expect(result1).toContain('Welcome to SensusSkillsLab!');
       
       // Subsequent interactions don't show wizard (same session)
       const result2 = await wizardCheck.checkIfWizardNeeded();
@@ -250,7 +250,7 @@ describe('ConfigWizardCheck', () => {
       
       // First check shows wizard
       const result1 = await wizardCheck.checkIfWizardNeeded();
-      expect(result1).toContain('Welcome to DollhouseMCP!');
+      expect(result1).toContain('Welcome to SensusSkillsLab!');
       
       // User dismisses wizard
       await wizardCheck.markWizardDismissed();

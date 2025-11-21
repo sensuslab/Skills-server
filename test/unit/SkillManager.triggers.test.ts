@@ -31,7 +31,7 @@ describe('SkillManager - Trigger Extraction', () => {
     tempDir = await fs.mkdtemp(path.join(os.tmpdir(), 'skill-trigger-test-'));
 
     // Set up portfolio directory
-    process.env.DOLLHOUSE_PORTFOLIO_DIR = tempDir;
+    process.env.SENSUS_PORTFOLIO_DIR = tempDir;
 
     // Reset singleton
     (PortfolioManager as any).instance = undefined;
@@ -73,7 +73,7 @@ describe('SkillManager - Trigger Extraction', () => {
     } catch (error) {
       // Ignore cleanup errors
     }
-    delete process.env.DOLLHOUSE_PORTFOLIO_DIR;
+    delete process.env.SENSUS_PORTFOLIO_DIR;
   });
 
   describe('Loading Skills with Triggers', () => {

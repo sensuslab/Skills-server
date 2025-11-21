@@ -91,14 +91,14 @@ This file tests the performance of test element detection.`;
       await fs.writeFile(testFile, content);
 
       // Warm up
-      await (provider as any).isDollhouseMCPTestElement(testFile);
+      await (provider as any).isSensusSkillsLabTestElement(testFile);
 
       // Measure performance
       const iterations = 100;
       const startTime = process.hrtime.bigint();
 
       for (let i = 0; i < iterations; i++) {
-        await (provider as any).isDollhouseMCPTestElement(testFile);
+        await (provider as any).isSensusSkillsLabTestElement(testFile);
       }
 
       const endTime = process.hrtime.bigint();
@@ -225,7 +225,7 @@ This is batch file number ${i} for performance testing.`;
 
       let detectedCount = 0;
       for (const filePath of files) {
-        if (await (provider as any).isDollhouseMCPTestElement(filePath)) {
+        if (await (provider as any).isSensusSkillsLabTestElement(filePath)) {
           detectedCount++;
         }
       }
@@ -271,7 +271,7 @@ _testMetadata:
       const startTime = process.hrtime.bigint();
 
       const promises = files.map(filePath => 
-        (provider as any).isDollhouseMCPTestElement(filePath)
+        (provider as any).isSensusSkillsLabTestElement(filePath)
       );
       const results = await Promise.all(promises);
 
@@ -321,7 +321,7 @@ ${hasMetadata ? '_dollhouseMCPTest: true' : ''}
       let metadataDetected = 0;
 
       for (const file of files) {
-        if (await (provider as any).isDollhouseMCPTestElement(file.path)) {
+        if (await (provider as any).isSensusSkillsLabTestElement(file.path)) {
           metadataDetected++;
         }
       }
@@ -391,7 +391,7 @@ _testMetadata:
       const iterations = 1000;
       for (let i = 0; i < iterations; i++) {
         await (provider as any).readMetadataOnly(memoryFile);
-        await (provider as any).isDollhouseMCPTestElement(memoryFile);
+        await (provider as any).isSensusSkillsLabTestElement(memoryFile);
         
         // Periodically force GC and check performance stats
         if (i % 100 === 0) {

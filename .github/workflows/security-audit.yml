@@ -111,7 +111,7 @@ jobs:
               runs: [{
                 tool: {
                   driver: {
-                    name: 'DollhouseMCP Security Audit',
+                    name: 'SensusSkillsLab Security Audit',
                     version: '1.0.0',
                     rules: []
                   }
@@ -161,7 +161,7 @@ jobs:
           else
             echo "::warning::Failed to generate SARIF report"
             # Create minimal valid SARIF if conversion fails
-            echo '{"version":"2.1.0","runs":[{"tool":{"driver":{"name":"DollhouseMCP Security Audit","version":"1.0.0"}},"results":[]}]}' > security-audit.sarif
+            echo '{"version":"2.1.0","runs":[{"tool":{"driver":{"name":"SensusSkillsLab Security Audit","version":"1.0.0"}},"results":[]}]}' > security-audit.sarif
           fi
 
       - name: Upload SARIF to GitHub

@@ -1,5 +1,5 @@
 /**
- * ConfigManager - Centralized configuration management for DollhouseMCP
+ * ConfigManager - Centralized configuration management for SensusSkillsLab
  * 
  * Features:
  * - YAML-based configuration file
@@ -502,7 +502,7 @@ export class ConfigManager {
    */
   public getGitHubClientId(): string | null {
     // Check environment variable first
-    const envClientId = process.env.DOLLHOUSE_GITHUB_CLIENT_ID;
+    const envClientId = process.env.SENSUS_GITHUB_CLIENT_ID;
     if (envClientId) {
       return envClientId;
     }
@@ -963,29 +963,29 @@ export class ConfigManager {
     let migrated = false;
     
     // Migrate user settings
-    if (process.env.DOLLHOUSE_USER && !this.config?.user.username) {
+    if (process.env.SENSUS_USER && !this.config?.user.username) {
       if (!this.config) this.config = this.getDefaultConfig();
-      this.config.user.username = process.env.DOLLHOUSE_USER;
+      this.config.user.username = process.env.SENSUS_USER;
       migrated = true;
     }
     
-    if (process.env.DOLLHOUSE_EMAIL && !this.config?.user.email) {
+    if (process.env.SENSUS_EMAIL && !this.config?.user.email) {
       if (!this.config) this.config = this.getDefaultConfig();
-      this.config.user.email = process.env.DOLLHOUSE_EMAIL;
+      this.config.user.email = process.env.SENSUS_EMAIL;
       migrated = true;
     }
     
     // Migrate portfolio URL
-    if (process.env.DOLLHOUSE_PORTFOLIO_URL && !this.config?.github.portfolio.repository_url) {
+    if (process.env.SENSUS_PORTFOLIO_URL && !this.config?.github.portfolio.repository_url) {
       if (!this.config) this.config = this.getDefaultConfig();
-      this.config.github.portfolio.repository_url = process.env.DOLLHOUSE_PORTFOLIO_URL;
+      this.config.github.portfolio.repository_url = process.env.SENSUS_PORTFOLIO_URL;
       migrated = true;
     }
     
     // Migrate collection auto-submit
-    if (process.env.DOLLHOUSE_AUTO_SUBMIT_TO_COLLECTION !== undefined) {
+    if (process.env.SENSUS_AUTO_SUBMIT_TO_COLLECTION !== undefined) {
       if (!this.config) this.config = this.getDefaultConfig();
-      this.config.collection.auto_submit = process.env.DOLLHOUSE_AUTO_SUBMIT_TO_COLLECTION === 'true';
+      this.config.collection.auto_submit = process.env.SENSUS_AUTO_SUBMIT_TO_COLLECTION === 'true';
       migrated = true;
     }
     

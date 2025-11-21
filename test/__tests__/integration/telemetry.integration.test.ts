@@ -5,7 +5,7 @@
  * Verifies end-to-end telemetry behavior including:
  * - First run scenario (UUID generation, event logging)
  * - Subsequent runs (UUID reuse, no duplicate events)
- * - Opt-out scenario (DOLLHOUSE_TELEMETRY=false)
+ * - Opt-out scenario (SENSUS_TELEMETRY=false)
  * - Error recovery (missing directories, read-only filesystem)
  *
  * Issue #1358: Add minimal installation telemetry for v1.9.19
@@ -34,7 +34,7 @@ describe('Telemetry Integration Tests', () => {
     // Store original environment variables
     originalHome = process.env.HOME;
     originalUserProfile = process.env.USERPROFILE;
-    originalTelemetryEnv = process.env.DOLLHOUSE_TELEMETRY;
+    originalTelemetryEnv = process.env.SENSUS_TELEMETRY;
 
     // Set HOME to test directory (Unix)
     process.env.HOME = TEST_HOME;
@@ -42,7 +42,7 @@ describe('Telemetry Integration Tests', () => {
     process.env.USERPROFILE = TEST_HOME;
 
     // Enable telemetry by default
-    delete process.env.DOLLHOUSE_TELEMETRY;
+    delete process.env.SENSUS_TELEMETRY;
 
     // Create test directory structure
     await fs.mkdir(TEST_TELEMETRY_DIR, { recursive: true });
@@ -70,9 +70,9 @@ describe('Telemetry Integration Tests', () => {
     }
 
     if (originalTelemetryEnv === undefined) {
-      delete process.env.DOLLHOUSE_TELEMETRY;
+      delete process.env.SENSUS_TELEMETRY;
     } else {
-      process.env.DOLLHOUSE_TELEMETRY = originalTelemetryEnv;
+      process.env.SENSUS_TELEMETRY = originalTelemetryEnv;
     }
 
     // Clean up test files
@@ -301,9 +301,9 @@ describe('Telemetry Integration Tests', () => {
   });
 
   describe('Opt-Out Scenario', () => {
-    it('should NOT create files when DOLLHOUSE_TELEMETRY=false', async () => {
+    it('should NOT create files when SENSUS_TELEMETRY=false', async () => {
       // Set opt-out environment variable
-      process.env.DOLLHOUSE_TELEMETRY = 'false';
+      process.env.SENSUS_TELEMETRY = 'false';
 
       // Initialize telemetry
       await OperationalTelemetry.initialize();
@@ -323,9 +323,9 @@ describe('Telemetry Integration Tests', () => {
       expect(logExists).toBe(false);
     });
 
-    it('should NOT create files when DOLLHOUSE_TELEMETRY=0', async () => {
+    it('should NOT create files when SENSUS_TELEMETRY=0', async () => {
       // Set opt-out environment variable (numeric false)
-      process.env.DOLLHOUSE_TELEMETRY = '0';
+      process.env.SENSUS_TELEMETRY = '0';
 
       // Initialize telemetry
       await OperationalTelemetry.initialize();
@@ -344,9 +344,9 @@ describe('Telemetry Integration Tests', () => {
       expect(logExists).toBe(false);
     });
 
-    it('should NOT create files when DOLLHOUSE_TELEMETRY=FALSE (uppercase)', async () => {
+    it('should NOT create files when SENSUS_TELEMETRY=FALSE (uppercase)', async () => {
       // Set opt-out environment variable (uppercase)
-      process.env.DOLLHOUSE_TELEMETRY = 'FALSE';
+      process.env.SENSUS_TELEMETRY = 'FALSE';
 
       // Initialize telemetry
       await OperationalTelemetry.initialize();
@@ -367,7 +367,7 @@ describe('Telemetry Integration Tests', () => {
 
     it('should perform NO file operations when opted out', async () => {
       // Set opt-out environment variable
-      process.env.DOLLHOUSE_TELEMETRY = 'false';
+      process.env.SENSUS_TELEMETRY = 'false';
 
       // Remove test directory entirely
       await fs.rm(TEST_TELEMETRY_DIR, { recursive: true, force: true });
@@ -383,9 +383,9 @@ describe('Telemetry Integration Tests', () => {
       expect(dirExists).toBe(false);
     });
 
-    it('should respect opt-in when DOLLHOUSE_TELEMETRY=true', async () => {
+    it('should respect opt-in when SENSUS_TELEMETRY=true', async () => {
       // Explicitly opt in
-      process.env.DOLLHOUSE_TELEMETRY = 'true';
+      process.env.SENSUS_TELEMETRY = 'true';
 
       // Initialize telemetry
       await OperationalTelemetry.initialize();

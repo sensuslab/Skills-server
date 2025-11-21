@@ -13,7 +13,7 @@ Error: BackupManager cannot operate on production directory. Pass a safe test di
 ### Root Cause
 1. Docker container runs the MCP server from `/app/` directory
 2. `/app/` contains production files (dist/, package.json, etc.)
-3. `DollhouseMCPServer` creates `UpdateManager` without parameters
+3. `SensusSkillsLabServer` creates `UpdateManager` without parameters
 4. `UpdateManager` creates `BackupManager(this.rootDir)` where rootDir = `/app/`
 5. `BackupManager` detects production files and throws error
 
@@ -34,12 +34,12 @@ Error: BackupManager cannot operate on production directory. Pass a safe test di
 // In UpdateManager constructor
 constructor(rootDir?: string) {
   // Use environment variable for Docker/production environments
-  this.rootDir = rootDir || process.env.DOLLHOUSE_UPDATE_DIR || process.cwd();
+  this.rootDir = rootDir || process.env.SENSUS_UPDATE_DIR || process.cwd();
   
   // Only initialize BackupManager if updates are enabled
-  if (process.env.DOLLHOUSE_DISABLE_UPDATES !== 'true') {
+  if (process.env.SENSUS_DISABLE_UPDATES !== 'true') {
     this.backupManager = new BackupManager(
-      process.env.DOLLHOUSE_BACKUP_DIR || path.join(this.rootDir, '.backups')
+      process.env.SENSUS_BACKUP_DIR || path.join(this.rootDir, '.backups')
     );
   }
 }
@@ -47,10 +47,10 @@ constructor(rootDir?: string) {
 
 Then in Dockerfile:
 ```dockerfile
-ENV DOLLHOUSE_DISABLE_UPDATES=true
+ENV SENSUS_DISABLE_UPDATES=true
 # OR
-ENV DOLLHOUSE_UPDATE_DIR=/tmp/dollhouse-updates
-ENV DOLLHOUSE_BACKUP_DIR=/tmp/dollhouse-backups
+ENV SENSUS_UPDATE_DIR=/tmp/dollhouse-updates
+ENV SENSUS_BACKUP_DIR=/tmp/dollhouse-backups
 ```
 
 ### Solution 2: Detect Docker Environment
@@ -76,7 +76,7 @@ constructor(rootDir?: string) {
 
 ### Solution 3: Skip Update Features in Production
 ```typescript
-// In DollhouseMCPServer constructor
+// In SensusSkillsLabServer constructor
 constructor() {
   // ... other initialization ...
   

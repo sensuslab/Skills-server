@@ -11,7 +11,7 @@
  * Related to PR #836 - YAML frontmatter formatting security fixes
  */
 
-import { DollhouseMCPServer } from '../../../../src/index.js';
+import { SensusSkillsLabServer } from '../../../../src/index.js';
 import path from 'path';
 import { promises as fs } from 'fs';
 import { fileURLToPath } from 'url';
@@ -199,7 +199,7 @@ describe('YAML Security Formatting Tests - Unit', () => {
 });
 
 describe.skip('YAML Security Formatting Tests - Integration', () => {
-  let server: DollhouseMCPServer;
+  let server: SensusSkillsLabServer;
   let tempDir: string;
 
   beforeEach(async () => {
@@ -208,10 +208,10 @@ describe.skip('YAML Security Formatting Tests - Integration', () => {
     await fs.mkdir(tempDir, { recursive: true });
     
     // Set environment for test
-    process.env.DOLLHOUSE_PORTFOLIO_DIR = tempDir;
+    process.env.SENSUS_PORTFOLIO_DIR = tempDir;
     
     // Create server for this specific test only
-    server = new DollhouseMCPServer();
+    server = new SensusSkillsLabServer();
     
     // Ensure server is initialized before tests
     // The server needs initialization to set up personas directory

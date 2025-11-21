@@ -1,6 +1,6 @@
 #!/bin/bash
 
-# DollhouseMCP Project Management Script
+# SensusSkillsLab Project Management Script
 # This script helps manage GitHub issues and project boards
 
 set -e
@@ -14,7 +14,7 @@ NC='\033[0m' # No Color
 
 # Function to display menu
 show_menu() {
-    echo -e "${BLUE}=== DollhouseMCP Project Management ===${NC}"
+    echo -e "${BLUE}=== SensusSkillsLab Project Management ===${NC}"
     echo "1. View all issues by priority"
     echo "2. View issues by milestone"
     echo "3. Create new issue from todo"

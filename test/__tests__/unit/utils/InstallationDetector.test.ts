@@ -107,7 +107,7 @@ describe('InstallationDetector', () => {
     describe('git installation detection', () => {
       it('should detect git installation when .git directory exists', () => {
         // Mock git repository path
-        const gitPath = '/home/user/projects/DollhouseMCP/src/utils/installation.js';
+        const gitPath = '/home/user/projects/SensusSkillsLab/src/utils/installation.js';
         Object.defineProperty(import.meta, 'url', {
           value: `file://${gitPath}`,
           writable: true
@@ -128,7 +128,7 @@ describe('InstallationDetector', () => {
       
       it('should search up to MAX_SEARCH_DEPTH for .git directory', () => {
         // Mock deep nested path
-        const deepPath = '/home/user/projects/DollhouseMCP/src/deep/nested/path/to/file/installation.js';
+        const deepPath = '/home/user/projects/SensusSkillsLab/src/deep/nested/path/to/file/installation.js';
         Object.defineProperty(import.meta, 'url', {
           value: `file://${deepPath}`,
           writable: true
@@ -215,7 +215,7 @@ describe('InstallationDetector', () => {
     
     describe('error handling', () => {
       it('should handle realpath errors gracefully', () => {
-        const gitPath = '/home/user/projects/DollhouseMCP/src/utils/installation.js';
+        const gitPath = '/home/user/projects/SensusSkillsLab/src/utils/installation.js';
         Object.defineProperty(import.meta, 'url', {
           value: `file://${gitPath}`,
           writable: true
@@ -294,7 +294,7 @@ describe('InstallationDetector', () => {
     
     it('should return null for non-npm installations', () => {
       // Mock git installation
-      const gitPath = '/home/user/projects/DollhouseMCP/src/utils/installation.js';
+      const gitPath = '/home/user/projects/SensusSkillsLab/src/utils/installation.js';
       Object.defineProperty(import.meta, 'url', {
         value: `file://${gitPath}`,
         writable: true
@@ -335,8 +335,8 @@ describe('InstallationDetector', () => {
   describe('getGitRepositoryPath', () => {
     it('should return git repository root for git installations', () => {
       // Mock git installation
-      const gitPath = '/home/user/projects/DollhouseMCP/src/utils/installation.js';
-      const expectedRoot = '/home/user/projects/DollhouseMCP';
+      const gitPath = '/home/user/projects/SensusSkillsLab/src/utils/installation.js';
+      const expectedRoot = '/home/user/projects/SensusSkillsLab';
       
       Object.defineProperty(import.meta, 'url', {
         value: `file://${gitPath}`,
@@ -416,7 +416,7 @@ describe('InstallationDetector', () => {
     });
     
     it('should describe git installation with path', () => {
-      const gitPath = '/home/user/projects/DollhouseMCP';
+      const gitPath = '/home/user/projects/SensusSkillsLab';
       jest.spyOn(InstallationDetector, 'getInstallationType').mockReturnValue('git');
       jest.spyOn(InstallationDetector, 'getGitRepositoryPath').mockReturnValue(gitPath);
       

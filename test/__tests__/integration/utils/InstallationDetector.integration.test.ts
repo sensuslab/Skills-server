@@ -59,7 +59,7 @@ describe('InstallationDetector Integration Tests', () => {
   describe('git installation detection', () => {
     it('should detect git installation based on .git directory', async () => {
       // Create git-like directory structure
-      const gitRepoPath = path.join(testDir, 'projects', 'DollhouseMCP');
+      const gitRepoPath = path.join(testDir, 'projects', 'SensusSkillsLab');
       const srcPath = path.join(gitRepoPath, 'src', 'utils');
       await fs.mkdir(srcPath, { recursive: true });
       

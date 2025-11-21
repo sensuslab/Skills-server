@@ -8,7 +8,7 @@ import { existsSync, readdirSync } from 'fs';
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
 
-console.error('=== DollhouseMCP NPM Debug ===');
+console.error('=== SensusSkillsLab NPM Debug ===');
 console.error('__dirname:', __dirname);
 console.error('process.cwd():', process.cwd());
 console.error('process.argv:', process.argv);

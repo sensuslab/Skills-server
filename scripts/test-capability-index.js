@@ -2,7 +2,7 @@
 
 /**
  * Capability Index Empirical Test
- * Uses existing DollhouseMCP Docker infrastructure
+ * Uses existing SensusSkillsLab Docker infrastructure
  * Tests different index structures with actual MCP server
  */
 
@@ -126,13 +126,13 @@ ${variation.systemPrompt}`;
         'run',
         '--rm',
         '-v', `${this.testDir}:/test-personas:ro`,
-        '-e', 'DOLLHOUSE_TEST_MODE=true',
+        '-e', 'SENSUS_TEST_MODE=true',
         '-e', `ACTIVE_PERSONA=${variationId}`,
         'dollhousemcp:latest',
         'node', '-e',
         `
-        const { DollhouseMCPServer } = require('./dist');
-        const server = new DollhouseMCPServer();
+        const { SensusSkillsLabServer } = require('./dist');
+        const server = new SensusSkillsLabServer();
 
         // Load test variation
         server.loadPersona('/test-personas/${variationId}.md');

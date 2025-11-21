@@ -1,13 +1,13 @@
 import { describe, test, expect, beforeAll, afterAll, beforeEach } from '@jest/globals';
 import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js';
 import { SecurityTestFramework, SecurityTestPerformance } from '../framework/SecurityTestFramework.js';
-import { DollhouseMCPServer } from '../../../../src/index.js';
+import { SensusSkillsLabServer } from '../../../../src/index.js';
 import * as fs from 'fs/promises';
 import * as path from 'path';
 import { fileURLToPath } from 'url';
 
 describe('MCP Tools Security Tests', () => {
-  let server: DollhouseMCPServer;
+  let server: SensusSkillsLabServer;
   let testDir: string;
   let originalCwd: string;
   
@@ -29,10 +29,10 @@ describe('MCP Tools Security Tests', () => {
     process.chdir(testDir);
     
     // Set environment to use test directory
-    process.env.DOLLHOUSE_PORTFOLIO_DIR = testDir;
+    process.env.SENSUS_PORTFOLIO_DIR = testDir;
     
     // Initialize server
-    server = new DollhouseMCPServer();
+    server = new SensusSkillsLabServer();
   });
   
   afterAll(async () => {

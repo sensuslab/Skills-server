@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 
 /**
- * QA Metrics Collector for DollhouseMCP
+ * QA Metrics Collector for SensusSkillsLab
  * 
  * Collects and analyzes performance metrics from QA test runs
  * Implements Issue #680 - Add performance metrics collection to QA tests

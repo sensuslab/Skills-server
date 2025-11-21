@@ -65,7 +65,7 @@ User submitted element for community review.
 - [ ] Description is clear
 
 ---
-*Submitted via DollhouseMCP*`;
+*Submitted via SensusSkillsLab*`;
 
       expect(body).toContain(elementName);
       expect(body).toContain(username);
@@ -103,8 +103,8 @@ User submitted element for community review.
 
   describe('Configuration', () => {
     it('should have correct environment variable name', () => {
-      const envVar = 'DOLLHOUSE_AUTO_SUBMIT_TO_COLLECTION';
-      expect(envVar).toBe('DOLLHOUSE_AUTO_SUBMIT_TO_COLLECTION');
+      const envVar = 'SENSUS_AUTO_SUBMIT_TO_COLLECTION';
+      expect(envVar).toBe('SENSUS_AUTO_SUBMIT_TO_COLLECTION');
     });
 
     it('should parse boolean environment values correctly', () => {
@@ -181,12 +181,12 @@ User submitted element for community review.
 
   describe('URL Construction', () => {
     it('should build correct GitHub API URL', () => {
-      const owner = 'DollhouseMCP';
+      const owner = 'SensusSkillsLab';
       const repo = 'collection';
       const endpoint = 'issues';
       
       const url = `https://api.github.com/repos/${owner}/${repo}/${endpoint}`;
-      expect(url).toBe('https://api.github.com/repos/DollhouseMCP/collection/issues');
+      expect(url).toBe('https://api.github.com/repos/SensusSkillsLab/collection/issues');
     });
 
     it('should build correct portfolio URL', () => {

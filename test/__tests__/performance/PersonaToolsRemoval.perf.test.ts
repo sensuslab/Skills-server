@@ -9,7 +9,7 @@
  * @related PR #637 - PersonaTools Removal
  */
 
-import { DollhouseMCPServer } from '../../../src/index.js';
+import { SensusSkillsLabServer } from '../../../src/index.js';
 import path from 'path';
 import { promises as fs } from 'fs';
 import { performance } from 'perf_hooks';
@@ -47,10 +47,10 @@ describe('PersonaTools Removal Performance Verification', () => {
         const startMemory = process.memoryUsage().heapUsed;
 
         // Set environment
-        process.env.DOLLHOUSE_PORTFOLIO_DIR = tempDir;
+        process.env.SENSUS_PORTFOLIO_DIR = tempDir;
 
         // Initialize server
-        const server = new DollhouseMCPServer();
+        const server = new SensusSkillsLabServer();
         const initTime = performance.now();
 
         // ✅ FIXED: Handle MCP responses in performance measurement [AGENT-FIX-637]
@@ -285,8 +285,8 @@ describe('PersonaTools Removal Performance Verification', () => {
 
     describe('Operational Excellence', () => {
         test('should handle concurrent operations efficiently', async () => {
-            process.env.DOLLHOUSE_PORTFOLIO_DIR = tempDir;
-            const server = new DollhouseMCPServer();
+            process.env.SENSUS_PORTFOLIO_DIR = tempDir;
+            const server = new SensusSkillsLabServer();
             
             const startTime = performance.now();
             
@@ -329,8 +329,8 @@ describe('PersonaTools Removal Performance Verification', () => {
         });
 
         test('should maintain performance under load', async () => {
-            process.env.DOLLHOUSE_PORTFOLIO_DIR = tempDir;
-            const server = new DollhouseMCPServer();
+            process.env.SENSUS_PORTFOLIO_DIR = tempDir;
+            const server = new SensusSkillsLabServer();
             
             const measurements = [];
             

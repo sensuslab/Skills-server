@@ -24,7 +24,7 @@ if [ -z "$TEST_PERSONAS_DIR" ]; then
   echo "Example: export TEST_PERSONAS_DIR=\${{ github.workspace }}/test-personas"
   echo ""
   echo "For more information, see:"
-  echo "https://github.com/DollhouseMCP/mcp-server/blob/main/docs/ci-configuration.md"
+  echo "https://github.com/SensusSkillsLab/mcp-server/blob/main/docs/ci-configuration.md"
   exit 1
 fi
 ```
@@ -50,7 +50,7 @@ validate_environment() {
   if [ -z "$TEST_PERSONAS_DIR" ]; then
     echo "❌ Missing: TEST_PERSONAS_DIR"
     echo "   Set this to the test personas directory path"
-    echo "   Example: /home/runner/work/DollhouseMCP/test-personas"
+    echo "   Example: /home/runner/work/SensusSkillsLab/test-personas"
     ((errors++))
   fi
   
@@ -63,7 +63,7 @@ validate_environment() {
   
   if [ $errors -gt 0 ]; then
     echo ""
-    echo "📚 Configuration Guide: https://github.com/DollhouseMCP/mcp-server/wiki/CI-Setup"
+    echo "📚 Configuration Guide: https://github.com/SensusSkillsLab/mcp-server/wiki/CI-Setup"
     return 1
   fi
   

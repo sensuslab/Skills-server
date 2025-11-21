@@ -1,11 +1,11 @@
 #!/bin/bash
 
-# Run DollhouseMCP in isolated test environment
+# Run SensusSkillsLab in isolated test environment
 # Uses dollhouse-test-portfolio repository for safe testing
 
 set -e
 
-echo "🧪 DollhouseMCP Test Environment Launcher"
+echo "🧪 SensusSkillsLab Test Environment Launcher"
 echo "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
 echo ""
 

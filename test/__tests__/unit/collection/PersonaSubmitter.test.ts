@@ -93,7 +93,7 @@ describe('PersonaSubmitter', () => {
     it('should properly encode special characters in URL', () => {
       const result = submitter.generateSubmissionIssue(mockPersonaWithSpecialChars);
 
-      expect(result.githubIssueUrl).toContain('https://github.com/DollhouseMCP/collection/issues/new');
+      expect(result.githubIssueUrl).toContain('https://github.com/SensusSkillsLab/collection/issues/new');
       expect(result.githubIssueUrl).toContain(encodeURIComponent('Special Characters Persona ñáéíóú'));
       expect(result.githubIssueUrl).toContain(encodeURIComponent('<>&"\'%20'));
       expect(result.githubIssueUrl).toContain(encodeURIComponent('<script>alert("test")</script>'));
@@ -125,7 +125,7 @@ describe('PersonaSubmitter', () => {
 
   describe('formatSubmissionResponse', () => {
     it('should format standard submission response correctly', () => {
-      const githubUrl = 'https://github.com/DollhouseMCP/collection/issues/new?title=Test';
+      const githubUrl = 'https://github.com/SensusSkillsLab/collection/issues/new?title=Test';
       const result = submitter.formatSubmissionResponse(mockPersona, githubUrl, '🎭 ');
 
       expect(result).toContain('🎭 📤 **Persona Submission Prepared**');
@@ -140,7 +140,7 @@ describe('PersonaSubmitter', () => {
     });
 
     it('should work without persona indicator', () => {
-      const githubUrl = 'https://github.com/DollhouseMCP/collection/issues/new?title=Test';
+      const githubUrl = 'https://github.com/SensusSkillsLab/collection/issues/new?title=Test';
       const result = submitter.formatSubmissionResponse(mockPersona, githubUrl);
 
       expect(result).toContain('📤 **Persona Submission Prepared**');
@@ -151,7 +151,7 @@ describe('PersonaSubmitter', () => {
 
   describe('formatAnonymousSubmissionResponse', () => {
     it('should format anonymous submission response correctly', () => {
-      const githubUrl = 'https://github.com/DollhouseMCP/collection/issues/new?title=Test';
+      const githubUrl = 'https://github.com/SensusSkillsLab/collection/issues/new?title=Test';
       const result = submitter.formatAnonymousSubmissionResponse(mockPersona, githubUrl, '🎭 ');
 
       expect(result).toContain('🎭 📤 **Anonymous Submission Path Available**');
@@ -174,7 +174,7 @@ describe('PersonaSubmitter', () => {
     });
 
     it('should work without persona indicator', () => {
-      const githubUrl = 'https://github.com/DollhouseMCP/collection/issues/new?title=Test';
+      const githubUrl = 'https://github.com/SensusSkillsLab/collection/issues/new?title=Test';
       const result = submitter.formatAnonymousSubmissionResponse(mockPersona, githubUrl);
 
       expect(result).toContain('📤 **Anonymous Submission Path Available**');
@@ -183,7 +183,7 @@ describe('PersonaSubmitter', () => {
     });
 
     it('should require GitHub account for anonymous submissions', () => {
-      const githubUrl = 'https://github.com/DollhouseMCP/collection/issues/new?title=Test';
+      const githubUrl = 'https://github.com/SensusSkillsLab/collection/issues/new?title=Test';
       const result = submitter.formatAnonymousSubmissionResponse(mockPersona, githubUrl);
 
       expect(result).toContain('GitHub account is required');
@@ -258,7 +258,7 @@ describe('PersonaSubmitter', () => {
 
   describe('GitHub account requirement', () => {
     it('should clearly state GitHub account is required', () => {
-      const githubUrl = 'https://github.com/DollhouseMCP/collection/issues/new?title=Test';
+      const githubUrl = 'https://github.com/SensusSkillsLab/collection/issues/new?title=Test';
       const result = submitter.formatAnonymousSubmissionResponse(mockPersona, githubUrl);
 
       // Should clearly indicate GitHub account requirement
@@ -270,7 +270,7 @@ describe('PersonaSubmitter', () => {
 
   describe('response formatting consistency', () => {
     it('should have consistent structure between authenticated and anonymous responses', () => {
-      const githubUrl = 'https://github.com/DollhouseMCP/collection/issues/new?title=Test';
+      const githubUrl = 'https://github.com/SensusSkillsLab/collection/issues/new?title=Test';
       const standardResponse = submitter.formatSubmissionResponse(mockPersona, githubUrl);
       const anonymousResponse = submitter.formatAnonymousSubmissionResponse(mockPersona, githubUrl);
 
@@ -292,7 +292,7 @@ describe('PersonaSubmitter', () => {
     });
 
     it('should handle persona indicators consistently', () => {
-      const githubUrl = 'https://github.com/DollhouseMCP/collection/issues/new?title=Test';
+      const githubUrl = 'https://github.com/SensusSkillsLab/collection/issues/new?title=Test';
       const indicator = '🎭 ';
       
       const standardResponse = submitter.formatSubmissionResponse(mockPersona, githubUrl, indicator);

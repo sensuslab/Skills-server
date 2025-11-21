@@ -164,7 +164,7 @@ export const suppressions: Suppression[] = [
   {
     rule: 'DMCP-SEC-005',
     file: 'src/converters/DollhouseToAnthropicConverter.ts',
-    reason: 'INTENTIONAL: Format transformer, not security boundary. Uses yaml.load with CORE_SCHEMA to prevent deserialization attacks. Cannot use SecureYamlParser (expects full Markdown with frontmatter, not extracted YAML strings). Preserves content fidelity - no modification. Input skills already validated (from DollhouseMCP system). PR #1400'
+    reason: 'INTENTIONAL: Format transformer, not security boundary. Uses yaml.load with CORE_SCHEMA to prevent deserialization attacks. Cannot use SecureYamlParser (expects full Markdown with frontmatter, not extracted YAML strings). Preserves content fidelity - no modification. Input skills already validated (from SensusSkillsLab system). PR #1400'
   },
   {
     rule: 'DMCP-SEC-005',
@@ -174,7 +174,7 @@ export const suppressions: Suppression[] = [
   {
     rule: 'DMCP-SEC-004',
     file: 'src/converters/DollhouseToAnthropicConverter.ts',
-    reason: 'INTENTIONAL: Format transformer, not security boundary. Preserves content fidelity without Unicode normalization. Input skills already validated (from DollhouseMCP system). One-to-one mechanical transformation - no content modification. Security boundary is SkillManager.load(), not converters. PR #1400'
+    reason: 'INTENTIONAL: Format transformer, not security boundary. Preserves content fidelity without Unicode normalization. Input skills already validated (from SensusSkillsLab system). One-to-one mechanical transformation - no content modification. Security boundary is SkillManager.load(), not converters. PR #1400'
   },
   {
     rule: 'DMCP-SEC-004',

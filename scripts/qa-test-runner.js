@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 
 /**
- * QA Test Runner for DollhouseMCP
+ * QA Test Runner for SensusSkillsLab
  * 
  * Programmatically tests all MCP tools via the Inspector API
  * Addresses Issue #629 - Comprehensive QA Testing Process
@@ -615,7 +615,7 @@ class MCPTestRunner {
   }
 
   async runFullTestSuite() {
-    console.log('🚀 Starting DollhouseMCP QA Test Suite...');
+    console.log('🚀 Starting SensusSkillsLab QA Test Suite...');
     console.log(`🧹 Test cleanup ID: ${this.testCleanup.testRunId}`);
     console.log(`📊 Metrics collector ID: ${this.metricsCollector.testRunId}`);
     

@@ -393,7 +393,7 @@ describe('PortfolioRepoManager', () => {
       // Check that the body contains the base64 encoded README content
       const bodyData = JSON.parse(readmeCall![1]?.body as string);
       const decodedContent = Buffer.from(bodyData.content, 'base64').toString('utf-8');
-      expect(decodedContent).toContain('DollhouseMCP Portfolio');
+      expect(decodedContent).toContain('SensusSkillsLab Portfolio');
 
       // Should create directory placeholders
       const expectedDirs = ['personas', 'skills', 'templates', 'agents', 'memories', 'ensembles'];

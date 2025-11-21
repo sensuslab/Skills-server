@@ -39,7 +39,7 @@ export interface AuthStatus {
  */
 export class GitHubAuthManager {
   /**
-   * DollhouseMCP's official OAuth App Client ID
+   * SensusSkillsLab's official OAuth App Client ID
    * This is PUBLIC information - OAuth Client IDs are meant to be visible.
    * Only Client Secrets are private (device flow doesn't use secrets).
    * 
@@ -56,7 +56,7 @@ export class GitHubAuthManager {
    */
   public static async getClientId(): Promise<string | null> {
     // Check environment variable first (for backward compatibility)
-    const envClientId = process.env.DOLLHOUSE_GITHUB_CLIENT_ID;
+    const envClientId = process.env.SENSUS_GITHUB_CLIENT_ID;
     if (envClientId) {
       logger.debug('Using OAuth Client ID from environment variable');
       return envClientId;
@@ -75,9 +75,9 @@ export class GitHubAuthManager {
       logger.debug('No OAuth Client ID in config', { error });
     }
     
-    // Use default DollhouseMCP OAuth App Client ID
+    // Use default SensusSkillsLab OAuth App Client ID
     // This enables "just works" experience for NPM installs
-    logger.debug('Using default DollhouseMCP OAuth Client ID');
+    logger.debug('Using default SensusSkillsLab OAuth Client ID');
     return GitHubAuthManager.DEFAULT_CLIENT_ID;
   }
   
@@ -252,7 +252,7 @@ export class GitHubAuthManager {
     logger.debug('OAUTH_STEP_1: Getting client ID', { clientId: clientId?.substring(0, 8) + '...' });
     
     if (!clientId) {
-      throw new Error('OAUTH_NO_CLIENT_ID: No OAuth client ID configured. Set DOLLHOUSE_GITHUB_CLIENT_ID environment variable.');
+      throw new Error('OAUTH_NO_CLIENT_ID: No OAuth client ID configured. Set SENSUS_GITHUB_CLIENT_ID environment variable.');
     }
     
     logger.debug('OAUTH_STEP_2: Initiating device flow', { url: GitHubAuthManager.DEVICE_CODE_URL });
@@ -705,11 +705,11 @@ export class GitHubAuthManager {
   formatAuthInstructions(deviceResponse: DeviceCodeResponse): string {
     return `🔐 **GitHub Authentication Required**
 
-To access all DollhouseMCP features, please authenticate with GitHub:
+To access all SensusSkillsLab features, please authenticate with GitHub:
 
 1. Visit: **${deviceResponse.verification_uri}**
 2. Enter code: **${deviceResponse.user_code}**
-3. Authorize 'DollhouseMCP Collection'
+3. Authorize 'SensusSkillsLab Collection'
 
 This will grant access to:
 ✅ Browse the public collection
@@ -786,7 +786,7 @@ Don't have a GitHub account? You'll be prompted to create one (it's free!)
       case 400:
         return `Invalid request to GitHub. Please ensure the OAuth app is properly configured.`;
       case 401:
-        return `GitHub OAuth is not configured. Please report this issue at: https://github.com/DollhouseMCP/mcp-server/issues`;
+        return `GitHub OAuth is not configured. Please report this issue at: https://github.com/SensusSkillsLab/mcp-server/issues`;
       case 403:
         return `Access denied by GitHub. The OAuth app may lack required permissions.`;
       case 404:

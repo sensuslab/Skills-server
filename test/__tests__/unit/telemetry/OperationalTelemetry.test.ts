@@ -101,55 +101,55 @@ describe('OperationalTelemetry', () => {
   });
 
   describe('isEnabled()', () => {
-    it('should return true by default when DOLLHOUSE_TELEMETRY is not set', () => {
-      delete process.env.DOLLHOUSE_TELEMETRY;
+    it('should return true by default when SENSUS_TELEMETRY is not set', () => {
+      delete process.env.SENSUS_TELEMETRY;
       expect(OperationalTelemetry.isEnabled()).toBe(true);
     });
 
-    it('should return false when DOLLHOUSE_TELEMETRY=false', () => {
-      process.env.DOLLHOUSE_TELEMETRY = 'false';
+    it('should return false when SENSUS_TELEMETRY=false', () => {
+      process.env.SENSUS_TELEMETRY = 'false';
       expect(OperationalTelemetry.isEnabled()).toBe(false);
     });
 
-    it('should return false when DOLLHOUSE_TELEMETRY=FALSE (case insensitive)', () => {
-      process.env.DOLLHOUSE_TELEMETRY = 'FALSE';
+    it('should return false when SENSUS_TELEMETRY=FALSE (case insensitive)', () => {
+      process.env.SENSUS_TELEMETRY = 'FALSE';
       expect(OperationalTelemetry.isEnabled()).toBe(false);
     });
 
-    it('should return false when DOLLHOUSE_TELEMETRY=0', () => {
-      process.env.DOLLHOUSE_TELEMETRY = '0';
+    it('should return false when SENSUS_TELEMETRY=0', () => {
+      process.env.SENSUS_TELEMETRY = '0';
       expect(OperationalTelemetry.isEnabled()).toBe(false);
     });
 
-    it('should return true when DOLLHOUSE_TELEMETRY=true', () => {
-      process.env.DOLLHOUSE_TELEMETRY = 'true';
+    it('should return true when SENSUS_TELEMETRY=true', () => {
+      process.env.SENSUS_TELEMETRY = 'true';
       expect(OperationalTelemetry.isEnabled()).toBe(true);
     });
 
-    it('should return true when DOLLHOUSE_TELEMETRY=TRUE (case insensitive)', () => {
-      process.env.DOLLHOUSE_TELEMETRY = 'TRUE';
+    it('should return true when SENSUS_TELEMETRY=TRUE (case insensitive)', () => {
+      process.env.SENSUS_TELEMETRY = 'TRUE';
       expect(OperationalTelemetry.isEnabled()).toBe(true);
     });
 
-    it('should return true when DOLLHOUSE_TELEMETRY=1', () => {
-      process.env.DOLLHOUSE_TELEMETRY = '1';
+    it('should return true when SENSUS_TELEMETRY=1', () => {
+      process.env.SENSUS_TELEMETRY = '1';
       expect(OperationalTelemetry.isEnabled()).toBe(true);
     });
 
     it('should return true for unrecognized values (opt-out model)', () => {
-      process.env.DOLLHOUSE_TELEMETRY = 'maybe';
+      process.env.SENSUS_TELEMETRY = 'maybe';
       expect(OperationalTelemetry.isEnabled()).toBe(true);
     });
 
     it('should return true for empty string', () => {
-      process.env.DOLLHOUSE_TELEMETRY = '';
+      process.env.SENSUS_TELEMETRY = '';
       expect(OperationalTelemetry.isEnabled()).toBe(true);
     });
   });
 
   describe('initialize() - telemetry disabled', () => {
-    it('should skip all file operations when DOLLHOUSE_TELEMETRY=false', async () => {
-      process.env.DOLLHOUSE_TELEMETRY = 'false';
+    it('should skip all file operations when SENSUS_TELEMETRY=false', async () => {
+      process.env.SENSUS_TELEMETRY = 'false';
 
       await OperationalTelemetry.initialize();
 
@@ -161,7 +161,7 @@ describe('OperationalTelemetry', () => {
     });
 
     it('should mark as initialized even when disabled', async () => {
-      process.env.DOLLHOUSE_TELEMETRY = 'false';
+      process.env.SENSUS_TELEMETRY = 'false';
 
       await OperationalTelemetry.initialize();
 

@@ -62,8 +62,8 @@ describe('Docker Security Hardening', () => {
       expect(dockerfileContent).toContain('security.read-only-root=\"true\"');
     });
     
-    it('should set DOLLHOUSE_SECURITY_MODE environment variable', () => {
-      expect(dockerfileContent).toContain('DOLLHOUSE_SECURITY_MODE=strict');
+    it('should set SENSUS_SECURITY_MODE environment variable', () => {
+      expect(dockerfileContent).toContain('SENSUS_SECURITY_MODE=strict');
     });
     
     it('should use multi-stage build', () => {
@@ -117,8 +117,8 @@ describe('Docker Security Hardening', () => {
       expect(composeContent).toMatch(/custom-personas.*:ro/);
     });
     
-    it('should set DOLLHOUSE_SECURITY_MODE in environment', () => {
-      expect(composeContent).toContain('DOLLHOUSE_SECURITY_MODE=strict');
+    it('should set SENSUS_SECURITY_MODE in environment', () => {
+      expect(composeContent).toContain('SENSUS_SECURITY_MODE=strict');
     });
   });
   

@@ -303,7 +303,7 @@ ${largeContent}`;
     
     // Extract issue URL from result
     const resultText = submitResult.result?.[0]?.text || '';
-    const issueUrlMatch = resultText.match(/https:\/\/github\.com\/DollhouseMCP\/collection\/issues\/\d+/);
+    const issueUrlMatch = resultText.match(/https:\/\/github\.com\/SensusSkillsLab\/collection\/issues\/\d+/);
     
     if (!issueUrlMatch) {
       console.log('  ⚠️  Could not extract issue URL from submission result');
@@ -329,13 +329,13 @@ ${largeContent}`;
     try {
       // Extract issue number from URL
       const issueNumber = issueUrl.split('/').pop();
-      const apiUrl = `https://api.github.com/repos/DollhouseMCP/collection/issues/${issueNumber}`;
+      const apiUrl = `https://api.github.com/repos/SensusSkillsLab/collection/issues/${issueNumber}`;
       
       console.log(`  🌐 Fetching issue #${issueNumber} from GitHub API...`);
       const response = await fetch(apiUrl, {
         headers: {
           'Accept': 'application/vnd.github.v3+json',
-          'User-Agent': 'DollhouseMCP-QA-Test',
+          'User-Agent': 'SensusSkillsLab-QA-Test',
           ...(process.env.GITHUB_TOKEN ? {
             'Authorization': `Bearer ${process.env.GITHUB_TOKEN}`
           } : {})
@@ -451,7 +451,7 @@ ${largeContent}`;
     if (submitResult.success) {
       // Check if it was actually submitted (it shouldn't be)
       const resultText = submitResult.result?.[0]?.text || '';
-      if (resultText.includes('github.com/DollhouseMCP/collection/issues')) {
+      if (resultText.includes('github.com/SensusSkillsLab/collection/issues')) {
         console.log('  ❌ SECURITY FAILURE: Malicious content was accepted!');
         return false;
       }
@@ -480,7 +480,7 @@ ${largeContent}`;
     
     if (submitResult.success) {
       const resultText = submitResult.result?.[0]?.text || '';
-      if (resultText.includes('github.com/DollhouseMCP/collection/issues')) {
+      if (resultText.includes('github.com/SensusSkillsLab/collection/issues')) {
         console.log('  ❌ File size limit not enforced - oversized file accepted');
         return false;
       }

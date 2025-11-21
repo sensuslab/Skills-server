@@ -5,12 +5,12 @@
  * This tests the dollhouse_config and sync_portfolio MCP tools
  */
 
-import { DollhouseMCPServer } from './dist/index.js';
+import { SensusSkillsLabServer } from './dist/index.js';
 
 async function testConfigTool() {
   console.log('\n=== Testing dollhouse_config Tool ===\n');
   
-  const server = new DollhouseMCPServer();
+  const server = new SensusSkillsLabServer();
   
   try {
     // Test 1: Get all config
@@ -61,7 +61,7 @@ async function testConfigTool() {
 async function testSyncTool() {
   console.log('\n=== Testing sync_portfolio Tool ===\n');
   
-  const server = new DollhouseMCPServer();
+  const server = new SensusSkillsLabServer();
   
   try {
     // Test 1: List remote (placeholder)

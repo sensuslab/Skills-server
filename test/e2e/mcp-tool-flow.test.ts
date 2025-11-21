@@ -39,7 +39,7 @@ class MCPTestServer {
         env: {
           ...process.env,
           GITHUB_TOKEN: this.env.githubToken,
-          DOLLHOUSE_USER: this.env.githubUser,
+          SENSUS_USER: this.env.githubUser,
           NODE_ENV: 'test'
         },
         stdio: ['pipe', 'pipe', 'pipe']
@@ -202,15 +202,15 @@ describeOrSkip('MCP Tool Integration Flow', () => {
       console.log('\n▶️ Test: Complete MCP tool flow simulation');
       
       // Import the actual server implementation to test tool handlers
-      const { DollhouseMCPServer } = await import('../../src/index.js');
+      const { SensusSkillsLabServer } = await import('../../src/index.js');
       
       // Create server instance with test configuration
       console.log('  1️⃣ Initializing MCP server with test config...');
-      const server = new DollhouseMCPServer();
+      const server = new SensusSkillsLabServer();
       
       // Set test environment
       process.env.GITHUB_TOKEN = testEnv.githubToken;
-      process.env.DOLLHOUSE_USER = testEnv.githubUser;
+      process.env.SENSUS_USER = testEnv.githubUser;
       
       // Initialize the server by calling the private initialization methods
       // These are normally called in run() but we can't use that in tests
@@ -338,8 +338,8 @@ describeOrSkip('MCP Tool Integration Flow', () => {
       
       console.log('\n▶️ Test: MCP tool auth error handling');
       
-      const { DollhouseMCPServer } = await import('../../src/index.js');
-      const server = new DollhouseMCPServer();
+      const { SensusSkillsLabServer } = await import('../../src/index.js');
+      const server = new SensusSkillsLabServer();
       
       // Set invalid token
       process.env.GITHUB_TOKEN = 'ghp_invalid_token';
@@ -371,8 +371,8 @@ describeOrSkip('MCP Tool Integration Flow', () => {
       
       console.log('\n▶️ Test: MCP tool error messages');
       
-      const { DollhouseMCPServer } = await import('../../src/index.js');
-      const server = new DollhouseMCPServer();
+      const { SensusSkillsLabServer } = await import('../../src/index.js');
+      const server = new SensusSkillsLabServer();
       
       process.env.GITHUB_TOKEN = testEnv.githubToken;
       await server['initializePortfolio']();

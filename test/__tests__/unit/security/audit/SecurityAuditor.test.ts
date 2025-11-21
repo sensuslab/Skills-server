@@ -23,7 +23,7 @@ describe('SecurityAuditor', () => {
       scanners: {
         code: {
           enabled: true,
-          rules: ['OWASP-Top-10', 'CWE-Top-25', 'DollhouseMCP-Security'],
+          rules: ['OWASP-Top-10', 'CWE-Top-25', 'SensusSkillsLab-Security'],
           exclude: ['node_modules/**']
         },
         dependencies: {
@@ -159,7 +159,7 @@ describe('SecurityAuditor', () => {
     });
   });
 
-  describe('DollhouseMCP Specific Rules', () => {
+  describe('SensusSkillsLab Specific Rules', () => {
     // Use the same detectAuditor that doesn't fail the build
     let detectAuditor: SecurityAuditor;
     

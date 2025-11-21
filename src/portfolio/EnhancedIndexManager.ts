@@ -1105,7 +1105,7 @@ export class EnhancedIndexManager {
    */
   private isTelemetryEnabled(): boolean {
     // Check environment variable or config
-    return process.env.DOLLHOUSE_TELEMETRY_ENABLED === 'true' ||
+    return process.env.SENSUS_TELEMETRY_ENABLED === 'true' ||
            EnhancedIndexManager.VERB_EXTRACTION_CONFIG.telemetry.enabled;
   }
 
@@ -1136,7 +1136,7 @@ export class EnhancedIndexManager {
     logger.info('Telemetry Report', report);
 
     // Future: Send to telemetry endpoint if configured
-    // if (process.env.DOLLHOUSE_TELEMETRY_ENDPOINT) {
+    // if (process.env.SENSUS_TELEMETRY_ENDPOINT) {
     //   this.sendTelemetryToEndpoint(report);
     // }
 

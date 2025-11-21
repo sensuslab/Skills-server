@@ -105,17 +105,17 @@ export class ConfigWizardCheck {
    * Get the wizard prompt message - friendly for non-technical users
    */
   private getWizardPrompt(): string {
-    return `🎨 **Welcome to DollhouseMCP!**
+    return `🎨 **Welcome to SensusSkillsLab!**
 
-Hi there! I see this is your first time here. DollhouseMCP helps you create powerful customization elements for your AI assistant - and it's easier than you might think!
+Hi there! I see this is your first time here. SensusSkillsLab helps you create powerful customization elements for your AI assistant - and it's easier than you might think!
 
-**What can you do with DollhouseMCP?**
+**What can you do with SensusSkillsLab?**
 
 🎭 **Personas** - Change your AI's personality (make it funny, professional, creative, or anything you imagine)
 💡 **Skills** - Give your AI new abilities like taking meeting notes, reviewing code, or organizing your thoughts
 📝 **Templates** - Create reusable formats for emails, documentation, resumes, and more
 🤖 **Agents** - Build smart assistants that handle specific tasks automatically
-✨ **And more!** - Just describe what you want, and DollhouseMCP will help you create it
+✨ **And more!** - Just describe what you want, and SensusSkillsLab will help you create it
 
 The best part? Everything you create is saved and persistent. Your custom tools and assistants will be there whenever you need them. You can modify them anytime just by asking!
 
@@ -143,9 +143,9 @@ Don't worry - this only takes a minute, and you can change any settings later! �
    */
   private getUpdateWizardPrompt(): string {
     // This template can be customized for each release
-    return `🎉 **DollhouseMCP Has New Features!**
+    return `🎉 **SensusSkillsLab Has New Features!**
 
-Welcome back! We've added some exciting new capabilities since you last used DollhouseMCP.
+Welcome back! We've added some exciting new capabilities since you last used SensusSkillsLab.
 
 **What's New:**
 - Enhanced configuration options
@@ -158,7 +158,7 @@ Just say:
 - "Show me what's new" → I'll guide you through the updates
 - "Skip for now" → Continue with your work
 
-You can always ask "What's new in DollhouseMCP?" later to see this again.`;
+You can always ask "What's new in SensusSkillsLab?" later to see this again.`;
   }
 
   /**

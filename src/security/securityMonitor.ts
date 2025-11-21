@@ -1,5 +1,5 @@
 /**
- * Security Monitor for DollhouseMCP
+ * Security Monitor for SensusSkillsLab
  * 
  * Centralized security event logging and monitoring system
  * for tracking and alerting on security-related events.
@@ -96,7 +96,7 @@ export class SecurityMonitor {
     });
     
     // If in production mode with proper config, send actual alerts
-    if (process.env.DOLLHOUSE_SECURITY_ALERTS === 'true') {
+    if (process.env.SENSUS_SECURITY_ALERTS === 'true') {
       // TODO: Implement actual alert mechanisms
     }
   }

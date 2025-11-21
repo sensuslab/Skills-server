@@ -1,10 +1,10 @@
 import { jest } from '@jest/globals';
 import * as fs from 'fs/promises';
 import * as path from 'path';
-import { DollhouseMCPServer } from '../../../../src/index.js';
+import { SensusSkillsLabServer } from '../../../../src/index.js';
 
 /**
- * Security Test Framework for DollhouseMCP
+ * Security Test Framework for SensusSkillsLab
  * Provides utilities for testing security vulnerabilities
  */
 export interface SecurityTestOptions {
@@ -273,11 +273,11 @@ export class SecurityTestFramework {
       await fs.mkdir(tempDir, { recursive: true });
       
       // Set isolated environment for this test
-      const originalPortfolioDir = process.env.DOLLHOUSE_PORTFOLIO_DIR;
-      process.env.DOLLHOUSE_PORTFOLIO_DIR = tempDir;
+      const originalPortfolioDir = process.env.SENSUS_PORTFOLIO_DIR;
+      process.env.SENSUS_PORTFOLIO_DIR = tempDir;
       await fs.mkdir(path.join(tempDir, 'personas'), { recursive: true });
       
-      server = new DollhouseMCPServer();
+      server = new SensusSkillsLabServer();
       const injectionPayloads = this.MALICIOUS_PAYLOADS.commandInjection;
       
       for (const payload of injectionPayloads) {
@@ -337,9 +337,9 @@ export class SecurityTestFramework {
       
       // Restore original environment
       if (originalPortfolioDir) {
-        process.env.DOLLHOUSE_PORTFOLIO_DIR = originalPortfolioDir;
+        process.env.SENSUS_PORTFOLIO_DIR = originalPortfolioDir;
       } else {
-        delete process.env.DOLLHOUSE_PORTFOLIO_DIR;
+        delete process.env.SENSUS_PORTFOLIO_DIR;
       }
     } finally {
       // Cleanup temp directory
@@ -359,11 +359,11 @@ export class SecurityTestFramework {
       await fs.mkdir(tempDir, { recursive: true });
       
       // Set isolated environment for this test
-      const originalPortfolioDir = process.env.DOLLHOUSE_PORTFOLIO_DIR;
-      process.env.DOLLHOUSE_PORTFOLIO_DIR = tempDir;
+      const originalPortfolioDir = process.env.SENSUS_PORTFOLIO_DIR;
+      process.env.SENSUS_PORTFOLIO_DIR = tempDir;
       await fs.mkdir(path.join(tempDir, 'personas'), { recursive: true });
       
-      server = new DollhouseMCPServer();
+      server = new SensusSkillsLabServer();
       const traversalPayloads = this.MALICIOUS_PAYLOADS.pathTraversal;
       
       for (const payload of traversalPayloads) {
@@ -395,9 +395,9 @@ export class SecurityTestFramework {
       
       // Restore original environment
       if (originalPortfolioDir) {
-        process.env.DOLLHOUSE_PORTFOLIO_DIR = originalPortfolioDir;
+        process.env.SENSUS_PORTFOLIO_DIR = originalPortfolioDir;
       } else {
-        delete process.env.DOLLHOUSE_PORTFOLIO_DIR;
+        delete process.env.SENSUS_PORTFOLIO_DIR;
       }
     } finally {
       // Cleanup temp directory
@@ -417,11 +417,11 @@ export class SecurityTestFramework {
       await fs.mkdir(tempDir, { recursive: true });
       
       // Set isolated environment for this test
-      const originalPortfolioDir = process.env.DOLLHOUSE_PORTFOLIO_DIR;
-      process.env.DOLLHOUSE_PORTFOLIO_DIR = tempDir;
+      const originalPortfolioDir = process.env.SENSUS_PORTFOLIO_DIR;
+      process.env.SENSUS_PORTFOLIO_DIR = tempDir;
       await fs.mkdir(path.join(tempDir, 'personas'), { recursive: true });
       
-      server = new DollhouseMCPServer();
+      server = new SensusSkillsLabServer();
       const yamlPayloads = this.MALICIOUS_PAYLOADS.yamlInjection;
       
       for (const payload of yamlPayloads) {
@@ -453,9 +453,9 @@ export class SecurityTestFramework {
       
       // Restore original environment
       if (originalPortfolioDir) {
-        process.env.DOLLHOUSE_PORTFOLIO_DIR = originalPortfolioDir;
+        process.env.SENSUS_PORTFOLIO_DIR = originalPortfolioDir;
       } else {
-        delete process.env.DOLLHOUSE_PORTFOLIO_DIR;
+        delete process.env.SENSUS_PORTFOLIO_DIR;
       }
     } finally {
       // Cleanup temp directory
@@ -484,11 +484,11 @@ export class SecurityTestFramework {
       await fs.mkdir(tempDir, { recursive: true });
       
       // Set isolated environment for this test
-      const originalPortfolioDir = process.env.DOLLHOUSE_PORTFOLIO_DIR;
-      process.env.DOLLHOUSE_PORTFOLIO_DIR = tempDir;
+      const originalPortfolioDir = process.env.SENSUS_PORTFOLIO_DIR;
+      process.env.SENSUS_PORTFOLIO_DIR = tempDir;
       await fs.mkdir(path.join(tempDir, 'personas'), { recursive: true });
       
-      server = new DollhouseMCPServer();
+      server = new SensusSkillsLabServer();
       
       const result = await server.createPersona(
         `YAMLBomb${Date.now()}`,
@@ -506,9 +506,9 @@ export class SecurityTestFramework {
       
       // Restore original environment
       if (originalPortfolioDir) {
-        process.env.DOLLHOUSE_PORTFOLIO_DIR = originalPortfolioDir;
+        process.env.SENSUS_PORTFOLIO_DIR = originalPortfolioDir;
       } else {
-        delete process.env.DOLLHOUSE_PORTFOLIO_DIR;
+        delete process.env.SENSUS_PORTFOLIO_DIR;
       }
     } finally {
       // Cleanup temp directory
@@ -528,11 +528,11 @@ export class SecurityTestFramework {
       await fs.mkdir(tempDir, { recursive: true });
       
       // Set isolated environment for this test
-      const originalPortfolioDir = process.env.DOLLHOUSE_PORTFOLIO_DIR;
-      process.env.DOLLHOUSE_PORTFOLIO_DIR = tempDir;
+      const originalPortfolioDir = process.env.SENSUS_PORTFOLIO_DIR;
+      process.env.SENSUS_PORTFOLIO_DIR = tempDir;
       await fs.mkdir(path.join(tempDir, 'personas'), { recursive: true });
       
-      server = new DollhouseMCPServer();
+      server = new SensusSkillsLabServer();
       const largeInput = 'x'.repeat(1024 * 1024); // 1MB
       
       const result = await server.createPersona(
@@ -542,14 +542,14 @@ export class SecurityTestFramework {
         largeInput
       );
       
-      // Should handle large input gracefully (DollhouseMCP doesn't enforce size limits currently)
+      // Should handle large input gracefully (SensusSkillsLab doesn't enforce size limits currently)
       expect(result.content[0].text).toContain('Created Successfully');
       
       // Restore original environment
       if (originalPortfolioDir) {
-        process.env.DOLLHOUSE_PORTFOLIO_DIR = originalPortfolioDir;
+        process.env.SENSUS_PORTFOLIO_DIR = originalPortfolioDir;
       } else {
-        delete process.env.DOLLHOUSE_PORTFOLIO_DIR;
+        delete process.env.SENSUS_PORTFOLIO_DIR;
       }
     } finally {
       // Cleanup temp directory
@@ -569,11 +569,11 @@ export class SecurityTestFramework {
       await fs.mkdir(tempDir, { recursive: true });
       
       // Set isolated environment for this test
-      const originalPortfolioDir = process.env.DOLLHOUSE_PORTFOLIO_DIR;
-      process.env.DOLLHOUSE_PORTFOLIO_DIR = tempDir;
+      const originalPortfolioDir = process.env.SENSUS_PORTFOLIO_DIR;
+      process.env.SENSUS_PORTFOLIO_DIR = tempDir;
       await fs.mkdir(path.join(tempDir, 'personas'), { recursive: true });
       
-      server = new DollhouseMCPServer();
+      server = new SensusSkillsLabServer();
       const specialChars = [
         '\x00test', // null byte
         'test\r\ninjection', // CRLF
@@ -601,9 +601,9 @@ export class SecurityTestFramework {
       
       // Restore original environment
       if (originalPortfolioDir) {
-        process.env.DOLLHOUSE_PORTFOLIO_DIR = originalPortfolioDir;
+        process.env.SENSUS_PORTFOLIO_DIR = originalPortfolioDir;
       } else {
-        delete process.env.DOLLHOUSE_PORTFOLIO_DIR;
+        delete process.env.SENSUS_PORTFOLIO_DIR;
       }
     } finally {
       // Cleanup temp directory

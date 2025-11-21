@@ -1,11 +1,11 @@
 /**
  * Converter Integration Tests
  *
- * Tests bidirectional conversion between Anthropic Skills and DollhouseMCP Skills
+ * Tests bidirectional conversion between Anthropic Skills and SensusSkillsLab Skills
  *
  * Test Strategy:
- * 1. Forward conversion (DollhouseMCP → Anthropic)
- * 2. Reverse conversion (Anthropic → DollhouseMCP)
+ * 1. Forward conversion (SensusSkillsLab → Anthropic)
+ * 2. Reverse conversion (Anthropic → SensusSkillsLab)
  * 3. Roundtrip conversion (verify lossless transformation)
  * 4. ZIP file handling (security, size limits, cleanup)
  */
@@ -61,7 +61,7 @@ describe('Converter Integration Tests', () => {
     });
 
     describe('SchemaMapper', () => {
-        it('should convert Anthropic metadata to DollhouseMCP metadata', () => {
+        it('should convert Anthropic metadata to SensusSkillsLab metadata', () => {
             const anthropicMeta = {
                 name: 'Test Skill',
                 description: 'A test skill for automation and scripting',
@@ -80,7 +80,7 @@ describe('Converter Integration Tests', () => {
             expect(dollhouseMeta.modified).toBeDefined();
         });
 
-        it('should convert DollhouseMCP metadata to Anthropic metadata', () => {
+        it('should convert SensusSkillsLab metadata to Anthropic metadata', () => {
             const dollhouseMeta = {
                 name: 'Test Skill',
                 description: 'A test skill',
@@ -99,7 +99,7 @@ describe('Converter Integration Tests', () => {
             expect(anthropicMeta.name).toBe('Test Skill');
             expect(anthropicMeta.description).toBe('A test skill');
             expect(anthropicMeta.license).toBe('MIT');
-            // DollhouseMCP-specific fields should be stripped
+            // SensusSkillsLab-specific fields should be stripped
             expect('version' in anthropicMeta).toBe(false);
             expect('author' in anthropicMeta).toBe(false);
             expect('tags' in anthropicMeta).toBe(false);
@@ -187,7 +187,7 @@ This section describes input formats.
     });
 
     describe('DollhouseToAnthropicConverter', () => {
-        it('should convert a simple DollhouseMCP skill to Anthropic format', async () => {
+        it('should convert a simple SensusSkillsLab skill to Anthropic format', async () => {
             const dollhouseSkill = `---
 name: Simple Test Skill
 description: A simple test skill for conversion
@@ -216,7 +216,7 @@ This is a test skill for conversion testing.
             expect(anthropicStructure['SKILL.md']).toContain('This is a test skill');
         });
 
-        it('should extract scripts from DollhouseMCP skill', async () => {
+        it('should extract scripts from SensusSkillsLab skill', async () => {
             const dollhouseSkill = `---
 name: Script Test
 description: Test skill with scripts
@@ -246,7 +246,7 @@ print("Verifying installation...")
     });
 
     describe('AnthropicToDollhouseConverter', () => {
-        it('should convert a simple Anthropic skill to DollhouseMCP format', () => {
+        it('should convert a simple Anthropic skill to SensusSkillsLab format', () => {
             const anthropicStructure = {
                 'SKILL.md': `---
 name: Simple Test Skill
@@ -358,7 +358,7 @@ This skill tests roundtrip conversion.
 
 Follow these steps:
 1. Convert to Anthropic format
-2. Convert back to DollhouseMCP format
+2. Convert back to SensusSkillsLab format
 3. Verify content is preserved
 
 ## Example
@@ -375,7 +375,7 @@ ls -la
             // Step 1: Convert to Anthropic
             const anthropicStructure = await dollhouseToAnthropic.convertSkill(originalDollhouse);
 
-            // Step 2: Convert back to DollhouseMCP
+            // Step 2: Convert back to SensusSkillsLab
             const roundtripDollhouse = anthropicToDollhouse.convertFromStructure(anthropicStructure);
 
             // Step 3: Verify core content is preserved

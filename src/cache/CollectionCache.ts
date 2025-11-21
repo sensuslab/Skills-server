@@ -32,7 +32,7 @@ export class CollectionCache {
   
   constructor(baseDir?: string) {
     // Use environment variable if set, otherwise fall back to parameter or default
-    const envCacheDir = process.env.DOLLHOUSE_CACHE_DIR;
+    const envCacheDir = process.env.SENSUS_CACHE_DIR;
     if (envCacheDir) {
       this.cacheDir = envCacheDir;
       logger.debug(`CollectionCache: Using environment cache directory: ${this.cacheDir}`);

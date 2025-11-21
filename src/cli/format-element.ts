@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 
 /**
- * CLI command for formatting/cleaning DollhouseMCP elements
+ * CLI command for formatting/cleaning SensusSkillsLab elements
  *
  * Usage:
  *   npx dollhouse format-element <file>
@@ -28,7 +28,7 @@ const program = new Command();
 
 program
   .name('format-element')
-  .description('Format and clean malformed DollhouseMCP elements')
+  .description('Format and clean malformed SensusSkillsLab elements')
   .argument('[files...]', 'Element files to format')
   .option('-i, --in-place', 'Format files in place', false)
   .option('-b, --backup', 'Create backup files when using --in-place', true)

@@ -34,7 +34,7 @@ describe('Security Audit Suppressions', () => {
       it('should handle various CI path formats', () => {
         const paths = [
           '/home/runner/work/mcp-server/mcp-server/src/update/UpdateManager.ts',
-          '/Users/developer/Projects/DollhouseMCP/src/update/UpdateManager.ts',
+          '/Users/developer/Projects/SensusSkillsLab/src/update/UpdateManager.ts',
           '/workspace/project/src/update/UpdateManager.ts',
           'C:\\workspace\\mcp-server\\src\\update\\UpdateManager.ts'
         ];

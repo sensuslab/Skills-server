@@ -11,7 +11,7 @@ import { SecurityError } from '../errors/SecurityError.js';
 
 export class PersonaDetails {
   private githubClient: GitHubClient;
-  private baseUrl = 'https://api.github.com/repos/DollhouseMCP/collection/contents';
+  private baseUrl = 'https://api.github.com/repos/SensusSkillsLab/collection/contents';
   
   constructor(githubClient: GitHubClient) {
     this.githubClient = githubClient;

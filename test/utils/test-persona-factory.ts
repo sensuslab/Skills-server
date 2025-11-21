@@ -133,7 +133,7 @@ This is a test persona created for QA validation.
 
 ## Instructions
 
-You are a helpful test assistant created for validating the DollhouseMCP portfolio sync functionality.
+You are a helpful test assistant created for validating the SensusSkillsLab portfolio sync functionality.
 
 ## Test Markers
 

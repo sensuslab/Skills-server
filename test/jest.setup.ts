@@ -20,8 +20,8 @@ process.env.PERSONAS_DIR = 'test-personas';
  * Production path validation - prevent tests from accessing production portfolios
  */
 function validateEnvironmentSafety(): void {
-  const portfolioDir = process.env.DOLLHOUSE_PORTFOLIO_DIR;
-  const personasDir = process.env.DOLLHOUSE_PERSONAS_DIR; // Legacy
+  const portfolioDir = process.env.SENSUS_PORTFOLIO_DIR;
+  const personasDir = process.env.SENSUS_PERSONAS_DIR; // Legacy
   
   // Check portfolio directory
   if (portfolioDir && isProductionPath(portfolioDir)) {
@@ -35,7 +35,7 @@ function validateEnvironmentSafety(): void {
     throw new Error(
       `SECURITY ERROR: Test environment is pointing to production portfolio: ${portfolioDir}. ` +
       `Tests must use temporary directories only. ` +
-      `Remove DOLLHOUSE_PORTFOLIO_DIR or set it to a test directory.`
+      `Remove SENSUS_PORTFOLIO_DIR or set it to a test directory.`
     );
   }
   
@@ -46,11 +46,11 @@ function validateEnvironmentSafety(): void {
       type: 'TEST_ENVIRONMENT_DEPRECATED_VAR',
       severity: 'MEDIUM',
       source: 'jest.setup.validateEnvironmentSafety',
-      details: `Deprecated DOLLHOUSE_PERSONAS_DIR pointing to production: ${personasDir}`
+      details: `Deprecated SENSUS_PERSONAS_DIR pointing to production: ${personasDir}`
     });
     throw new Error(
-      `SECURITY ERROR: Test environment is using deprecated DOLLHOUSE_PERSONAS_DIR pointing to production: ${personasDir}. ` +
-      `Update tests to use DOLLHOUSE_PORTFOLIO_DIR with a test directory.`
+      `SECURITY ERROR: Test environment is using deprecated SENSUS_PERSONAS_DIR pointing to production: ${personasDir}. ` +
+      `Update tests to use SENSUS_PORTFOLIO_DIR with a test directory.`
     );
   }
   
@@ -71,8 +71,8 @@ function validateEnvironmentSafety(): void {
  */
 function checkDangerousEnvironment(): void {
   const dangerousVars = [
-    { name: 'DOLLHOUSE_AUTO_SUBMIT_TO_COLLECTION', warning: 'Auto-submission should be disabled in tests' },
-    { name: 'DOLLHOUSE_LOAD_TEST_DATA', warning: 'Test data loading may affect test isolation' },
+    { name: 'SENSUS_AUTO_SUBMIT_TO_COLLECTION', warning: 'Auto-submission should be disabled in tests' },
+    { name: 'SENSUS_LOAD_TEST_DATA', warning: 'Test data loading may affect test isolation' },
     { name: 'GITHUB_TOKEN', warning: 'Real GitHub token detected - tests should use mocks' }
   ];
   
@@ -95,10 +95,10 @@ function initializeTestEnvironment(): void {
     checkDangerousEnvironment();
     
     // Set safe defaults
-    process.env.DOLLHOUSE_AUTO_SUBMIT_TO_COLLECTION = 'false';
+    process.env.SENSUS_AUTO_SUBMIT_TO_COLLECTION = 'false';
     
     // Ensure clean state
-    delete process.env.DOLLHOUSE_PERSONAS_DIR; // Remove deprecated variable
+    delete process.env.SENSUS_PERSONAS_DIR; // Remove deprecated variable
     
     console.log('✅ Test environment initialized safely');
     

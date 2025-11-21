@@ -29,29 +29,29 @@ describe('Indicator Configuration', () => {
     });
 
     it('should override enabled setting from environment', () => {
-      process.env.DOLLHOUSE_INDICATOR_ENABLED = 'false';
+      process.env.SENSUS_INDICATOR_ENABLED = 'false';
       const config = loadIndicatorConfig();
       expect(config.enabled).toBe(false);
     });
 
     it('should override style from environment', () => {
-      process.env.DOLLHOUSE_INDICATOR_STYLE = 'minimal';
+      process.env.SENSUS_INDICATOR_STYLE = 'minimal';
       const config = loadIndicatorConfig();
       expect(config.style).toBe('minimal');
     });
 
     it('should set custom format and style when format is provided', () => {
-      process.env.DOLLHOUSE_INDICATOR_FORMAT = '{name} ({version})';
+      process.env.SENSUS_INDICATOR_FORMAT = '{name} ({version})';
       const config = loadIndicatorConfig();
       expect(config.style).toBe('custom');
       expect(config.customFormat).toBe('{name} ({version})');
     });
 
     it('should override multiple settings from environment', () => {
-      process.env.DOLLHOUSE_INDICATOR_EMOJI = '🤖';
-      process.env.DOLLHOUSE_INDICATOR_SHOW_VERSION = 'false';
-      process.env.DOLLHOUSE_INDICATOR_SHOW_AUTHOR = 'false';
-      process.env.DOLLHOUSE_INDICATOR_BRACKETS = 'round';
+      process.env.SENSUS_INDICATOR_EMOJI = '🤖';
+      process.env.SENSUS_INDICATOR_SHOW_VERSION = 'false';
+      process.env.SENSUS_INDICATOR_SHOW_AUTHOR = 'false';
+      process.env.SENSUS_INDICATOR_BRACKETS = 'round';
       
       const config = loadIndicatorConfig();
       expect(config.emoji).toBe('🤖');

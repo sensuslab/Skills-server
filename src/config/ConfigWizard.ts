@@ -1,5 +1,5 @@
 /**
- * ConfigWizard - Interactive configuration wizard for new DollhouseMCP installations
+ * ConfigWizard - Interactive configuration wizard for new SensusSkillsLab installations
  * 
  * Features:
  * - Guided walkthrough of all configuration options
@@ -65,10 +65,10 @@ export class ConfigWizard {
    */
   async promptInitial(): Promise<'yes' | 'skip' | 'never'> {
     console.log('\n' + chalk.cyan('═'.repeat(60)));
-    console.log(chalk.cyan.bold('  Welcome to DollhouseMCP! 🎭'));
+    console.log(chalk.cyan.bold('  Welcome to SensusSkillsLab! 🎭'));
     console.log(chalk.cyan('═'.repeat(60)) + '\n');
     
-    console.log(chalk.yellow('This appears to be your first time using DollhouseMCP.'));
+    console.log(chalk.yellow('This appears to be your first time using SensusSkillsLab.'));
     console.log('Would you like a guided walkthrough of the configuration options?\n');
     
     console.log(chalk.green('  [1]') + ' Yes, guide me through the configuration');
@@ -209,7 +209,7 @@ export class ConfigWizard {
    */
   private async runGitHubSection(): Promise<boolean> {
     console.log('\n' + chalk.cyan.bold('=== GitHub Integration ==='));
-    console.log('DollhouseMCP can sync your personas with GitHub for backup and sharing.\n');
+    console.log('SensusSkillsLab can sync your personas with GitHub for backup and sharing.\n');
 
     const setupGitHub = await this.promptYesNo('Would you like to set up GitHub integration?', false);
     
@@ -293,7 +293,7 @@ export class ConfigWizard {
    */
   private async runCollectionSection(): Promise<boolean> {
     console.log('\n' + chalk.cyan.bold('=== Collection Settings ==='));
-    console.log('The DollhouseMCP Collection is our community marketplace.\n');
+    console.log('The SensusSkillsLab Collection is our community marketplace.\n');
 
     const autoSubmit = await this.promptYesNo('Auto-submit to collection when uploading?', false);
     await this.configManager.updateSetting('collection.auto_submit', autoSubmit);
@@ -312,7 +312,7 @@ export class ConfigWizard {
    */
   private async runDisplaySection(): Promise<boolean> {
     console.log('\n' + chalk.cyan.bold('=== Display Settings ==='));
-    console.log('How DollhouseMCP appears in your terminal.\n');
+    console.log('How SensusSkillsLab appears in your terminal.\n');
 
     const showIndicators = await this.promptYesNo('Show persona indicators in responses?', true);
     await this.configManager.updateSetting('display.persona_indicators.enabled', showIndicators);

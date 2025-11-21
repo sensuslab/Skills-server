@@ -1,5 +1,5 @@
 /**
- * ContentExtractor - Extracts components from DollhouseMCP skills for Anthropic conversion
+ * ContentExtractor - Extracts components from SensusSkillsLab skills for Anthropic conversion
  *
  * Identifies and extracts:
  * - Code blocks (bash, python, etc.) → scripts/
@@ -26,7 +26,7 @@ export interface ExtractedSection {
 
 export class ContentExtractor {
     /**
-     * Parse DollhouseMCP markdown content and identify extractable sections
+     * Parse SensusSkillsLab markdown content and identify extractable sections
      * REFACTORED: Simplified by extracting code block and section handling logic
      */
     extractSections(content: string): ExtractedSection[] {

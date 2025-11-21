@@ -42,7 +42,7 @@ describe('PatternEncryptor', () => {
           enabled: true,
           secret: undefined,
         })
-      ).rejects.toThrow('DOLLHOUSE_ENCRYPTION_SECRET');
+      ).rejects.toThrow('SENSUS_ENCRYPTION_SECRET');
     });
 
     it('should not require secret when disabled', async () => {

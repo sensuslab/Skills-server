@@ -2,12 +2,12 @@
 
 // Defensive error handling for npx/CLI execution
 process.on('uncaughtException', (error) => {
-  console.error('[DollhouseMCP] Server startup failed');
+  console.error('[SensusSkillsLab] Server startup failed');
   process.exit(1);
 });
 
 process.on('unhandledRejection', (reason, promise) => {
-  console.error('[DollhouseMCP] Server startup failed');
+  console.error('[SensusSkillsLab] Server startup failed');
   process.exit(1);
 });
 
@@ -72,11 +72,11 @@ const EXECUTION_ENV = {
 };
 
 // Only log execution environment in debug mode
-if (process.env.DOLLHOUSE_DEBUG) {
-  console.error('[DollhouseMCP] Debug mode enabled');
+if (process.env.SENSUS_DEBUG) {
+  console.error('[SensusSkillsLab] Debug mode enabled');
 }
 
-export class DollhouseMCPServer implements IToolHandler {
+export class SensusSkillsLabServer implements IToolHandler {
   private server: Server;
   public personasDir: string | null;
   private personas: Map<string, Persona> = new Map();
@@ -180,7 +180,7 @@ export class DollhouseMCPServer implements IToolHandler {
     // PathValidator will be initialized after migration completes
     
     // Load user identity from environment variables
-    this.currentUser = process.env.DOLLHOUSE_USER || null;
+    this.currentUser = process.env.SENSUS_USER || null;
     
     // Load indicator configuration
     this.indicatorConfig = loadIndicatorConfig();
@@ -291,7 +291,7 @@ export class DollhouseMCPServer implements IToolHandler {
         await this.completeInitialization();
         logger.info("Portfolio and personas initialized successfully (lazy)");
       } catch (error) {
-        ErrorHandler.logError('DollhouseMCPServer.ensureInitialized', error);
+        ErrorHandler.logError('SensusSkillsLabServer.ensureInitialized', error);
         throw error;
       }
     })();
@@ -316,7 +316,7 @@ export class DollhouseMCPServer implements IToolHandler {
         logger.debug(`Collection cache already valid with ${stats.itemCount} items`);
       }
     } catch (error) {
-      ErrorHandler.logError('DollhouseMCPServer.initializeCollectionCache', error);
+      ErrorHandler.logError('SensusSkillsLabServer.initializeCollectionCache', error);
       // Don't throw - cache failures shouldn't prevent server startup
     }
   }
@@ -376,7 +376,7 @@ export class DollhouseMCPServer implements IToolHandler {
 
       logger.debug('MCP resource handlers registered successfully');
     } catch (error) {
-      ErrorHandler.logError('DollhouseMCPServer.setupResourceHandlers', error);
+      ErrorHandler.logError('SensusSkillsLabServer.setupResourceHandlers', error);
       // Don't throw - resource setup failures shouldn't prevent server startup
       logger.warn('Failed to setup MCP resource handlers, continuing without resources');
     }
@@ -523,7 +523,7 @@ export class DollhouseMCPServer implements IToolHandler {
         logger.info(`Created personas directory at: ${this.personasDir}`);
         // Continue to try loading (directory will be empty)
       } catch (mkdirError) {
-        ErrorHandler.logError('DollhouseMCPServer.loadPersonas.mkdir', mkdirError, { personasDir: this.personasDir });
+        ErrorHandler.logError('SensusSkillsLabServer.loadPersonas.mkdir', mkdirError, { personasDir: this.personasDir });
         // Don't throw - empty portfolio is valid
         this.personas.clear();
         return;
@@ -540,7 +540,7 @@ export class DollhouseMCPServer implements IToolHandler {
       this.personas.clear();
       
       if (markdownFiles.length === 0) {
-        logger.info('[DollhouseMCP] No personas found in portfolio. Use browse_collection to install some!');
+        logger.info('[SensusSkillsLab] No personas found in portfolio. Use browse_collection to install some!');
       }
 
       for (const file of markdownFiles) {
@@ -594,17 +594,17 @@ export class DollhouseMCPServer implements IToolHandler {
           this.personas.set(file, persona);
           logger.debug(`Loaded persona: ${metadata.name} (${uniqueId}`);
         } catch (error) {
-          ErrorHandler.logError('DollhouseMCPServer.loadPersonas.loadFile', error, { file });
+          ErrorHandler.logError('SensusSkillsLabServer.loadPersonas.loadFile', error, { file });
         }
       }
     } catch (error) {
       // Handle ENOENT gracefully - directory might not exist yet
       if ((error as any).code === 'ENOENT') {
-        logger.info('[DollhouseMCP] Personas directory does not exist yet - portfolio is empty');
+        logger.info('[SensusSkillsLab] Personas directory does not exist yet - portfolio is empty');
         this.personas.clear();
         return;
       }
-      ErrorHandler.logError('DollhouseMCPServer.loadPersonas', error);
+      ErrorHandler.logError('SensusSkillsLabServer.loadPersonas', error);
       this.personas.clear();
     }
   }
@@ -630,7 +630,7 @@ export class DollhouseMCPServer implements IToolHandler {
         content: [
           {
             type: "text",
-            text: `${this.getPersonaIndicator()}You don't have any personas installed yet. Would you like to browse the DollhouseMCP collection on GitHub to see what's available? I can show you personas for creative writing, technical analysis, and more. Just say "yes" or use 'browse_collection'.`,
+            text: `${this.getPersonaIndicator()}You don't have any personas installed yet. Would you like to browse the SensusSkillsLab collection on GitHub to see what's available? I can show you personas for creative writing, technical analysis, and more. Just say "yes" or use 'browse_collection'.`,
           },
         ],
       };
@@ -818,7 +818,7 @@ export class DollhouseMCPServer implements IToolHandler {
             return {
               content: [{
                 type: "text",
-                text: "No skills are currently installed. The DollhouseMCP collection has skills for code review, data analysis, creative writing and more. Would you like me to show you what's available? Just say \"yes\" or I can help you create a custom skill."
+                text: "No skills are currently installed. The SensusSkillsLab collection has skills for code review, data analysis, creative writing and more. Would you like me to show you what's available? Just say \"yes\" or I can help you create a custom skill."
               }]
             };
           }
@@ -869,7 +869,7 @@ export class DollhouseMCPServer implements IToolHandler {
             return {
               content: [{
                 type: "text",
-                text: "No agents installed yet. Agents are autonomous helpers that can work on tasks independently. The DollhouseMCP collection includes task managers, research assistants, and more. Would you like to browse available agents or learn how to create your own?"
+                text: "No agents installed yet. Agents are autonomous helpers that can work on tasks independently. The SensusSkillsLab collection includes task managers, research assistants, and more. Would you like to browse available agents or learn how to create your own?"
               }]
             };
           }
@@ -924,7 +924,7 @@ export class DollhouseMCPServer implements IToolHandler {
           };
       }
     } catch (error) {
-      ErrorHandler.logError('DollhouseMCPServer.handleListElements', error, { type });
+      ErrorHandler.logError('SensusSkillsLabServer.handleListElements', error, { type });
       return {
         content: [{
           type: "text",
@@ -1049,7 +1049,7 @@ export class DollhouseMCPServer implements IToolHandler {
           };
       }
     } catch (error) {
-      ErrorHandler.logError('DollhouseMCPServer.handleActivateElement', error, { type, name });
+      ErrorHandler.logError('SensusSkillsLabServer.handleActivateElement', error, { type, name });
       return {
         content: [{
           type: "text",
@@ -3133,7 +3133,7 @@ export class DollhouseMCPServer implements IToolHandler {
       // Set the validated user identity
       this.currentUser = validatedUsername;
       if (validatedEmail) {
-        process.env.DOLLHOUSE_EMAIL = validatedEmail;
+        process.env.SENSUS_EMAIL = validatedEmail;
       }
 
       return {
@@ -3145,8 +3145,8 @@ export class DollhouseMCPServer implements IToolHandler {
             `${validatedEmail ? `📧 **Email:** ${validatedEmail}\n` : ''}` +
             `\n🎯 **Next Steps:**\n` +
             `• New personas you create will be attributed to "${validatedUsername}"\n` +
-            `• Set environment variable \`DOLLHOUSE_USER=${validatedUsername}\` to persist this setting\n` +
-            `${validatedEmail ? `• Set environment variable \`DOLLHOUSE_EMAIL=${validatedEmail}\` for contact info\n` : ''}` +
+            `• Set environment variable \`SENSUS_USER=${validatedUsername}\` to persist this setting\n` +
+            `${validatedEmail ? `• Set environment variable \`SENSUS_EMAIL=${validatedEmail}\` for contact info\n` : ''}` +
             `• Use \`clear_user_identity\` to return to anonymous mode`,
           },
         ],
@@ -3167,7 +3167,7 @@ export class DollhouseMCPServer implements IToolHandler {
   }
 
   async getUserIdentity() {
-    const email = process.env.DOLLHOUSE_EMAIL;
+    const email = process.env.SENSUS_EMAIL;
     
     if (!this.currentUser) {
       return {
@@ -3179,7 +3179,7 @@ export class DollhouseMCPServer implements IToolHandler {
             `📝 **Attribution:** Personas will use anonymous IDs\n\n` +
             `**To set your identity:**\n` +
             `• Use: \`set_user_identity "your-username"\`\n` +
-            `• Or set environment variable: \`DOLLHOUSE_USER=your-username\``,
+            `• Or set environment variable: \`SENSUS_USER=your-username\``,
           },
         ],
       };
@@ -3195,8 +3195,8 @@ export class DollhouseMCPServer implements IToolHandler {
           `${email ? `📧 **Email:** ${email}\n` : ''}` +
           `📝 **Attribution:** New personas will be credited to "${this.currentUser}"\n\n` +
           `**Environment Variables:**\n` +
-          `• \`DOLLHOUSE_USER=${this.currentUser}\`\n` +
-          `${email ? `• \`DOLLHOUSE_EMAIL=${email}\`\n` : ''}` +
+          `• \`SENSUS_USER=${this.currentUser}\`\n` +
+          `${email ? `• \`SENSUS_EMAIL=${email}\`\n` : ''}` +
           `\n**Management:**\n` +
           `• Use \`clear_user_identity\` to return to anonymous mode\n` +
           `• Use \`set_user_identity "new-username"\` to change username`,
@@ -3220,7 +3220,7 @@ export class DollhouseMCPServer implements IToolHandler {
               `🔒 **Current:** Anonymous mode\n\n` +
               `📝 **Effect:** New personas will use anonymous IDs\n\n` +
               `⚠️ **Note:** This only affects the current session.\n` +
-              `To persist this change, unset the \`DOLLHOUSE_USER\` environment variable.`
+              `To persist this change, unset the \`SENSUS_USER\` environment variable.`
             : `${this.getPersonaIndicator()}ℹ️ **Already in Anonymous Mode**\n\n` +
               `👤 No user identity was set.\n\n` +
               `Use \`set_user_identity "username"\` to set your identity.`,
@@ -3284,7 +3284,7 @@ export class DollhouseMCPServer implements IToolHandler {
                   `Unable to obtain GitHub OAuth client ID.\n\n` +
                   `This is unexpected - please report this issue.\n\n` +
                   `**Workaround:**\n` +
-                  `• Set environment variable: DOLLHOUSE_GITHUB_CLIENT_ID\n` +
+                  `• Set environment variable: SENSUS_GITHUB_CLIENT_ID\n` +
                   `• Or use GitHub CLI: gh auth login --web`
           }]
         };
@@ -3607,7 +3607,7 @@ export class DollhouseMCPServer implements IToolHandler {
         statusText += `1. The helper process may have crashed\n`;
         statusText += `2. Check the log file for errors: ${logFile}\n`;
         statusText += `3. Try running \`setup_github_auth\` again\n`;
-        statusText += `4. Ensure DOLLHOUSE_GITHUB_CLIENT_ID is set\n`;
+        statusText += `4. Ensure SENSUS_GITHUB_CLIENT_ID is set\n`;
         statusText += `5. Check your internet connection\n`;
       }
       
@@ -3785,13 +3785,13 @@ export class DollhouseMCPServer implements IToolHandler {
               text: `${this.getPersonaIndicator()}✅ **GitHub OAuth Configuration**\n\n` +
                     `**Current Status:** ${isUsingDefault ? 'Using Default' : 'Configured'}\n` +
                     `**Client ID:** ${maskedClientId}\n` +
-                    `**Source:** ${isUsingDefault ? 'Built-in DollhouseMCP OAuth App' : 'Custom Configuration'}\n\n` +
+                    `**Source:** ${isUsingDefault ? 'Built-in SensusSkillsLab OAuth App' : 'Custom Configuration'}\n\n` +
                     `Your GitHub OAuth is ready to use! You can now:\n` +
                     `• Run setup_github_auth to connect\n` +
                     `• Submit content to the collection\n` +
                     `• Access authenticated features\n\n` +
                     (isUsingDefault ? 
-                      `**Note:** Using the default DollhouseMCP OAuth app.\n` +
+                      `**Note:** Using the default SensusSkillsLab OAuth app.\n` +
                       `To use your own OAuth app, provide a client_id parameter.\n\n` : 
                       `To update the configuration, provide a new client_id parameter.\n\n`)
             }]
@@ -3806,7 +3806,7 @@ export class DollhouseMCPServer implements IToolHandler {
                     `**To set up OAuth:**\n` +
                     `1. Create a GitHub OAuth app at: https://github.com/settings/applications/new\n` +
                     `2. Use these settings:\n` +
-                    `   • Homepage URL: https://github.com/DollhouseMCP\n` +
+                    `   • Homepage URL: https://github.com/SensusSkillsLab\n` +
                     `   • Authorization callback URL: http://localhost:3000/callback\n` +
                     `3. Copy your Client ID (starts with "Ov23li")\n` +
                     `4. Run: configure_oauth with your client_id parameter\n\n` +
@@ -4073,7 +4073,7 @@ ${sanitizedInstructions}
 - Adapt responses to match the intended purpose
 
 ## Usage Notes
-- Created via DollhouseMCP chat interface
+- Created via SensusSkillsLab chat interface
 - Author: ${author}
 - Version: 1.0`;
 
@@ -4605,14 +4605,14 @@ ${this.indicatorConfig.customFormat ? `- Custom Format: ${this.indicatorConfig.c
 Example indicator: ${exampleIndicator || "(none - indicators disabled)"}
 
 Note: Configuration is temporary for this session. To make permanent, set environment variables:
-- DOLLHOUSE_INDICATOR_ENABLED=true/false
-- DOLLHOUSE_INDICATOR_STYLE=full/minimal/compact/custom
-- DOLLHOUSE_INDICATOR_FORMAT="custom format template"
-- DOLLHOUSE_INDICATOR_SHOW_VERSION=true/false
-- DOLLHOUSE_INDICATOR_SHOW_AUTHOR=true/false
-- DOLLHOUSE_INDICATOR_SHOW_CATEGORY=true/false
-- DOLLHOUSE_INDICATOR_EMOJI=🎭
-- DOLLHOUSE_INDICATOR_BRACKETS=square/round/curly/angle/none`
+- SENSUS_INDICATOR_ENABLED=true/false
+- SENSUS_INDICATOR_STYLE=full/minimal/compact/custom
+- SENSUS_INDICATOR_FORMAT="custom format template"
+- SENSUS_INDICATOR_SHOW_VERSION=true/false
+- SENSUS_INDICATOR_SHOW_AUTHOR=true/false
+- SENSUS_INDICATOR_SHOW_CATEGORY=true/false
+- SENSUS_INDICATOR_EMOJI=🎭
+- SENSUS_INDICATOR_BRACKETS=square/round/curly/angle/none`
           }
         ]
       };
@@ -4635,13 +4635,13 @@ Note: Configuration is temporary for this session. To make permanent, set enviro
     try {
       // Store the configuration in environment variable
       if (autoSubmit) {
-        process.env.DOLLHOUSE_AUTO_SUBMIT_TO_COLLECTION = 'true';
+        process.env.SENSUS_AUTO_SUBMIT_TO_COLLECTION = 'true';
       } else {
-        delete process.env.DOLLHOUSE_AUTO_SUBMIT_TO_COLLECTION;
+        delete process.env.SENSUS_AUTO_SUBMIT_TO_COLLECTION;
       }
 
       const message = autoSubmit 
-        ? "✅ Collection submission enabled! Content will automatically be submitted to the DollhouseMCP collection after portfolio upload."
+        ? "✅ Collection submission enabled! Content will automatically be submitted to the SensusSkillsLab collection after portfolio upload."
         : "✅ Collection submission disabled. Content will only be uploaded to your personal portfolio.";
 
       return {
@@ -4666,13 +4666,13 @@ Note: Configuration is temporary for this session. To make permanent, set enviro
   }
 
   async getCollectionSubmissionConfig() {
-    const autoSubmitEnabled = process.env.DOLLHOUSE_AUTO_SUBMIT_TO_COLLECTION === 'true';
+    const autoSubmitEnabled = process.env.SENSUS_AUTO_SUBMIT_TO_COLLECTION === 'true';
     
     const message = `**Collection Submission Configuration**\n\n` +
       `• **Auto-submit**: ${autoSubmitEnabled ? '✅ Enabled' : '❌ Disabled'}\n\n` +
       `When auto-submit is enabled, the \`submit_collection_content\` tool will:\n` +
       `1. Upload content to your GitHub portfolio\n` +
-      `2. Automatically create a submission issue in DollhouseMCP/collection\n\n` +
+      `2. Automatically create a submission issue in SensusSkillsLab/collection\n\n` +
       `To change this setting, use:\n` +
       `\`\`\`\nconfigure_collection_submission autoSubmit: true/false\n\`\`\``;
 
@@ -5023,7 +5023,7 @@ Placeholders for custom format:
                 `📁 **Structure**: Organized folders for all element types\n` +
                 `📝 **README**: Usage instructions included\n` +
                 `🔄 **Next Step**: Use sync_portfolio to upload your elements\n\n` +
-                `Your portfolio is ready for sharing your DollhouseMCP creations!`
+                `Your portfolio is ready for sharing your SensusSkillsLab creations!`
         }]
       };
 
@@ -5592,7 +5592,7 @@ Placeholders for custom format:
       };
 
     } catch (error: any) {
-      ErrorHandler.logError('DollhouseMCPServer.searchPortfolio', error, { 
+      ErrorHandler.logError('SensusSkillsLabServer.searchPortfolio', error, { 
         query: options.query,
         elementType: options.elementType 
       });
@@ -5747,7 +5747,7 @@ Placeholders for custom format:
       const { ErrorHandler } = await import('./utils/ErrorHandler.js');
       const { SecureErrorHandler } = await import('./security/errorHandler.js');
       
-      ErrorHandler.logError('DollhouseMCPServer.searchAll', error, { 
+      ErrorHandler.logError('SensusSkillsLabServer.searchAll', error, { 
         query: options.query,
         sources: options.sources,
         elementType: options.elementType 
@@ -6055,7 +6055,7 @@ Placeholders for custom format:
   }
 
   async run() {
-    logger.info("Starting DollhouseMCP server...");
+    logger.info("Starting SensusSkillsLab server...");
     // Docker build verification - proves we're running fresh code
     logger.info("BUILD VERIFICATION: Running build from 2025-08-17 16:30 UTC - PR606 ARM64 fix");
 
@@ -6077,9 +6077,9 @@ Placeholders for custom format:
       logger.info("Background validation service started");
 
       // Output message that Docker tests can detect
-      logger.info("DollhouseMCP server ready - waiting for MCP connection on stdio");
+      logger.info("SensusSkillsLab server ready - waiting for MCP connection on stdio");
     } catch (error) {
-      ErrorHandler.logError('DollhouseMCPServer.run.initialization', error);
+      ErrorHandler.logError('SensusSkillsLabServer.run.initialization', error);
       throw error; // Re-throw to prevent server from starting with incomplete initialization
     }
 
@@ -6087,7 +6087,7 @@ Placeholders for custom format:
     
     // Set up graceful shutdown handlers
     const cleanup = async () => {
-      logger.info("Shutting down DollhouseMCP server...");
+      logger.info("Shutting down SensusSkillsLab server...");
 
       try {
         // Stop background validation service
@@ -6116,7 +6116,7 @@ Placeholders for custom format:
     await this.server.connect(transport);
     // Mark that MCP is now connected - no more console output allowed
     logger.setMCPConnected();
-    logger.info("DollhouseMCP server running on stdio");
+    logger.info("SensusSkillsLab server running on stdio");
   }
 }
 
@@ -6139,7 +6139,7 @@ async function startServerWithRetry(retriesLeft = STARTUP_DELAYS.length): Promis
       // Telemetry errors are logged internally, safe to ignore here
     });
 
-    const server = new DollhouseMCPServer();
+    const server = new SensusSkillsLabServer();
     await server.run();
   } catch (error) {
     if (retriesLeft > 0 && (isNpxExecution || isCliExecution)) {
@@ -6151,7 +6151,7 @@ async function startServerWithRetry(retriesLeft = STARTUP_DELAYS.length): Promis
     }
     // Final failure - minimal error message for security
     // Note: Using console.error here is intentional as it's the final error before exit
-    console.error("[DollhouseMCP] Server startup failed");
+    console.error("[SensusSkillsLab] Server startup failed");
     process.exit(1);
   }
 }
@@ -6159,7 +6159,7 @@ async function startServerWithRetry(retriesLeft = STARTUP_DELAYS.length): Promis
 if ((isDirectExecution || isNpxExecution || isCliExecution) && !isTest) {
   startServerWithRetry().catch(() => {
     // Note: Using console.error here is intentional as it's the final error before exit
-    console.error("[DollhouseMCP] Server startup failed");
+    console.error("[SensusSkillsLab] Server startup failed");
     process.exit(1);
   });
 }

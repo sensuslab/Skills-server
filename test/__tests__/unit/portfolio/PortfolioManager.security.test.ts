@@ -10,14 +10,14 @@ import { PortfolioManager, ElementType } from '../../../../src/portfolio/Portfol
 describe('PortfolioManager - Security', () => {
   let testDir: string;
   let portfolioManager: PortfolioManager;
-  const originalEnv = process.env.DOLLHOUSE_PORTFOLIO_DIR;
+  const originalEnv = process.env.SENSUS_PORTFOLIO_DIR;
   
   beforeEach(() => {
     // Create a unique test directory
     testDir = path.join(tmpdir(), `portfolio-security-test-${Date.now()}-${Math.random().toString(36).slice(2)}`);
     
     // Clear environment variable
-    delete process.env.DOLLHOUSE_PORTFOLIO_DIR;
+    delete process.env.SENSUS_PORTFOLIO_DIR;
     
     // Reset singleton
     (PortfolioManager as any).instance = undefined;
@@ -27,9 +27,9 @@ describe('PortfolioManager - Security', () => {
   afterEach(() => {
     // Restore environment variable
     if (originalEnv) {
-      process.env.DOLLHOUSE_PORTFOLIO_DIR = originalEnv;
+      process.env.SENSUS_PORTFOLIO_DIR = originalEnv;
     } else {
-      delete process.env.DOLLHOUSE_PORTFOLIO_DIR;
+      delete process.env.SENSUS_PORTFOLIO_DIR;
     }
   });
   
@@ -104,35 +104,35 @@ describe('PortfolioManager - Security', () => {
   
   describe('environment variable validation', () => {
     it('should reject non-absolute paths in environment variable', () => {
-      process.env.DOLLHOUSE_PORTFOLIO_DIR = 'relative/path';
+      process.env.SENSUS_PORTFOLIO_DIR = 'relative/path';
       
       expect(() => PortfolioManager.getInstance())
-        .toThrow('DOLLHOUSE_PORTFOLIO_DIR must be an absolute path');
+        .toThrow('SENSUS_PORTFOLIO_DIR must be an absolute path');
     });
     
     it('should reject paths with .. in environment variable', () => {
-      process.env.DOLLHOUSE_PORTFOLIO_DIR = '/home/../etc';
+      process.env.SENSUS_PORTFOLIO_DIR = '/home/../etc';
       
       expect(() => PortfolioManager.getInstance())
-        .toThrow('DOLLHOUSE_PORTFOLIO_DIR contains suspicious path segments');
+        .toThrow('SENSUS_PORTFOLIO_DIR contains suspicious path segments');
     });
     
     it('should reject /etc paths', () => {
-      process.env.DOLLHOUSE_PORTFOLIO_DIR = '/etc/portfolio';
+      process.env.SENSUS_PORTFOLIO_DIR = '/etc/portfolio';
       
       expect(() => PortfolioManager.getInstance())
-        .toThrow('DOLLHOUSE_PORTFOLIO_DIR contains suspicious path segments');
+        .toThrow('SENSUS_PORTFOLIO_DIR contains suspicious path segments');
     });
     
     it('should reject /sys paths', () => {
-      process.env.DOLLHOUSE_PORTFOLIO_DIR = '/sys/portfolio';
+      process.env.SENSUS_PORTFOLIO_DIR = '/sys/portfolio';
       
       expect(() => PortfolioManager.getInstance())
-        .toThrow('DOLLHOUSE_PORTFOLIO_DIR contains suspicious path segments');
+        .toThrow('SENSUS_PORTFOLIO_DIR contains suspicious path segments');
     });
     
     it('should accept valid absolute paths', () => {
-      process.env.DOLLHOUSE_PORTFOLIO_DIR = testDir;
+      process.env.SENSUS_PORTFOLIO_DIR = testDir;
       
       expect(() => PortfolioManager.getInstance()).not.toThrow();
       expect(PortfolioManager.getInstance().getBaseDir()).toBe(testDir);

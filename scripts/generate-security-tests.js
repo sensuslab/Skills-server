@@ -18,13 +18,13 @@ if (!toolName) {
 
 const testTemplate = `import { describe, test, expect } from '@jest/globals';
 import { SecurityTestFramework } from '../framework/SecurityTestFramework.js';
-import { DollhouseMCPServer } from '../../../src/index.js';
+import { SensusSkillsLabServer } from '../../../src/index.js';
 
 describe('${toolName} Security Tests', () => {
-  let server: DollhouseMCPServer;
+  let server: SensusSkillsLabServer;
   
   beforeAll(() => {
-    server = new DollhouseMCPServer();
+    server = new SensusSkillsLabServer();
   });
   
   describe('Input Validation', () => {

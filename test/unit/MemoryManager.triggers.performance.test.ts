@@ -27,8 +27,8 @@ describe('Memory Trigger Performance', () => {
     await fs.mkdir(memoriesDir, { recursive: true });
 
     // Save original portfolio dir
-    originalPortfolioDir = process.env.DOLLHOUSE_PORTFOLIO_DIR;
-    process.env.DOLLHOUSE_PORTFOLIO_DIR = testDir;
+    originalPortfolioDir = process.env.SENSUS_PORTFOLIO_DIR;
+    process.env.SENSUS_PORTFOLIO_DIR = testDir;
 
     // Reset PortfolioManager singleton
     (PortfolioManager as any).instance = null;
@@ -49,9 +49,9 @@ describe('Memory Trigger Performance', () => {
 
     // Restore original portfolio dir
     if (originalPortfolioDir) {
-      process.env.DOLLHOUSE_PORTFOLIO_DIR = originalPortfolioDir;
+      process.env.SENSUS_PORTFOLIO_DIR = originalPortfolioDir;
     } else {
-      delete process.env.DOLLHOUSE_PORTFOLIO_DIR;
+      delete process.env.SENSUS_PORTFOLIO_DIR;
     }
 
     // Reset PortfolioManager singleton

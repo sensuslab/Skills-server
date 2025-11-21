@@ -2,7 +2,7 @@
  * Type-safe relationship definitions for Enhanced Index
  *
  * This module provides a comprehensive type system for managing relationships
- * between elements in the DollhouseMCP Enhanced Index. It implements a three-tier
+ * between elements in the SensusSkillsLab Enhanced Index. It implements a three-tier
  * type hierarchy that ensures both compile-time and runtime safety.
  *
  * ## Type Hierarchy:

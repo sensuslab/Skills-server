@@ -26,9 +26,9 @@ describe('MemoryManager - Seed Installation and Content Preservation', () => {
   const seedMemoryYAML = `---
 name: dollhousemcp-baseline-knowledge
 type: memory
-description: Baseline knowledge about DollhouseMCP capabilities and features - automatically loaded on server startup
+description: Baseline knowledge about SensusSkillsLab capabilities and features - automatically loaded on server startup
 version: 1.0.0
-author: DollhouseMCP
+author: SensusSkillsLab
 autoLoad: true
 priority: 1
 triggers:
@@ -40,11 +40,11 @@ tags:
   - knowledge-base
 ---
 
-# DollhouseMCP - Baseline Knowledge
+# SensusSkillsLab - Baseline Knowledge
 
-## What Is DollhouseMCP?
+## What Is SensusSkillsLab?
 
-**DollhouseMCP** is an MCP server providing **AI customization through modular, reusable elements**.
+**SensusSkillsLab** is an MCP server providing **AI customization through modular, reusable elements**.
 
 ## Core Capabilities
 
@@ -91,8 +91,8 @@ Comprehensive test coverage and CI/CD integration.
     await fs.mkdir(memoriesDir, { recursive: true });
 
     // Save and override portfolio directory
-    originalPortfolioDir = process.env.DOLLHOUSE_PORTFOLIO_DIR;
-    process.env.DOLLHOUSE_PORTFOLIO_DIR = testDir;
+    originalPortfolioDir = process.env.SENSUS_PORTFOLIO_DIR;
+    process.env.SENSUS_PORTFOLIO_DIR = testDir;
 
     // Reset PortfolioManager singleton for clean state
     (PortfolioManager as any).instance = null;
@@ -101,9 +101,9 @@ Comprehensive test coverage and CI/CD integration.
   afterAll(async () => {
     // Restore original portfolio directory
     if (originalPortfolioDir) {
-      process.env.DOLLHOUSE_PORTFOLIO_DIR = originalPortfolioDir;
+      process.env.SENSUS_PORTFOLIO_DIR = originalPortfolioDir;
     } else {
-      delete process.env.DOLLHOUSE_PORTFOLIO_DIR;
+      delete process.env.SENSUS_PORTFOLIO_DIR;
     }
 
     // Reset singleton
@@ -157,7 +157,7 @@ Comprehensive test coverage and CI/CD integration.
       expect(loaded!.metadata.name).toBe('dollhousemcp-baseline-knowledge');
       expect(loaded!.metadata.description).toContain('Baseline knowledge');
       expect(loaded!.metadata.version).toBe('1.0.0');
-      expect(loaded!.metadata.author).toBe('DollhouseMCP');
+      expect(loaded!.metadata.author).toBe('SensusSkillsLab');
     });
 
     it('should preserve memory content (NOT empty entries) - CRITICAL TEST', async () => {
@@ -182,9 +182,9 @@ Comprehensive test coverage and CI/CD integration.
       expect(firstEntry.content.length).toBeGreaterThan(100);
 
       // Verify content contains expected text
-      expect(firstEntry.content).toContain('DollhouseMCP');
+      expect(firstEntry.content).toContain('SensusSkillsLab');
       expect(firstEntry.content).toContain('Baseline Knowledge');
-      expect(firstEntry.content).toContain('What Is DollhouseMCP?');
+      expect(firstEntry.content).toContain('What Is SensusSkillsLab?');
     });
 
     it('should create searchable and accessible memory', async () => {
@@ -241,9 +241,9 @@ Comprehensive test coverage and CI/CD integration.
 
       // Verify markdown is preserved
       const content = entries[0].content;
-      expect(content).toContain('# DollhouseMCP');
-      expect(content).toContain('## What Is DollhouseMCP?');
-      expect(content).toContain('**DollhouseMCP**');
+      expect(content).toContain('# SensusSkillsLab');
+      expect(content).toContain('## What Is SensusSkillsLab?');
+      expect(content).toContain('**SensusSkillsLab**');
       expect(content).toContain('- **Personas**');
     });
 

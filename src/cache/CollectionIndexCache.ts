@@ -127,7 +127,7 @@ export class CollectionIndexCache {
       // Build headers for conditional request
       const headers: Record<string, string> = {
         'Accept': 'application/json',
-        'User-Agent': 'DollhouseMCP/1.0'
+        'User-Agent': 'SensusSkillsLab/1.0'
       };
       
       // Add conditional headers if we have cache

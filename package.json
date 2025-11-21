@@ -1,11 +1,11 @@
 {
-  "name": "@dollhousemcp/mcp-server",
+  "name": "@sensusskillslab/mcp-server",
   "version": "1.9.26",
-  "description": "DollhouseMCP - A Model Context Protocol (MCP) server that enables dynamic AI persona management from markdown files, allowing Claude and other compatible AI assistants to activate and switch between different behavioral personas.",
+  "description": "SensusSkillsLab - A Model Context Protocol (MCP) server framework that enables dynamic AI customization through personas, skills, agents, templates, memories, and ensembles. Build and manage comprehensive AI element collections with a flexible, extensible architecture.",
   "type": "module",
   "main": "dist/index.js",
   "bin": {
-    "dollhousemcp": "dist/index.js",
+    "sensusskillslab": "dist/index.js",
     "mcp-server": "dist/index.js"
   },
   "scripts": {
@@ -72,39 +72,44 @@
     "model-context-protocol",
     "ai",
     "persona",
+    "skills",
+    "agents",
+    "templates",
+    "memories",
+    "ensembles",
     "prompt",
     "claude",
     "ai-assistant",
-    "roleplay",
-    "character",
+    "ai-customization",
     "behavioral-profiles",
     "dynamic-prompting",
     "typescript",
-    "dollhouse",
-    "marketplace"
+    "sensus",
+    "skillslab",
+    "ai-framework"
   ],
   "author": {
-    "name": "Mick Darling",
-    "email": "mick@dollhousemcp.com",
-    "url": "https://github.com/mickdarling"
+    "name": "Sensus Organization",
+    "email": "contact@sensusorg.example",
+    "url": "https://github.com/sensuslab"
   },
   "contributors": [
     {
-      "name": "Jeet Singh",
-      "url": "https://github.com/jeetsingh008"
+      "name": "Original DollhouseMCP Project",
+      "note": "This project is derived from DollhouseMCP by Mick Darling and contributors - see LICENSE for attribution"
     }
   ],
   "license": "AGPL-3.0-or-later",
-  "licenseNotice": "SUBJECT TO ADDITIONAL TERMS - See LICENSE file for complete terms including dual licensing, platform stability commitments, and creator protections. All terms are binding under AGPL Section 7.",
+  "licenseNotice": "Derived from DollhouseMCP (AGPL-3.0-or-later) - see LICENSE for complete attribution and terms. This project maintains AGPL licensing with proper attribution to original authors.",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/DollhouseMCP/mcp-server.git"
+    "url": "git+https://github.com/sensuslab/Skills-server.git"
   },
   "bugs": {
-    "url": "https://github.com/DollhouseMCP/mcp-server/issues"
+    "url": "https://github.com/sensuslab/Skills-server/issues"
   },
-  "homepage": "https://dollhousemcp.com",
-  "mcpName": "io.github.DollhouseMCP/mcp-server",
+  "homepage": "https://github.com/sensuslab/Skills-server",
+  "mcpName": "io.github.sensuslab/sensusskillslab",
   "files": [
     "dist/**/*.js",
     "dist/**/*.d.ts",
@@ -129,7 +134,7 @@
   },
   "funding": {
     "type": "github",
-    "url": "https://github.com/sponsors/mickdarling"
+    "url": "https://github.com/sponsors/sensuslab"
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.21.0",

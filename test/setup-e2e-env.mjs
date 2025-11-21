@@ -19,7 +19,7 @@ process.env.TEST_GITHUB_USERNAME = process.env.TEST_GITHUB_USERNAME || process.e
 process.env.TEST_PORTFOLIO_REPO = process.env.TEST_PORTFOLIO_REPO || 'test-dollhouse-portfolio';
 
 // Collection configuration
-process.env.TEST_COLLECTION_URL = process.env.TEST_COLLECTION_URL || 'https://github.com/DollhouseMCP/collection';
+process.env.TEST_COLLECTION_URL = process.env.TEST_COLLECTION_URL || 'https://github.com/SensusSkillsLab/collection';
 
 // Disable real GitHub operations in CI unless explicitly enabled
 if (process.env.CI && !process.env.ENABLE_GITHUB_OPERATIONS) {

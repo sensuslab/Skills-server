@@ -2,7 +2,7 @@
  * Unit tests for ElementFormatter
  *
  * Tests the element formatting/cleaning functionality
- * for fixing malformed DollhouseMCP elements
+ * for fixing malformed SensusSkillsLab elements
  */
 
 import { describe, it, expect, beforeEach, afterEach, jest } from '@jest/globals';

@@ -3,7 +3,7 @@
 console.log(`
 ╔════════════════════════════════════════════════════════════════╗
 ║                                                                ║
-║  🎭 DollhouseMCP Successfully Installed!                       ║
+║  🎭 SensusSkillsLab Successfully Installed!                       ║
 ║                                                                ║
 ║  To complete setup for Claude Desktop, run:                   ║
 ║                                                                ║
@@ -20,7 +20,7 @@ console.log(`
 ║      }                                                         ║
 ║    }                                                           ║
 ║                                                                ║
-║  📖 Full docs: https://github.com/DollhouseMCP/mcp-server     ║
+║  📖 Full docs: https://github.com/SensusSkillsLab/mcp-server     ║
 ║                                                                ║
 ╚════════════════════════════════════════════════════════════════╝
 `);

@@ -1,6 +1,6 @@
 /**
  * Security Auditor - Core orchestrator for security scanning
- * Implements automated security auditing for DollhouseMCP (Issue #53)
+ * Implements automated security auditing for SensusSkillsLab (Issue #53)
  */
 
 // import { SecurityMonitor } from '../securityMonitor.js';
@@ -319,7 +319,7 @@ export class SecurityAuditor {
       scanners: {
         code: {
           enabled: true,
-          rules: ['OWASP-Top-10', 'CWE-Top-25', 'DollhouseMCP-Security'],
+          rules: ['OWASP-Top-10', 'CWE-Top-25', 'SensusSkillsLab-Security'],
           exclude: ['node_modules/**', 'dist/**', 'coverage/**']
         },
         dependencies: {

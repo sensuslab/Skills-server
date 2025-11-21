@@ -122,7 +122,7 @@ interface MCPResourceReadResponse {
  *
  * TO ENABLE:
  * Set in config: resources.enabled = true
- * Or environment: DOLLHOUSE_RESOURCES_ENABLED=true
+ * Or environment: SENSUS_RESOURCES_ENABLED=true
  *
  * NOTE: This class always provides resource handlers for MCP protocol compliance,
  * but the resources are only registered with the MCP server if explicitly enabled.

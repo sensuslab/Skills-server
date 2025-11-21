@@ -19,7 +19,7 @@ describe('MemoryManager', () => {
   beforeAll(async () => {
     // Create test directory
     testDir = await fs.mkdtemp(path.join(os.tmpdir(), 'memory-manager-test-'));
-    process.env.DOLLHOUSE_PORTFOLIO_DIR = testDir;
+    process.env.SENSUS_PORTFOLIO_DIR = testDir;
     
     // Reset PortfolioManager singleton
     (PortfolioManager as any).instance = null;
@@ -33,7 +33,7 @@ describe('MemoryManager', () => {
   afterAll(async () => {
     // Clean up
     await fs.rm(testDir, { recursive: true, force: true });
-    delete process.env.DOLLHOUSE_PORTFOLIO_DIR;
+    delete process.env.SENSUS_PORTFOLIO_DIR;
     (PortfolioManager as any).instance = null;
   });
   

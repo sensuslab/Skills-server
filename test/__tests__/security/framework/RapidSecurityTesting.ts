@@ -4,7 +4,7 @@
  */
 
 import { SecurityTestFramework } from './SecurityTestFramework.js';
-import { DollhouseMCPServer } from '../../../../src/index.js';
+import { SensusSkillsLabServer } from '../../../../src/index.js';
 
 export interface SecurityTestResult {
   test: string;
@@ -16,10 +16,10 @@ export interface SecurityTestResult {
 
 export class RapidSecurityTesting {
   private results: SecurityTestResult[] = [];
-  private server: DollhouseMCPServer;
+  private server: SensusSkillsLabServer;
   
   constructor() {
-    this.server = new DollhouseMCPServer();
+    this.server = new SensusSkillsLabServer();
   }
   
   /**

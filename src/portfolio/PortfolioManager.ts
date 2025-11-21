@@ -37,18 +37,18 @@ export class PortfolioManager {
   
   private constructor(config?: PortfolioConfig) {
     // Get potential directory from environment or config
-    const envDir = process.env.DOLLHOUSE_PORTFOLIO_DIR;
+    const envDir = process.env.SENSUS_PORTFOLIO_DIR;
     const configDir = config?.baseDir;
     const defaultDir = path.join(homedir(), '.dollhouse', 'portfolio');
     
     // Validate environment variable if provided
     if (envDir) {
       if (!path.isAbsolute(envDir)) {
-        throw new Error('DOLLHOUSE_PORTFOLIO_DIR must be an absolute path');
+        throw new Error('SENSUS_PORTFOLIO_DIR must be an absolute path');
       }
       // Additional validation for suspicious paths
       if (envDir.includes('..') || envDir.startsWith('/etc') || envDir.startsWith('/sys')) {
-        throw new Error('DOLLHOUSE_PORTFOLIO_DIR contains suspicious path segments');
+        throw new Error('SENSUS_PORTFOLIO_DIR contains suspicious path segments');
       }
     }
     
@@ -144,7 +144,7 @@ export class PortfolioManager {
       // Log but continue - the portfolio will be empty but functional
       if (err.code === 'EACCES' || err.code === 'EROFS' || err.code === 'ENOENT') {
         logger.warn(`[PortfolioManager] Cannot create portfolio directory (read-only environment?): ${err.message}`);
-        logger.info(`[DollhouseMCP] Running in read-only mode - portfolio features disabled`);
+        logger.info(`[SensusSkillsLab] Running in read-only mode - portfolio features disabled`);
         return;
       }
       throw error;

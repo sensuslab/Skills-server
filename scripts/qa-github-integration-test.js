@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 
 /**
- * GitHub Integration QA Test Runner for DollhouseMCP
+ * GitHub Integration QA Test Runner for SensusSkillsLab
  * 
  * Tests the complete GitHub integration workflow:
  * 1. GitHub authentication
@@ -305,7 +305,7 @@ class GitHubIntegrationTestRunner {
       console.log(`    📋 Collection result: ${collectionText.slice(0, 200)}...`);
       
       // Extract issue URL if available
-      const issueUrlMatch = collectionText.match(/https:\/\/github\.com\/DollhouseMCP\/collection\/issues\/\d+/);
+      const issueUrlMatch = collectionText.match(/https:\/\/github\.com\/SensusSkillsLab\/collection\/issues\/\d+/);
       
       if (issueUrlMatch) {
         const issueUrl = issueUrlMatch[0];
@@ -354,11 +354,11 @@ class GitHubIntegrationTestRunner {
       
       // Fetch issue from GitHub API
       const response = await fetch(
-        `https://api.github.com/repos/DollhouseMCP/collection/issues/${issueNumber}`,
+        `https://api.github.com/repos/SensusSkillsLab/collection/issues/${issueNumber}`,
         {
           headers: {
             'Accept': 'application/vnd.github.v3+json',
-            'User-Agent': 'DollhouseMCP-QA-Test',
+            'User-Agent': 'SensusSkillsLab-QA-Test',
             ...(process.env.GITHUB_TOKEN ? {
               'Authorization': `Bearer ${process.env.GITHUB_TOKEN}`
             } : {})
@@ -451,7 +451,7 @@ class GitHubIntegrationTestRunner {
     // It should be rejected
     if (submitResult.success) {
       const resultText = submitResult.result?.[0]?.text || '';
-      if (resultText.includes('github.com/DollhouseMCP/collection/issues')) {
+      if (resultText.includes('github.com/SensusSkillsLab/collection/issues')) {
         console.log('    ❌ Security validation failed - malicious content accepted');
         return false;
       }
@@ -687,7 +687,7 @@ class GitHubIntegrationTestRunner {
   }
 
   async runGitHubIntegrationTests() {
-    console.log('🚀 Starting DollhouseMCP GitHub Integration QA Tests...');
+    console.log('🚀 Starting SensusSkillsLab GitHub Integration QA Tests...');
     console.log('📋 This tests the complete portfolio → GitHub → collection workflow');
     console.log(`🧹 Test cleanup ID: ${this.testCleanup.testRunId}`);
     console.log(`📊 Metrics collector ID: ${this.metricsCollector.testRunId}`);

@@ -30,10 +30,10 @@ describe('Memory Enhanced Index Integration', () => {
 
     // Save original portfolio directory
     portfolioManager = PortfolioManager.getInstance();
-    originalPortfolioDir = process.env.DOLLHOUSE_PORTFOLIO_DIR || '';
+    originalPortfolioDir = process.env.SENSUS_PORTFOLIO_DIR || '';
 
     // Set test directory
-    process.env.DOLLHOUSE_PORTFOLIO_DIR = portfolioDir;
+    process.env.SENSUS_PORTFOLIO_DIR = portfolioDir;
 
     // Reset singletons to use new directory
     (PortfolioManager as any).instance = null;
@@ -85,9 +85,9 @@ describe('Memory Enhanced Index Integration', () => {
   afterAll(async () => {
     // Restore original portfolio directory
     if (originalPortfolioDir) {
-      process.env.DOLLHOUSE_PORTFOLIO_DIR = originalPortfolioDir;
+      process.env.SENSUS_PORTFOLIO_DIR = originalPortfolioDir;
     } else {
-      delete process.env.DOLLHOUSE_PORTFOLIO_DIR;
+      delete process.env.SENSUS_PORTFOLIO_DIR;
     }
 
     // Reset singletons

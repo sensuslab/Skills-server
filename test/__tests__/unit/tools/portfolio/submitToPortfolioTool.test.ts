@@ -416,7 +416,7 @@ This is the full content of the test persona.`;
       
       // Mock the createCollectionIssue method behavior
       const createIssueSpy = jest.spyOn(tool as any, 'createCollectionIssue');
-      createIssueSpy.mockResolvedValue('https://github.com/DollhouseMCP/collection/issues/123');
+      createIssueSpy.mockResolvedValue('https://github.com/SensusSkillsLab/collection/issues/123');
       
       // Execute with localPath parameter
       const result = await tool.execute({

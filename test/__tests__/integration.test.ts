@@ -238,13 +238,13 @@ describe('Cross-Platform Integration Tests', () => {
       process.env = {
         ...originalEnv,
         PERSONAS_DIR: '/custom/personas',
-        DOLLHOUSE_USER: 'testuser',
-        DOLLHOUSE_EMAIL: 'test@example.com'
+        SENSUS_USER: 'testuser',
+        SENSUS_EMAIL: 'test@example.com'
       };
 
       const personasDir = process.env.PERSONAS_DIR;
-      const user = process.env.DOLLHOUSE_USER;
-      const email = process.env.DOLLHOUSE_EMAIL;
+      const user = process.env.SENSUS_USER;
+      const email = process.env.SENSUS_EMAIL;
 
       expect(personasDir).toBe('/custom/personas');
       expect(user).toBe('testuser');
@@ -253,17 +253,17 @@ describe('Cross-Platform Integration Tests', () => {
 
     it('should validate environment variable formats', () => {
       const validationTests = [
-        { key: 'DOLLHOUSE_USER', valid: ['user123', 'test-user', 'user_name'], invalid: ['', 'user@domain', 'user with spaces'] },
-        { key: 'DOLLHOUSE_EMAIL', valid: ['test@example.com', 'user.name@domain.co.uk'], invalid: ['', 'notanemail', 'user@'] },
+        { key: 'SENSUS_USER', valid: ['user123', 'test-user', 'user_name'], invalid: ['', 'user@domain', 'user with spaces'] },
+        { key: 'SENSUS_EMAIL', valid: ['test@example.com', 'user.name@domain.co.uk'], invalid: ['', 'notanemail', 'user@'] },
       ];
 
       validationTests.forEach(({ key, valid, invalid }) => {
         valid.forEach(value => {
           process.env[key] = value;
           
-          if (key === 'DOLLHOUSE_USER') {
+          if (key === 'SENSUS_USER') {
             expect(value).toMatch(/^[a-zA-Z0-9][a-zA-Z0-9\-_.]{0,30}[a-zA-Z0-9]$/);
-          } else if (key === 'DOLLHOUSE_EMAIL') {
+          } else if (key === 'SENSUS_EMAIL') {
             expect(value).toMatch(/^[^\s@]+@[^\s@]+\.[^\s@]+$/);
           }
         });
@@ -271,9 +271,9 @@ describe('Cross-Platform Integration Tests', () => {
         invalid.forEach(value => {
           process.env[key] = value;
           
-          if (key === 'DOLLHOUSE_USER' && value) {
+          if (key === 'SENSUS_USER' && value) {
             expect(value).not.toMatch(/^[a-zA-Z0-9][a-zA-Z0-9\-_.]{0,30}[a-zA-Z0-9]$/);
-          } else if (key === 'DOLLHOUSE_EMAIL' && value) {
+          } else if (key === 'SENSUS_EMAIL' && value) {
             expect(value).not.toMatch(/^[^\s@]+@[^\s@]+\.[^\s@]+$/);
           }
         });

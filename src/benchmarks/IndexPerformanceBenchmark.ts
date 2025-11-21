@@ -1,5 +1,5 @@
 /**
- * Comprehensive Performance Benchmarking Suite for DollhouseMCP Indexing System
+ * Comprehensive Performance Benchmarking Suite for SensusSkillsLab Indexing System
  * 
  * Benchmarks:
  * - Search response times under various loads
@@ -92,7 +92,7 @@ export class IndexPerformanceBenchmark {
     }
 
     const suite: BenchmarkSuite = {
-      name: 'DollhouseMCP Index Performance Suite',
+      name: 'SensusSkillsLab Index Performance Suite',
       results: this.benchmarkResults,
       summary: this.generateSummary(Date.now() - suiteStartTime)
     };
@@ -614,7 +614,7 @@ export class IndexPerformanceBenchmark {
    * Generate benchmark report
    */
   generateReport(suite: BenchmarkSuite): string {
-    let report = `# DollhouseMCP Index Performance Benchmark Report\n\n`;
+    let report = `# SensusSkillsLab Index Performance Benchmark Report\n\n`;
     report += `**Generated:** ${new Date().toISOString()}\n`;
     report += `**Total Duration:** ${suite.summary.totalDuration}ms\n`;
     report += `**Peak Memory Usage:** ${suite.summary.peakMemoryUsage.toFixed(1)}MB\n\n`;

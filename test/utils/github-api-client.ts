@@ -41,7 +41,7 @@ export class GitHubTestClient {
     this.headers = {
       'Authorization': `Bearer ${config.githubToken}`,
       'Accept': 'application/vnd.github.v3+json',
-      'User-Agent': 'DollhouseMCP-QA-Test/1.0'
+      'User-Agent': 'SensusSkillsLab-QA-Test/1.0'
     };
   }
 

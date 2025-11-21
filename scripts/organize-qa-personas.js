@@ -22,7 +22,7 @@ async function githubRequest(path, method = 'GET', body = null) {
       'Authorization': `Bearer ${GITHUB_TOKEN}`,
       'Accept': 'application/vnd.github.v3+json',
       'Content-Type': 'application/json',
-      'User-Agent': 'DollhouseMCP-QA-Organizer'
+      'User-Agent': 'SensusSkillsLab-QA-Organizer'
     }
   };
   
@@ -67,7 +67,7 @@ async function organizeQAPersonas() {
     console.log('2️⃣ Creating QA folder README...');
     const readmeContent = `# QA Test Personas
 
-This folder contains test personas created during QA testing of the DollhouseMCP portfolio sync functionality.
+This folder contains test personas created during QA testing of the SensusSkillsLab portfolio sync functionality.
 
 ## Test Personas
 

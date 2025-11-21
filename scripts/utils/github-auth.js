@@ -129,7 +129,7 @@ export async function getAuthHeaders(token) {
   return {
     'Authorization': `token ${authToken}`,
     'Accept': 'application/vnd.github.v3+json',
-    'User-Agent': 'DollhouseMCP-OAuth-Test'
+    'User-Agent': 'SensusSkillsLab-OAuth-Test'
   };
 }
 

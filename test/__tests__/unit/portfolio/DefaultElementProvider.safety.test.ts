@@ -41,10 +41,10 @@ describe('DefaultElementProvider - Test Data Safety', () => {
     it('should not load test data by default in development mode', async () => {
       // Force development mode using FORCE_PRODUCTION_MODE
       const originalForceMode = process.env.FORCE_PRODUCTION_MODE;
-      const originalLoadTestData = process.env.DOLLHOUSE_LOAD_TEST_DATA;
+      const originalLoadTestData = process.env.SENSUS_LOAD_TEST_DATA;
       
       process.env.FORCE_PRODUCTION_MODE = 'false';
-      delete process.env.DOLLHOUSE_LOAD_TEST_DATA;
+      delete process.env.SENSUS_LOAD_TEST_DATA;
       
       try {
         // Create a new provider AFTER setting environment variables
@@ -75,15 +75,15 @@ describe('DefaultElementProvider - Test Data Safety', () => {
           process.env.FORCE_PRODUCTION_MODE = originalForceMode;
         }
         if (originalLoadTestData === undefined) {
-          delete process.env.DOLLHOUSE_LOAD_TEST_DATA;
+          delete process.env.SENSUS_LOAD_TEST_DATA;
         } else {
-          process.env.DOLLHOUSE_LOAD_TEST_DATA = originalLoadTestData;
+          process.env.SENSUS_LOAD_TEST_DATA = originalLoadTestData;
         }
       }
     });
 
     it('should load test data when environment variable is set', async () => {
-      process.env.DOLLHOUSE_LOAD_TEST_DATA = 'true';
+      process.env.SENSUS_LOAD_TEST_DATA = 'true';
       
       provider = new DefaultElementProvider({ loadTestData: true });
       
@@ -104,7 +104,7 @@ describe('DefaultElementProvider - Test Data Safety', () => {
     });
 
     it('should respect explicit config override', async () => {
-      delete process.env.DOLLHOUSE_LOAD_TEST_DATA;
+      delete process.env.SENSUS_LOAD_TEST_DATA;
       
       // Explicitly enable test data via config
       provider = new DefaultElementProvider({
@@ -126,7 +126,7 @@ describe('DefaultElementProvider - Test Data Safety', () => {
     });
 
     it('should respect explicit config to disable', async () => {
-      process.env.DOLLHOUSE_LOAD_TEST_DATA = 'true';
+      process.env.SENSUS_LOAD_TEST_DATA = 'true';
       
       // Explicitly disable test data via config (config overrides env)
       provider = new DefaultElementProvider({
@@ -151,7 +151,7 @@ describe('DefaultElementProvider - Test Data Safety', () => {
 
   describe('Environment Variable Parsing', () => {
     it('should accept "true" as enabling test data', async () => {
-      process.env.DOLLHOUSE_LOAD_TEST_DATA = 'true';
+      process.env.SENSUS_LOAD_TEST_DATA = 'true';
       provider = new DefaultElementProvider({ loadTestData: true });
       
       // The provider should be configured to load test data
@@ -159,7 +159,7 @@ describe('DefaultElementProvider - Test Data Safety', () => {
     });
 
     it('should accept "1" as enabling test data', async () => {
-      process.env.DOLLHOUSE_LOAD_TEST_DATA = '1';
+      process.env.SENSUS_LOAD_TEST_DATA = '1';
       provider = new DefaultElementProvider({ loadTestData: true });
       
       // The provider should be configured to load test data
@@ -169,10 +169,10 @@ describe('DefaultElementProvider - Test Data Safety', () => {
     it('should treat other values as false', async () => {
       // Force development mode using FORCE_PRODUCTION_MODE
       const originalForceMode = process.env.FORCE_PRODUCTION_MODE;
-      const originalLoadTestData = process.env.DOLLHOUSE_LOAD_TEST_DATA;
+      const originalLoadTestData = process.env.SENSUS_LOAD_TEST_DATA;
       
       process.env.FORCE_PRODUCTION_MODE = 'false';
-      process.env.DOLLHOUSE_LOAD_TEST_DATA = 'false';
+      process.env.SENSUS_LOAD_TEST_DATA = 'false';
       
       try {
         // Create a new provider AFTER setting environment variables
@@ -188,9 +188,9 @@ describe('DefaultElementProvider - Test Data Safety', () => {
           process.env.FORCE_PRODUCTION_MODE = originalForceMode;
         }
         if (originalLoadTestData === undefined) {
-          delete process.env.DOLLHOUSE_LOAD_TEST_DATA;
+          delete process.env.SENSUS_LOAD_TEST_DATA;
         } else {
-          process.env.DOLLHOUSE_LOAD_TEST_DATA = originalLoadTestData;
+          process.env.SENSUS_LOAD_TEST_DATA = originalLoadTestData;
         }
       }
     });

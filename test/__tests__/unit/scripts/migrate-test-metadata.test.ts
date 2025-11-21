@@ -67,7 +67,7 @@ function determineTestPurpose(filePath: string, content: string): string {
     return 'Test memory for state persistence validation';
   }
   
-  return 'General test data for DollhouseMCP system validation';
+  return 'General test data for SensusSkillsLab system validation';
 }
 
 function addTestMetadata(content: string, filePath: string): string {

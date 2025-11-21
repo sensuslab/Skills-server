@@ -181,7 +181,7 @@ describe('CollectionIndexManager - Essential Tests', () => {
         expect.objectContaining({
           headers: expect.objectContaining({
             'Accept': 'application/json',
-            'User-Agent': 'DollhouseMCP/1.0',
+            'User-Agent': 'SensusSkillsLab/1.0',
             'Cache-Control': 'no-cache'
           }),
           signal: expect.any(Object)

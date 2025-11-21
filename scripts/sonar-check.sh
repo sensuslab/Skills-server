@@ -5,7 +5,7 @@
 
 set -e
 
-PROJECT_KEY="DollhouseMCP_mcp-server"
+PROJECT_KEY="SensusSkillsLab_mcp-server"
 ORG="dollhousemcp"
 SONAR_URL="https://sonarcloud.io"
 

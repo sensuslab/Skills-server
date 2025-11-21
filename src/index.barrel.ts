@@ -35,4 +35,4 @@ export * from './collection/index.js';
 export * from './server/index.js';
 
 // Main server
-export { DollhouseMCPServer } from './index.js';
+export { SensusSkillsLabServer } from './index.js';

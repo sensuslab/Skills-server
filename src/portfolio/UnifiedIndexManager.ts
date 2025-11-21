@@ -52,7 +52,7 @@ export interface UnifiedSearchOptions {
   /**
    * Include collection in search (default: false)
    *
-   * The collection contains community-contributed elements from the DollhouseMCP collection repository.
+   * The collection contains community-contributed elements from the SensusSkillsLab collection repository.
    *
    * **Why default is false:**
    * - Collection searches require network access and are slower than local/GitHub searches

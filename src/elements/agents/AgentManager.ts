@@ -629,7 +629,7 @@ export class AgentManager implements IElementManager<Agent> {
    * Get current user for attribution
    */
   private getCurrentUserForAttribution(): string {
-    return process.env.DOLLHOUSE_USER || 'anonymous';
+    return process.env.SENSUS_USER || 'anonymous';
   }
 
   /**

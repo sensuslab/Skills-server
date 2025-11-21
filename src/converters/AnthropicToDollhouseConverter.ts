@@ -1,14 +1,14 @@
 /**
- * AnthropicToDollhouseConverter - Converts multi-file Anthropic Skills to single-file DollhouseMCP skills
+ * AnthropicToDollhouseConverter - Converts multi-file Anthropic Skills to single-file SensusSkillsLab skills
  *
  * This is the INVERSE of DollhouseToAnthropicConverter.
  *
  * Implements the reverse transformation:
- * Anthropic Skill (directory with separated components) → DollhouseMCP Skill (single .md file)
+ * Anthropic Skill (directory with separated components) → SensusSkillsLab Skill (single .md file)
  *
  * Algorithm (inverse of decomposition):
  * 1. Read SKILL.md and extract minimal YAML frontmatter
- * 2. Enrich YAML with DollhouseMCP fields (version, created, modified, tags, etc.)
+ * 2. Enrich YAML with SensusSkillsLab fields (version, created, modified, tags, etc.)
  * 3. Read all scripts/ files and embed as code blocks
  * 4. Read all reference/ files and embed as documentation sections
  * 5. Read all examples/ files and embed as example sections
@@ -22,13 +22,13 @@
  * - YAML parsing uses CORE_SCHEMA to prevent deserialization attacks only
  * - Output validation happens when user loads skill via SkillManager.load()
  * - SkillManager.load() applies SecureYamlParser and full security validation
- * - Converted skills must pass DollhouseMCP security checks before activation
+ * - Converted skills must pass SensusSkillsLab security checks before activation
  */
 
 import * as fs from 'node:fs';
 import * as path from 'node:path';
 import * as yaml from 'js-yaml';
-import { SchemaMapper, type AnthropicSkillMetadata, type DollhouseMCPSkillMetadata } from './SchemaMapper.js';
+import { SchemaMapper, type AnthropicSkillMetadata, type SensusSkillsLabSkillMetadata } from './SchemaMapper.js';
 import type { AnthropicSkillStructure } from './DollhouseToAnthropicConverter.js';
 
 export interface AnthropicSkillDirectory {
@@ -52,11 +52,11 @@ export class AnthropicToDollhouseConverter {
     }
 
     /**
-     * Convert an Anthropic Skill directory to a single DollhouseMCP skill file
+     * Convert an Anthropic Skill directory to a single SensusSkillsLab skill file
      *
      * INVERSE ALGORITHM:
      * 1. Read SKILL.md and extract minimal YAML
-     * 2. Enrich YAML with DollhouseMCP fields
+     * 2. Enrich YAML with SensusSkillsLab fields
      * 3. Read all scripts/ files and embed as code blocks
      * 4. Read all reference/ files and embed as documentation sections
      * 5. Read all examples/ files and embed as example sections
@@ -66,20 +66,20 @@ export class AnthropicToDollhouseConverter {
      */
     async convertSkill(skillDirPath: string, options?: {
         preserveSource?: boolean;
-        customMetadata?: Partial<DollhouseMCPSkillMetadata>;
+        customMetadata?: Partial<SensusSkillsLabSkillMetadata>;
     }): Promise<string> {
         // Step 1: Read the Anthropic skill directory structure
         // NOTE: No Unicode normalization - preserves content fidelity
         // Output will be validated when loaded via SkillManager.load()
         const skillData = await this.readAnthropicStructure(skillDirPath);
 
-        // Step 2: Check for preserved DollhouseMCP metadata, or enrich if not found
-        let enrichedMetadata: DollhouseMCPSkillMetadata;
+        // Step 2: Check for preserved SensusSkillsLab metadata, or enrich if not found
+        let enrichedMetadata: SensusSkillsLabSkillMetadata;
         if (skillData.metadata?.has('dollhouse.yaml')) {
             // Use preserved metadata for perfect roundtrip
             const preservedYAML = skillData.metadata.get('dollhouse.yaml')!;
             // FIX (DMCP-SEC-005): Use CORE_SCHEMA to prevent YAML deserialization attacks
-            enrichedMetadata = yaml.load(preservedYAML, { schema: yaml.CORE_SCHEMA }) as DollhouseMCPSkillMetadata;
+            enrichedMetadata = yaml.load(preservedYAML, { schema: yaml.CORE_SCHEMA }) as SensusSkillsLabSkillMetadata;
             // Apply any custom metadata overrides
             if (options?.customMetadata) {
                 Object.assign(enrichedMetadata, options.customMetadata);
@@ -99,11 +99,11 @@ export class AnthropicToDollhouseConverter {
     }
 
     /**
-     * Convert in-memory Anthropic skill structure to DollhouseMCP format
+     * Convert in-memory Anthropic skill structure to SensusSkillsLab format
      */
     convertFromStructure(structure: AnthropicSkillStructure, options?: {
         preserveSource?: boolean;
-        customMetadata?: Partial<DollhouseMCPSkillMetadata>;
+        customMetadata?: Partial<SensusSkillsLabSkillMetadata>;
     }): string {
         // Parse SKILL.md
         // NOTE: No Unicode normalization - preserves content fidelity
@@ -202,10 +202,10 @@ export class AnthropicToDollhouseConverter {
         metadata: AnthropicSkillMetadata,
         options?: {
             preserveSource?: boolean;
-            customMetadata?: Partial<DollhouseMCPSkillMetadata>;
+            customMetadata?: Partial<SensusSkillsLabSkillMetadata>;
         }
-    ): DollhouseMCPSkillMetadata {
-        // Check for preserved DollhouseMCP metadata
+    ): SensusSkillsLabSkillMetadata {
+        // Check for preserved SensusSkillsLab metadata
         if (skillData.metadata?.has('dollhouse.yaml')) {
             return this.loadPreservedMetadata(skillData.metadata.get('dollhouse.yaml')!, options);
         }
@@ -221,11 +221,11 @@ export class AnthropicToDollhouseConverter {
     private loadPreservedMetadata(
         preservedYAML: string,
         options?: {
-            customMetadata?: Partial<DollhouseMCPSkillMetadata>;
+            customMetadata?: Partial<SensusSkillsLabSkillMetadata>;
         }
-    ): DollhouseMCPSkillMetadata {
+    ): SensusSkillsLabSkillMetadata {
         // FIX (DMCP-SEC-005): Use CORE_SCHEMA to prevent YAML deserialization attacks
-        const enrichedMetadata = yaml.load(preservedYAML, { schema: yaml.CORE_SCHEMA }) as DollhouseMCPSkillMetadata;
+        const enrichedMetadata = yaml.load(preservedYAML, { schema: yaml.CORE_SCHEMA }) as SensusSkillsLabSkillMetadata;
 
         // Apply any custom metadata overrides
         if (options?.customMetadata) {
@@ -374,15 +374,15 @@ export class AnthropicToDollhouseConverter {
     }
 
     /**
-     * Enrich minimal Anthropic metadata with DollhouseMCP fields
+     * Enrich minimal Anthropic metadata with SensusSkillsLab fields
      */
     private enrichMetadata(
         anthropicMeta: AnthropicSkillMetadata,
         options?: {
             preserveSource?: boolean;
-            customMetadata?: Partial<DollhouseMCPSkillMetadata>;
+            customMetadata?: Partial<SensusSkillsLabSkillMetadata>;
         }
-    ): DollhouseMCPSkillMetadata {
+    ): SensusSkillsLabSkillMetadata {
         // Infer tags and category from name/description
         const inferredTags = this.schemaMapper.inferTags(anthropicMeta.name, anthropicMeta.description);
         const inferredCategory = this.schemaMapper.inferCategory(anthropicMeta.name, anthropicMeta.description);
@@ -447,9 +447,9 @@ export class AnthropicToDollhouseConverter {
     }
 
     /**
-     * Create final DollhouseMCP skill with rich frontmatter
+     * Create final SensusSkillsLab skill with rich frontmatter
      */
-    private createDollhouseSkill(metadata: DollhouseMCPSkillMetadata, content: string): string {
+    private createDollhouseSkill(metadata: SensusSkillsLabSkillMetadata, content: string): string {
         const yamlString = yaml.dump(metadata);
         return `---\n${yamlString}---\n\n${content}\n`;
     }
@@ -514,7 +514,7 @@ export class AnthropicToDollhouseConverter {
     }
 
     /**
-     * Write DollhouseMCP skill to disk
+     * Write SensusSkillsLab skill to disk
      */
     async writeToFile(skillContent: string, outputPath: string): Promise<void> {
         // Ensure output directory exists

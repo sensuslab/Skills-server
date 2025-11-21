@@ -1,5 +1,5 @@
 /**
- * Security Testing Infrastructure for DollhouseMCP
+ * Security Testing Infrastructure for SensusSkillsLab
  * 
  * Provides comprehensive security testing to prevent vulnerabilities
  * and ensure rapid validation of security patches.

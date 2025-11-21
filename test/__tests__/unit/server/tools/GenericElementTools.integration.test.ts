@@ -1,5 +1,5 @@
 import { describe, it, expect, beforeEach, afterEach } from '@jest/globals';
-import { DollhouseMCPServer } from '../../../../../src/index.js';
+import { SensusSkillsLabServer } from '../../../../../src/index.js';
 import { ElementType } from '../../../../../src/portfolio/types.js';
 import * as fs from 'fs/promises';
 import * as path from 'path';
@@ -10,12 +10,12 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 describe('Generic Element Tools Integration', () => {
-  let server: DollhouseMCPServer;
+  let server: SensusSkillsLabServer;
   const testDir = path.join(__dirname, 'test-portfolio');
   
   beforeEach(async () => {
     // Set up test portfolio directory
-    process.env.DOLLHOUSE_PORTFOLIO_DIR = testDir;
+    process.env.SENSUS_PORTFOLIO_DIR = testDir;
     
     // Clean up test directory if it exists
     try {
@@ -31,7 +31,7 @@ describe('Generic Element Tools Integration', () => {
     await fs.mkdir(path.join(testDir, 'agents'), { recursive: true });
     await fs.mkdir(path.join(testDir, 'personas'), { recursive: true });
     
-    server = new DollhouseMCPServer();
+    server = new SensusSkillsLabServer();
   });
   
   afterEach(async () => {
@@ -43,7 +43,7 @@ describe('Generic Element Tools Integration', () => {
     }
     
     // Clean up environment
-    delete process.env.DOLLHOUSE_PORTFOLIO_DIR;
+    delete process.env.SENSUS_PORTFOLIO_DIR;
   });
   
   describe('create_element', () => {

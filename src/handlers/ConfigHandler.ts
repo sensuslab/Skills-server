@@ -148,7 +148,7 @@ export class ConfigHandler {
     return {
       content: [{
         type: "text",
-        text: `${indicator}⚙️ **DollhouseMCP Configuration**\n\n` +
+        text: `${indicator}⚙️ **SensusSkillsLab Configuration**\n\n` +
               `\`\`\`yaml\n${yaml.dump(friendlyConfig, { lineWidth: -1 })}\`\`\``
       }]
     };
@@ -294,9 +294,9 @@ export class ConfigHandler {
     
     // Build wizard content using templates
     // Note: Template builder is imported for future use when we fully migrate to template system
-    const wizardContent = `${indicator}🧙 **Configuration Wizard - Let's Set Up DollhouseMCP!**
+    const wizardContent = `${indicator}🧙 **Configuration Wizard - Let's Set Up SensusSkillsLab!**
 
-I'll help you configure DollhouseMCP step by step. First, let me show you your current settings:
+I'll help you configure SensusSkillsLab step by step. First, let me show you your current settings:
 
 **📊 Current Configuration:**
 \`\`\`yaml
@@ -324,7 +324,7 @@ Automatically backup your creations to GitHub.
 - Current: ${friendlyConfig.portfolio?.auto_sync ? 'Enabled' : 'Manual'}
 
 🎨 **Step 4: Display Preferences**
-Customize how DollhouseMCP shows information.
+Customize how SensusSkillsLab shows information.
 - To show active persona: Say "Show persona indicators"
 - To keep minimal: Say "Use minimal display"
 - Current: ${friendlyConfig.indicator?.enabled ? 'Enabled' : 'Minimal'}

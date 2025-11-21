@@ -14,7 +14,7 @@ import { SecurityMonitor } from '../security/securityMonitor.js';
 
 // Configuration constants
 const GITHUB_URL_LIMIT = 8192; // GitHub's URL length limit (~8KB)
-const COLLECTION_REPO_OWNER = 'DollhouseMCP';
+const COLLECTION_REPO_OWNER = 'SensusSkillsLab';
 const COLLECTION_REPO_NAME = 'collection';
 
 // Common response components
@@ -137,7 +137,7 @@ export class PersonaSubmitter {
       `${persona.content}\n` +
       `\`\`\`\n\n` +
       `### Submission Details:\n` +
-      `- Submitted via DollhouseMCP client\n` +
+      `- Submitted via SensusSkillsLab client\n` +
       `- Filename: ${persona.filename}\n` +
       `- Unique ID: ${persona.unique_id}\n\n` +
       `---\n` +
@@ -165,7 +165,7 @@ export class PersonaSubmitter {
       `${truncatedContent}\n` +
       `\`\`\`\n\n` +
       `### Submission Details:\n` +
-      `- Submitted via DollhouseMCP client\n` +
+      `- Submitted via SensusSkillsLab client\n` +
       `- Filename: ${persona.filename}\n` +
       `- Unique ID: ${persona.unique_id}\n\n` +
       `---\n` +

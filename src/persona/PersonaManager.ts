@@ -322,13 +322,13 @@ export class PersonaManager {
     this.currentUser = username;
     
     if (username) {
-      process.env.DOLLHOUSE_USER = username;
+      process.env.SENSUS_USER = username;
       if (email) {
-        process.env.DOLLHOUSE_EMAIL = email;
+        process.env.SENSUS_EMAIL = email;
       }
     } else {
-      delete process.env.DOLLHOUSE_USER;
-      delete process.env.DOLLHOUSE_EMAIL;
+      delete process.env.SENSUS_USER;
+      delete process.env.SENSUS_EMAIL;
     }
   }
   
@@ -337,8 +337,8 @@ export class PersonaManager {
    */
   getUserIdentity(): { username: string | null; email: string | null } {
     return {
-      username: process.env.DOLLHOUSE_USER || null,
-      email: process.env.DOLLHOUSE_EMAIL || null
+      username: process.env.SENSUS_USER || null,
+      email: process.env.SENSUS_EMAIL || null
     };
   }
   
@@ -367,7 +367,7 @@ export class PersonaManager {
    * Helper to get current user for attribution
    */
   private getCurrentUserForAttribution(): string {
-    return this.currentUser || process.env.DOLLHOUSE_USER || generateAnonymousId();
+    return this.currentUser || process.env.SENSUS_USER || generateAnonymousId();
   }
   
   /**

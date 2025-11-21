@@ -1,10 +1,10 @@
 # GitHub Project Field IDs Reference
 
 ## Project Information
-- **Organization**: DollhouseMCP
+- **Organization**: SensusSkillsLab
 - **Project Number**: 1
 - **Project ID**: `PVT_kwDODRuHjc4A9b0K`
-- **Project URL**: https://github.com/orgs/DollhouseMCP/projects/1
+- **Project URL**: https://github.com/orgs/SensusSkillsLab/projects/1
 
 ## Field IDs for GraphQL Operations
 
@@ -98,7 +98,7 @@ mutation {
 ```bash
 gh api graphql -f query='
 {
-  organization(login: "DollhouseMCP") {
+  organization(login: "SensusSkillsLab") {
     projectV2(number: 1) {
       fields(first: 30) {
         nodes {
@@ -126,7 +126,7 @@ gh api graphql -f query='
 ```bash
 gh api graphql -f query='
 {
-  organization(login: "DollhouseMCP") {
+  organization(login: "SensusSkillsLab") {
     projectV2(number: 1) {
       items(first: 100) {
         nodes {

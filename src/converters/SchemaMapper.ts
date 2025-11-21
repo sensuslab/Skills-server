@@ -1,5 +1,5 @@
 /**
- * SchemaMapper - Bidirectional schema conversion between Anthropic Skills and DollhouseMCP Skills
+ * SchemaMapper - Bidirectional schema conversion between Anthropic Skills and SensusSkillsLab Skills
  *
  * Based on the 1:1 mapping specification documented in:
  * business/documents/legal/evidence/anthropic-dollhouse-skills-mapping.md
@@ -11,7 +11,7 @@ export interface AnthropicSkillMetadata {
     license?: string;
 }
 
-export interface DollhouseMCPSkillMetadata {
+export interface SensusSkillsLabSkillMetadata {
     name: string;
     description: string;
     type?: string;
@@ -35,8 +35,8 @@ export interface DollhouseMCPSkillMetadata {
 
 export class SchemaMapper {
     /**
-     * Convert Anthropic frontmatter to DollhouseMCP metadata
-     * Maps minimal Anthropic schema to rich DollhouseMCP schema
+     * Convert Anthropic frontmatter to SensusSkillsLab metadata
+     * Maps minimal Anthropic schema to rich SensusSkillsLab schema
      */
     anthropicToDollhouse(
         anthropicMeta: AnthropicSkillMetadata,
@@ -45,7 +45,7 @@ export class SchemaMapper {
             inferredTags?: string[];
             inferredCategory?: string;
         }
-    ): DollhouseMCPSkillMetadata {
+    ): SensusSkillsLabSkillMetadata {
         const now = new Date().toISOString();
 
         return {
@@ -54,7 +54,7 @@ export class SchemaMapper {
             description: anthropicMeta.description,
             license: anthropicMeta.license,
 
-            // DollhouseMCP-specific fields (added during conversion)
+            // SensusSkillsLab-specific fields (added during conversion)
             type: options?.inferredType || 'skill',
             version: '1.0.0', // Default version for converted skills
             author: 'Anthropic', // Mark provenance
@@ -82,11 +82,11 @@ export class SchemaMapper {
     }
 
     /**
-     * Convert DollhouseMCP metadata to Anthropic frontmatter
-     * Strips DollhouseMCP-specific fields to create minimal Anthropic schema
+     * Convert SensusSkillsLab metadata to Anthropic frontmatter
+     * Strips SensusSkillsLab-specific fields to create minimal Anthropic schema
      */
     dollhouseToAnthropic(
-        dollhouseMeta: DollhouseMCPSkillMetadata
+        dollhouseMeta: SensusSkillsLabSkillMetadata
     ): AnthropicSkillMetadata {
         return {
             // Core required fields (100% preserved)

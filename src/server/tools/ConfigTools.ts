@@ -65,13 +65,13 @@ export function getConfigTools(server: IToolHandler): Array<{ tool: ToolDefiniti
     {
       tool: {
         name: "configure_collection_submission",
-        description: "Configure automatic collection submission settings. When enabled, the submit_collection_content tool will automatically create a submission issue in the DollhouseMCP collection repository after uploading to your portfolio.",
+        description: "Configure automatic collection submission settings. When enabled, the submit_collection_content tool will automatically create a submission issue in the SensusSkillsLab collection repository after uploading to your portfolio.",
         inputSchema: {
           type: "object",
           properties: {
             autoSubmit: {
               type: "boolean",
-              description: "Enable automatic submission to DollhouseMCP collection after portfolio upload. When false, content is only uploaded to your personal portfolio."
+              description: "Enable automatic submission to SensusSkillsLab collection after portfolio upload. When false, content is only uploaded to your personal portfolio."
             }
           },
           required: ["autoSubmit"]

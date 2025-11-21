@@ -78,7 +78,7 @@ export class DefaultElementProvider {
     this.__dirname = path.dirname(__filename);
     
     // Check environment variable for test data loading
-    const envLoadTestData = process.env.DOLLHOUSE_LOAD_TEST_DATA;
+    const envLoadTestData = process.env.SENSUS_LOAD_TEST_DATA;
     const loadTestDataFromEnv = envLoadTestData === 'true' || envLoadTestData === '1';
     const disableTestDataFromEnv = envLoadTestData === 'false' || envLoadTestData === '0';
     
@@ -117,7 +117,7 @@ export class DefaultElementProvider {
     
     if (isDevMode && !this.config.loadTestData) {
       logger.info('[DefaultElementProvider] Development mode detected - test data loading disabled');
-      logger.info('[DefaultElementProvider] To enable test data, set DOLLHOUSE_LOAD_TEST_DATA=true');
+      logger.info('[DefaultElementProvider] To enable test data, set SENSUS_LOAD_TEST_DATA=true');
     }
   }
   
@@ -338,7 +338,7 @@ export class DefaultElementProvider {
 
   /**
    * Check if a filename matches test data patterns that should never be copied to production
-   * @deprecated Use isDollhouseMCPTestElement() for metadata-based detection instead
+   * @deprecated Use isSensusSkillsLabTestElement() for metadata-based detection instead
    * @param filename The filename to check
    * @returns true if the filename matches test patterns that should be blocked
    */
@@ -589,12 +589,12 @@ export class DefaultElementProvider {
   }
 
   /**
-   * Check if a file is a DollhouseMCP test element based on metadata
+   * Check if a file is a SensusSkillsLab test element based on metadata
    * This replaces filename pattern detection with accurate metadata-based detection
    * @param filePath Path to the file to check
    * @returns true if the file contains _dollhouseMCPTest: true metadata
    */
-  private async isDollhouseMCPTestElement(filePath: string): Promise<boolean> {
+  private async isSensusSkillsLabTestElement(filePath: string): Promise<boolean> {
     try {
       const metadata = await this.readMetadataOnly(filePath);
       const isTest = !!(metadata && metadata._dollhouseMCPTest === true);
@@ -719,17 +719,17 @@ export class DefaultElementProvider {
           continue;
         }
         
-        // Production safety check: Block DollhouseMCP test elements in production environments
+        // Production safety check: Block SensusSkillsLab test elements in production environments
         // Skip this check if loadTestData is explicitly enabled (for testing scenarios)
         if (!this.config.loadTestData && this.isProductionEnvironment()) {
-          const isDollhouseTest = await this.isDollhouseMCPTestElement(sourcePath);
+          const isDollhouseTest = await this.isSensusSkillsLabTestElement(sourcePath);
           
           if (isDollhouseTest) {
             logger.warn(
-              `[DefaultElementProvider] SECURITY: Blocking DollhouseMCP test element in production: ${normalizedFile.normalizedContent}`,
+              `[DefaultElementProvider] SECURITY: Blocking SensusSkillsLab test element in production: ${normalizedFile.normalizedContent}`,
               { 
                 file: normalizedFile.normalizedContent,
-                reason: 'DollhouseMCP test element detected in production environment',
+                reason: 'SensusSkillsLab test element detected in production environment',
                 elementType
               }
             );
@@ -739,11 +739,11 @@ export class DefaultElementProvider {
               type: 'TEST_DATA_BLOCKED',
               severity: 'MEDIUM',
               source: 'DefaultElementProvider.copyElementFiles',
-              details: `Blocked DollhouseMCP test element in production: ${normalizedFile.normalizedContent}`,
+              details: `Blocked SensusSkillsLab test element in production: ${normalizedFile.normalizedContent}`,
               metadata: {
                 filename: normalizedFile.normalizedContent,
                 elementType,
-                reason: 'DollhouseMCP test element detected in production environment',
+                reason: 'SensusSkillsLab test element detected in production environment',
                 detectionMethod: 'metadata-based'
               }
             });
@@ -988,7 +988,7 @@ export class DefaultElementProvider {
         { 
           portfolioBaseDir,
           reason: 'Test data loading disabled',
-          enableWith: 'Set DOLLHOUSE_LOAD_TEST_DATA=true to enable'
+          enableWith: 'Set SENSUS_LOAD_TEST_DATA=true to enable'
         }
       );
       return;

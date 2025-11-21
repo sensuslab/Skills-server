@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 
 /**
- * Direct MCP SDK QA Test Runner for DollhouseMCP
+ * Direct MCP SDK QA Test Runner for SensusSkillsLab
  * 
  * Tests all MCP tools directly via the SDK without the Inspector
  * Addresses Issue #629 - Comprehensive QA Testing Process

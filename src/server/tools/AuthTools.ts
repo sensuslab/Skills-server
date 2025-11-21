@@ -10,7 +10,7 @@ export function getAuthTools(server: IToolHandler): Array<{ tool: ToolDefinition
     {
       tool: {
         name: "setup_github_auth",
-        description: "Set up GitHub authentication to access all DollhouseMCP features. This uses GitHub's secure device flow - no passwords needed! Use this when users say things like 'connect to GitHub', 'set up GitHub', 'I have a GitHub account now', or when they try to submit content without authentication.",
+        description: "Set up GitHub authentication to access all SensusSkillsLab features. This uses GitHub's secure device flow - no passwords needed! Use this when users say things like 'connect to GitHub', 'set up GitHub', 'I have a GitHub account now', or when they try to submit content without authentication.",
         inputSchema: {
           type: "object",
           properties: {}

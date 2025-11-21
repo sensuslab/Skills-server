@@ -34,12 +34,12 @@ describe('Server Startup - Auto-Load Memories Integration', () => {
     configDir = path.join(testDir, '.config');
 
     // Save original environment
-    originalPortfolioDir = process.env.DOLLHOUSE_PORTFOLIO_DIR;
+    originalPortfolioDir = process.env.SENSUS_PORTFOLIO_DIR;
     originalConfigDir = process.env.TEST_CONFIG_DIR;
 
     // Set test environment
     process.env.NODE_ENV = 'test';
-    process.env.DOLLHOUSE_PORTFOLIO_DIR = portfolioDir;
+    process.env.SENSUS_PORTFOLIO_DIR = portfolioDir;
     process.env.TEST_CONFIG_DIR = configDir;
 
     // Create directory structure
@@ -54,9 +54,9 @@ describe('Server Startup - Auto-Load Memories Integration', () => {
   afterAll(async () => {
     // Restore original environment
     if (originalPortfolioDir === undefined) {
-      delete process.env.DOLLHOUSE_PORTFOLIO_DIR;
+      delete process.env.SENSUS_PORTFOLIO_DIR;
     } else {
-      process.env.DOLLHOUSE_PORTFOLIO_DIR = originalPortfolioDir;
+      process.env.SENSUS_PORTFOLIO_DIR = originalPortfolioDir;
     }
 
     if (originalConfigDir === undefined) {
@@ -120,7 +120,7 @@ describe('Server Startup - Auto-Load Memories Integration', () => {
       const autoLoadMemory = `---
 name: baseline-knowledge
 type: memory
-description: Baseline knowledge for DollhouseMCP
+description: Baseline knowledge for SensusSkillsLab
 version: 1.0.0
 autoLoad: true
 priority: 1

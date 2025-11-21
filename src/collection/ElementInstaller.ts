@@ -84,7 +84,7 @@ export interface InstallOptions {
 export class ElementInstaller {
   private githubClient: GitHubClient;
   private portfolioManager: PortfolioManager;
-  private baseUrl = 'https://api.github.com/repos/DollhouseMCP/collection/contents';
+  private baseUrl = 'https://api.github.com/repos/SensusSkillsLab/collection/contents';
 
   // Source priority support (Issue #1447)
   private readonly sourcePriorityConfig: SourcePriorityConfig;

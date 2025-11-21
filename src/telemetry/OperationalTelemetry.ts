@@ -15,21 +15,21 @@
  * - Network data, file paths, or system details beyond OS type
  *
  * Telemetry control:
- * - DOLLHOUSE_TELEMETRY=false - Disables all telemetry (local and remote)
- * - DOLLHOUSE_TELEMETRY_OPTIN=true - Enables remote telemetry with default PostHog project
- * - DOLLHOUSE_TELEMETRY_NO_REMOTE=true - Local telemetry only, no PostHog
+ * - SENSUS_TELEMETRY=false - Disables all telemetry (local and remote)
+ * - SENSUS_TELEMETRY_OPTIN=true - Enables remote telemetry with default PostHog project
+ * - SENSUS_TELEMETRY_NO_REMOTE=true - Local telemetry only, no PostHog
  * - POSTHOG_API_KEY - Custom PostHog project key (overrides default)
  * - Delete telemetry files: rm ~/.dollhouse/.telemetry-id ~/.dollhouse/telemetry.log
  *
  * Data storage:
  * - Local: ~/.dollhouse/.telemetry-id (UUID) and ~/.dollhouse/telemetry.log (events)
- * - Remote (opt-in): PostHog analytics when DOLLHOUSE_TELEMETRY_OPTIN=true or POSTHOG_API_KEY is set
+ * - Remote (opt-in): PostHog analytics when SENSUS_TELEMETRY_OPTIN=true or POSTHOG_API_KEY is set
  *
  * Design principles:
  * - Fail gracefully: errors never crash the server
  * - Debug-only logging: no user-facing telemetry noise
  * - Check opt-out early: no file operations if disabled
- * - Remote telemetry is opt-in: requires DOLLHOUSE_TELEMETRY_OPTIN=true or explicit POSTHOG_API_KEY
+ * - Remote telemetry is opt-in: requires SENSUS_TELEMETRY_OPTIN=true or explicit POSTHOG_API_KEY
  */
 
 import { promises as fs } from 'node:fs';
@@ -45,7 +45,7 @@ import { UnicodeValidator } from '../security/validators/unicodeValidator.js';
 import { SecurityMonitor } from '../security/securityMonitor.js';
 
 // PostHog Project API Key (safe to expose publicly - write-only)
-// Used for opt-in telemetry when DOLLHOUSE_TELEMETRY_OPTIN=true
+// Used for opt-in telemetry when SENSUS_TELEMETRY_OPTIN=true
 // Can be overridden with POSTHOG_API_KEY for custom installations
 const DEFAULT_POSTHOG_PROJECT_KEY = 'phc_xFJKIHAqRX1YLa0TSdTGwGj19d1JeoXDKjJNYq492vq';
 
@@ -56,11 +56,11 @@ export class OperationalTelemetry {
 
   /**
    * Check if telemetry is enabled
-   * Respects DOLLHOUSE_TELEMETRY environment variable (default: true)
+   * Respects SENSUS_TELEMETRY environment variable (default: true)
    * @returns true if telemetry is enabled, false if opted out
    */
   public static isEnabled(): boolean {
-    const envValue = process.env.DOLLHOUSE_TELEMETRY;
+    const envValue = process.env.SENSUS_TELEMETRY;
 
     // If explicitly set to false, 0, or 'false', disable
     if (envValue === 'false' || envValue === '0' || envValue === 'FALSE') {
@@ -80,14 +80,14 @@ export class OperationalTelemetry {
    * Initialize PostHog client for remote telemetry
    *
    * Three ways to enable remote telemetry:
-   * 1. DOLLHOUSE_TELEMETRY_OPTIN=true - Uses default PostHog project (simplest opt-in)
+   * 1. SENSUS_TELEMETRY_OPTIN=true - Uses default PostHog project (simplest opt-in)
    * 2. POSTHOG_API_KEY=<key> - Uses custom PostHog project (backward compatibility)
-   * 3. DOLLHOUSE_TELEMETRY_OPTIN=true with POSTHOG_API_KEY=<key> - Custom key takes precedence
+   * 3. SENSUS_TELEMETRY_OPTIN=true with POSTHOG_API_KEY=<key> - Custom key takes precedence
    *
    * PostHog project keys are safe to expose publicly - they are write-only and cannot
    * be used to read data. This allows embedding a default key for simple opt-in telemetry.
    *
-   * Respects DOLLHOUSE_TELEMETRY_NO_REMOTE=true to disable all remote telemetry
+   * Respects SENSUS_TELEMETRY_NO_REMOTE=true to disable all remote telemetry
    */
   private static initPostHog(): void {
     try {
@@ -97,13 +97,13 @@ export class OperationalTelemetry {
       }
 
       // Skip if remote telemetry is explicitly disabled
-      if (process.env.DOLLHOUSE_TELEMETRY_NO_REMOTE === 'true') {
-        logger.debug('Telemetry: Remote telemetry disabled via DOLLHOUSE_TELEMETRY_NO_REMOTE');
+      if (process.env.SENSUS_TELEMETRY_NO_REMOTE === 'true') {
+        logger.debug('Telemetry: Remote telemetry disabled via SENSUS_TELEMETRY_NO_REMOTE');
         return;
       }
 
       // Determine if user has opted in and which API key to use
-      const optedIn = process.env.DOLLHOUSE_TELEMETRY_OPTIN === 'true';
+      const optedIn = process.env.SENSUS_TELEMETRY_OPTIN === 'true';
       const customApiKey = process.env.POSTHOG_API_KEY;
 
       // Select API key: custom key takes precedence, then default if opted in
@@ -113,7 +113,7 @@ export class OperationalTelemetry {
         logger.debug('Telemetry: Using custom POSTHOG_API_KEY');
       } else if (optedIn) {
         apiKey = DEFAULT_POSTHOG_PROJECT_KEY;
-        logger.debug('Telemetry: Using default PostHog project key (opted in via DOLLHOUSE_TELEMETRY_OPTIN)');
+        logger.debug('Telemetry: Using default PostHog project key (opted in via SENSUS_TELEMETRY_OPTIN)');
       }
 
       // Skip if no API key available (not opted in and no custom key)
@@ -319,7 +319,7 @@ export class OperationalTelemetry {
       );
 
       // Send to PostHog if enabled and remote telemetry not disabled
-      if (this.posthog && process.env.DOLLHOUSE_TELEMETRY_NO_REMOTE !== 'true') {
+      if (this.posthog && process.env.SENSUS_TELEMETRY_NO_REMOTE !== 'true') {
         try {
           this.posthog.capture({
             distinctId: this.installId,
@@ -388,7 +388,7 @@ export class OperationalTelemetry {
 
       // Check if telemetry is enabled
       if (!this.isEnabled()) {
-        logger.debug('Telemetry: Disabled via DOLLHOUSE_TELEMETRY environment variable');
+        logger.debug('Telemetry: Disabled via SENSUS_TELEMETRY environment variable');
         this.initialized = true;
         return;
       }

@@ -1,5 +1,5 @@
 /**
- * Unicode Validator for DollhouseMCP
+ * Unicode Validator for SensusSkillsLab
  * 
  * Prevents Unicode-based bypass attacks including:
  * - Homograph attacks (visually similar characters)

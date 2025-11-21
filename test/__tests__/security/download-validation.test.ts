@@ -37,7 +37,7 @@ describe('ElementInstaller Security - Download-Then-Validate Vulnerability Fix',
     // Set test environment with temporary directory
     const tempDir = os.tmpdir();
     const testPortfolioDir = path.join(tempDir, 'test-portfolio');
-    process.env.DOLLHOUSE_PORTFOLIO_DIR = testPortfolioDir;
+    process.env.SENSUS_PORTFOLIO_DIR = testPortfolioDir;
     
     // Create mock GitHub client
     mockGitHubClient = {

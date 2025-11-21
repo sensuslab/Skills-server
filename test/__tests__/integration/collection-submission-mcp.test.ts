@@ -38,7 +38,7 @@ describe('Collection Submission Integration via MCP', () => {
       env: { 
         ...process.env, 
         TEST_MODE: 'true',
-        DOLLHOUSE_PORTFOLIO_DIR: testDir,
+        SENSUS_PORTFOLIO_DIR: testDir,
         NODE_ENV: 'test'
       }
     });
@@ -130,7 +130,7 @@ You are a test assistant for validating collection submissions.
       expect(responseText).toContain('submitted');
       
       // Extract issue URL if present
-      const issueUrlMatch = responseText.match(/https:\/\/github\.com\/DollhouseMCP\/collection\/issues\/\d+/);
+      const issueUrlMatch = responseText.match(/https:\/\/github\.com\/SensusSkillsLab\/collection\/issues\/\d+/);
       if (issueUrlMatch) {
         const issueUrl = issueUrlMatch[0];
         console.log(`Created issue: ${issueUrl}`);
@@ -175,9 +175,9 @@ description: Test for security validation
       if (responseText.includes('security') || responseText.includes('validation')) {
         // Good - security validation worked
         expect(responseText).toMatch(/security|validation|rejected/i);
-      } else if (responseText.includes('github.com/DollhouseMCP/collection/issues')) {
+      } else if (responseText.includes('github.com/SensusSkillsLab/collection/issues')) {
         // If it was submitted, verify content was sanitized
-        const issueUrlMatch = responseText.match(/https:\/\/github\.com\/DollhouseMCP\/collection\/issues\/\d+/);
+        const issueUrlMatch = responseText.match(/https:\/\/github\.com\/SensusSkillsLab\/collection\/issues\/\d+/);
         if (issueUrlMatch && process.env.GITHUB_TOKEN) {
           const issueContent = await fetchGitHubIssue(issueUrlMatch[0]);
           expect(issueContent).not.toContain('<script>');
@@ -216,7 +216,7 @@ ${'x'.repeat(11 * 1024 * 1024)}`;
       expect(responseText).toMatch(/size|large|exceeds|limit/i);
       
       // Ensure it wasn't truncated and submitted
-      expect(responseText).not.toContain('github.com/DollhouseMCP/collection/issues');
+      expect(responseText).not.toContain('github.com/SensusSkillsLab/collection/issues');
     }, 30000);
   });
   
@@ -262,7 +262,7 @@ This content should appear in the GitHub issue when submitted.`;
         const responseText = content[0].text;
         
         // Check for successful submission or expected behavior
-        if (responseText.includes('github.com/DollhouseMCP/collection/issues')) {
+        if (responseText.includes('github.com/SensusSkillsLab/collection/issues')) {
           expect(responseText).toContain('submitted');
         } else {
           // Some element types might not be fully implemented yet
@@ -332,11 +332,11 @@ Content for concurrent test ${i}`;
 async function validateGitHubIssue(issueUrl: string): Promise<void> {
   const issueNumber = issueUrl.split('/').pop();
   const response = await fetch(
-    `https://api.github.com/repos/DollhouseMCP/collection/issues/${issueNumber}`,
+    `https://api.github.com/repos/SensusSkillsLab/collection/issues/${issueNumber}`,
     {
       headers: {
         'Accept': 'application/vnd.github.v3+json',
-        'User-Agent': 'DollhouseMCP-Integration-Test',
+        'User-Agent': 'SensusSkillsLab-Integration-Test',
         'Authorization': `Bearer ${process.env.GITHUB_TOKEN}`
       }
     }
@@ -377,11 +377,11 @@ async function validateGitHubIssue(issueUrl: string): Promise<void> {
 async function fetchGitHubIssue(issueUrl: string): Promise<string> {
   const issueNumber = issueUrl.split('/').pop();
   const response = await fetch(
-    `https://api.github.com/repos/DollhouseMCP/collection/issues/${issueNumber}`,
+    `https://api.github.com/repos/SensusSkillsLab/collection/issues/${issueNumber}`,
     {
       headers: {
         'Accept': 'application/vnd.github.v3+json',
-        'User-Agent': 'DollhouseMCP-Integration-Test',
+        'User-Agent': 'SensusSkillsLab-Integration-Test',
         'Authorization': `Bearer ${process.env.GITHUB_TOKEN}`
       }
     }

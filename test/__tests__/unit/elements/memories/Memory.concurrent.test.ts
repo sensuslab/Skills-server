@@ -18,7 +18,7 @@ describe('Memory Concurrent Access', () => {
   beforeAll(async () => {
     // Create test directory
     testDir = await fs.mkdtemp(path.join(os.tmpdir(), 'memory-concurrent-test-'));
-    process.env.DOLLHOUSE_PORTFOLIO_DIR = testDir;
+    process.env.SENSUS_PORTFOLIO_DIR = testDir;
     
     // Initialize manager
     manager = new MemoryManager();
@@ -29,7 +29,7 @@ describe('Memory Concurrent Access', () => {
   afterAll(async () => {
     // Clean up
     await fs.rm(testDir, { recursive: true, force: true });
-    delete process.env.DOLLHOUSE_PORTFOLIO_DIR;
+    delete process.env.SENSUS_PORTFOLIO_DIR;
   });
   
   beforeEach(() => {

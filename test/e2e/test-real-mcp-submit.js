@@ -9,7 +9,7 @@
  * required as this only tests with known, controlled data in test environments.
  */
 
-import { DollhouseMCPServer } from '../../dist/index.js';
+import { SensusSkillsLabServer } from '../../dist/index.js';
 import * as dotenv from 'dotenv';
 import { execSync } from 'child_process';
 
@@ -31,11 +31,11 @@ async function testRealMCPSubmit() {
   try {
     // Create actual MCP server instance
     console.log('1️⃣ Creating real MCP server instance...');
-    const server = new DollhouseMCPServer();
+    const server = new SensusSkillsLabServer();
     
     // Set the token from environment
     process.env.GITHUB_TOKEN = process.env.TEST_GITHUB_TOKEN;
-    process.env.DOLLHOUSE_USER = 'mickdarling';
+    process.env.SENSUS_USER = 'mickdarling';
     
     // The server initializes itself, we just need to ensure it's ready
     console.log('2️⃣ Ensuring MCP server is ready...');

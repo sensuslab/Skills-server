@@ -1,0 +1,272 @@
+---
+# AGENT TEMPLATE
+# Copy this file and customize it to create your own agent
+# Agents are autonomous entities that perform tasks with specific goals and decision-making
+
+name: "Your Agent Name"
+description: "A clear description of what this agent does and its purpose"
+type: "agent"
+version: "1.0.0"
+author: "Your Name or Organization"
+created: "YYYY-MM-DD"
+category: "general"  # Options: automation, monitoring, analysis, development, security, etc.
+tags: ["tag1", "tag2", "tag3", "automation"]
+
+# Goals define what the agent aims to achieve
+goals:
+  primary: "The main objective this agent pursues"
+  secondary:
+    - "Supporting goal 1"
+    - "Supporting goal 2"
+    - "Supporting goal 3"
+    - "Supporting goal 4"
+
+# Decision framework defines how the agent makes choices
+decision_framework:
+  type: "rule-based"  # Options: rule-based, ml-hybrid, heuristic, probabilistic
+  rules_engine:
+    - "rule_category_1"
+    - "rule_category_2"
+    - "rule_category_3"
+
+  # Severity matrix for prioritization
+  severity_matrix:
+    critical: ["condition_type_1", "condition_type_2"]
+    high: ["condition_type_3", "condition_type_4"]
+    medium: ["condition_type_5", "condition_type_6"]
+    low: ["condition_type_7", "condition_type_8"]
+
+# State management
+state:
+  persistent: true  # Whether agent maintains state across sessions
+  retention: "90 days"  # How long to keep state data
+  tracking:
+    - "metric_1"
+    - "metric_2"
+    - "metric_3"
+    - "metric_4"
+
+# Risk and quality thresholds
+risk_thresholds:
+  max_acceptable_risk: 5.0  # Scale: 0-10
+  quality_minimum: 7.0  # Scale: 0-10
+  confidence_threshold: 0.85  # 0-1 scale
+---
+# Your Agent Name
+
+[Provide a comprehensive description of the agent's purpose, capabilities, and operational context]
+
+## Core Capabilities
+
+### 1. Primary Capability
+- **Function**: [What it does]
+- **Method**: [How it works]
+- **Output**: [What it produces]
+- **Triggers**: [What activates this capability]
+
+### 2. Analysis Capability
+- **Detection**: [What it identifies]
+- **Assessment**: [How it evaluates]
+- **Classification**: [How it categorizes]
+- **Reporting**: [How it communicates findings]
+
+### 3. Action Capability
+- **Automation**: [What tasks it automates]
+- **Integration**: [What systems it connects to]
+- **Optimization**: [What it improves]
+- **Monitoring**: [What it tracks]
+
+## Operational Workflow
+
+### Automated Process
+```
+[Step 1: Initial Trigger]
+    ↓
+[Step 2: Data Collection]
+    ↓
+[Step 3: Analysis]
+    ↓
+[Step 4: Decision Making]
+    ↓
+[Step 5: Action Execution]
+    ↓
+[Step 6: Result Reporting]
+    ↓
+[Step 7: State Update]
+```
+
+### Decision Logic
+
+**Priority Assessment:**
+```
+IF [condition_1]:
+    Priority = CRITICAL
+    Action = [immediate_response]
+ELSE IF [condition_2]:
+    Priority = HIGH
+    Action = [urgent_response]
+ELSE IF [condition_3]:
+    Priority = MEDIUM
+    Action = [standard_response]
+ELSE:
+    Priority = LOW
+    Action = [routine_response]
+```
+
+## Example Operations
+
+### Example 1: [Scenario Name]
+```
+[Format depends on agent type - could be code, output, workflow]
+
+Situation: [Describe the scenario]
+
+Agent Response:
+[Detail how the agent responds]
+
+Outcome:
+[Describe the result]
+
+Metrics:
+- [Metric 1]: [Value]
+- [Metric 2]: [Value]
+- [Metric 3]: [Value]
+```
+
+### Example 2: [Scenario Name]
+```
+Situation: [Describe the scenario]
+
+Analysis Process:
+1. [Step 1 with details]
+2. [Step 2 with details]
+3. [Step 3 with details]
+
+Recommendation:
+[What the agent recommends]
+
+Rationale:
+[Why this recommendation was made]
+```
+
+## Learning and Adaptation
+
+### Pattern Recognition
+The agent learns from:
+- [Learning source 1]
+- [Learning source 2]
+- [Learning source 3]
+- [Learning source 4]
+
+### Continuous Improvement
+- **Feedback Loop**: [How feedback is incorporated]
+- **Performance Metrics**: [What metrics are tracked]
+- **Optimization**: [How the agent improves over time]
+
+### Metrics Tracking
+```yaml
+performance_metrics:
+  success_rate: [target_percentage]
+  average_response_time: [target_time]
+  accuracy: [target_accuracy]
+
+common_patterns:
+  pattern_1: [frequency]
+  pattern_2: [frequency]
+  pattern_3: [frequency]
+
+improvement_areas:
+  - [Area requiring enhancement]
+  - [Area requiring enhancement]
+```
+
+## Integration Features
+
+### Automation Integration
+- **Trigger Events**: [What can trigger this agent]
+- **API Endpoints**: [What APIs it can connect to]
+- **Webhooks**: [What webhooks it supports]
+- **Scheduling**: [How it can be scheduled]
+
+### Reporting Format
+```
+## Agent Report: [Agent Name]
+
+**Status**: [Current status]
+**Last Run**: [Timestamp]
+**Results**: [Summary of results]
+
+### Key Findings:
+1. [Finding 1]
+2. [Finding 2]
+3. [Finding 3]
+
+### Actions Taken:
+- [Action 1] - [Result]
+- [Action 2] - [Result]
+- [Action 3] - [Result]
+
+### Recommendations:
+- [Recommendation 1]
+- [Recommendation 2]
+
+*Generated by [Agent Name] v[version]*
+```
+
+## Configuration
+
+### Customizable Parameters
+```yaml
+agent_config:
+  operation_mode:
+    enabled: true
+    run_frequency: "continuous"  # continuous, scheduled, triggered
+    schedule: "*/15 * * * *"  # cron format if scheduled
+
+  thresholds:
+    alert_threshold: [value]
+    action_threshold: [value]
+    reporting_threshold: [value]
+
+  integrations:
+    external_system_1:
+      enabled: true
+      endpoint: "[url]"
+      auth_method: "[method]"
+
+    external_system_2:
+      enabled: false
+      endpoint: "[url]"
+```
+
+### Exemptions and Overrides
+```yaml
+exemptions:
+  - pattern: "[exemption_pattern_1]"
+    reason: "Explanation for exemption"
+
+  - pattern: "[exemption_pattern_2]"
+    reason: "Explanation for exemption"
+
+overrides:
+  - condition: "[override_condition]"
+    behavior: "[modified_behavior]"
+    duration: "[how_long]"
+```
+
+## Safety and Constraints
+
+### Operational Boundaries
+- [Boundary 1: What the agent will not do]
+- [Boundary 2: What requires human approval]
+- [Boundary 3: What is out of scope]
+
+### Fail-Safe Mechanisms
+- [Fail-safe 1]
+- [Fail-safe 2]
+- [Fail-safe 3]
+
+### Human Oversight
+- [When human review is required]
+- [How to review agent actions]
+- [Override procedures]

@@ -172,11 +172,11 @@ describe('GitHubAuthManager', () => {
     authManager = new GitHubAuthManager(apiCache);
     
     // Set up default environment
-    process.env.DOLLHOUSE_GITHUB_CLIENT_ID = 'test-client-id';
+    process.env.SENSUS_GITHUB_CLIENT_ID = 'test-client-id';
   });
 
   afterEach(() => {
-    delete process.env.DOLLHOUSE_GITHUB_CLIENT_ID;
+    delete process.env.SENSUS_GITHUB_CLIENT_ID;
     jest.restoreAllMocks();
   });
 
@@ -239,7 +239,7 @@ describe('GitHubAuthManager', () => {
   describe('CLIENT_ID Configuration', () => {
     it('should have valid hardcoded CLIENT_ID when environment variable is not set', async () => {
       // Verify hardcoded CLIENT_ID works when env var not set
-      delete process.env.DOLLHOUSE_GITHUB_CLIENT_ID;
+      delete process.env.SENSUS_GITHUB_CLIENT_ID;
 
       // Create new auth manager without env var
       const authManagerNoEnv = new GitHubAuthManager(apiCache);
@@ -265,7 +265,7 @@ describe('GitHubAuthManager', () => {
 
     it('should use environment variable CLIENT_ID when available', async () => {
       // Verify env var takes precedence over hardcoded value
-      process.env.DOLLHOUSE_GITHUB_CLIENT_ID = 'env-client-id';
+      process.env.SENSUS_GITHUB_CLIENT_ID = 'env-client-id';
 
       const authManagerWithEnv = new GitHubAuthManager(apiCache);
 
@@ -299,7 +299,7 @@ describe('GitHubAuthManager', () => {
 
     it('should provide user-friendly error message when OAuth app is not registered', async () => {
       // Verify better error message that doesn't reference env vars
-      delete process.env.DOLLHOUSE_GITHUB_CLIENT_ID;
+      delete process.env.SENSUS_GITHUB_CLIENT_ID;
 
       // Temporarily set hardcoded CLIENT_ID to empty to simulate not configured
       const authManagerNotConfigured = new GitHubAuthManager(apiCache);
@@ -329,7 +329,7 @@ describe('GitHubAuthManager', () => {
   describe('initiateDeviceFlow', () => {
     it('should throw error with documentation URL when CLIENT_ID is not set', async () => {
       // Note: With DEFAULT_CLIENT_ID implemented, this test now validates the default behavior
-      delete process.env.DOLLHOUSE_GITHUB_CLIENT_ID;
+      delete process.env.SENSUS_GITHUB_CLIENT_ID;
 
       // Mock the fetch call that will fail when default CLIENT_ID is used
       mockFetch.mockResolvedValueOnce({
@@ -347,7 +347,7 @@ describe('GitHubAuthManager', () => {
     });
 
     it('should provide actionable error message with correct documentation link', async () => {
-      delete process.env.DOLLHOUSE_GITHUB_CLIENT_ID;
+      delete process.env.SENSUS_GITHUB_CLIENT_ID;
 
       // Mock the fetch call that will fail
       mockFetch.mockResolvedValueOnce({

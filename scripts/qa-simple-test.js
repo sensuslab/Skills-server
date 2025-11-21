@@ -34,7 +34,7 @@ class SimpleMCPTest {
       // Create a simple transport with minimal options
       const transport = new StdioClientTransport({
         command: "node",
-        args: ["-e", "const { DollhouseMCPServer } = require('./dist/index.js'); new DollhouseMCPServer().run();"],
+        args: ["-e", "const { SensusSkillsLabServer } = require('./dist/index.js'); new SensusSkillsLabServer().run();"],
         cwd: process.cwd()
       });
 

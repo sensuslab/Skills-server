@@ -1,6 +1,6 @@
 #!/bin/bash
 
-# Claude MCP Test Environment - Run Claude Code with DollhouseMCP in Docker
+# Claude MCP Test Environment - Run Claude Code with SensusSkillsLab in Docker
 # This script provides an easy interface for testing with auto-approved permissions
 
 set -e
@@ -30,7 +30,7 @@ show_usage() {
     echo "Options:"
     echo "  -b, --build           Build the Docker image first"
     echo "  -i, --interactive     Run in interactive mode"
-    echo "  -a, --allow-all       Allow ALL DollhouseMCP tools (recommended)"
+    echo "  -a, --allow-all       Allow ALL SensusSkillsLab tools (recommended)"
     echo "  -t, --allow TOOLS     Allow specific tools (comma-separated)"
     echo "  -d, --dangerous       Use --dangerously-skip-permissions (not recommended)"
     echo "  -m, --model MODEL     Use specific model (default: sonnet)"
@@ -38,7 +38,7 @@ show_usage() {
     echo ""
     echo "Permission Modes:"
     echo "  Default:    Asks for permission for each tool"
-    echo "  --allow-all: Pre-approves all DollhouseMCP tools (safe)"
+    echo "  --allow-all: Pre-approves all SensusSkillsLab tools (safe)"
     echo "  --allow:    Pre-approves specific tools only"
     echo "  --dangerous: Bypasses ALL permissions (risky)"
     echo ""
@@ -147,7 +147,7 @@ case "$PERMISSION_MODE" in
     "allow")
         CLAUDE_ARGS+=("--allowedTools" "$ALLOWED_TOOLS")
         if [ "$ALLOWED_TOOLS" = "mcp__dollhousemcp__*" ]; then
-            echo -e "${GREEN}✅ Pre-approving all DollhouseMCP tools (safe)${NC}"
+            echo -e "${GREEN}✅ Pre-approving all SensusSkillsLab tools (safe)${NC}"
         else
             echo -e "${GREEN}✅ Pre-approving specific tools: $ALLOWED_TOOLS${NC}"
         fi

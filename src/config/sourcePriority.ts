@@ -24,7 +24,7 @@ export enum ElementSource {
   /** User's GitHub portfolio repository */
   GITHUB = 'github',
 
-  /** DollhouseMCP community collection */
+  /** SensusSkillsLab community collection */
   COLLECTION = 'collection'
 }
 

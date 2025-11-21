@@ -259,19 +259,19 @@ export class ServerStartup {
     let loadedCount = 0;
     let skippedCount = 0;
     let warningCount = 0;
-    const emergencyDisabled = process.env.DOLLHOUSE_DISABLE_AUTOLOAD === 'true';
+    const emergencyDisabled = process.env.SENSUS_DISABLE_AUTOLOAD === 'true';
 
     try {
       // FIX: DMCP-SEC-006 - Add audit logging for security operations
       // Check for emergency disable
       if (emergencyDisabled) {
-        logger.info('[ServerStartup] Auto-load disabled via DOLLHOUSE_DISABLE_AUTOLOAD');
+        logger.info('[ServerStartup] Auto-load disabled via SENSUS_DISABLE_AUTOLOAD');
         SecurityMonitor.logSecurityEvent({
           type: 'MEMORY_LOADED',
           severity: 'LOW',
           source: 'ServerStartup.initializeAutoLoadMemories',
           details: 'Auto-load memories disabled via emergency environment variable',
-          additionalData: { reason: 'DOLLHOUSE_DISABLE_AUTOLOAD=true' }
+          additionalData: { reason: 'SENSUS_DISABLE_AUTOLOAD=true' }
         });
         return;
       }

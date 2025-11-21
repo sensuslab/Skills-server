@@ -186,7 +186,7 @@ const testPhases = [
         arguments: {
           repository_name: "dollhouse-test-portfolio",
           private: false,
-          description: "Test portfolio for DollhouseMCP integration testing"
+          description: "Test portfolio for SensusSkillsLab integration testing"
         }
       },
       id: 7

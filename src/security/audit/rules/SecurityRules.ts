@@ -1,6 +1,6 @@
 /**
  * Security Rules - Defines security patterns and checks
- * Based on OWASP Top 10, CWE Top 25, and DollhouseMCP-specific security requirements
+ * Based on OWASP Top 10, CWE Top 25, and SensusSkillsLab-specific security requirements
  */
 
 import type { SecurityRule, SecurityFinding } from '../types.js';
@@ -134,9 +134,9 @@ export class SecurityRules {
   }
 
   /**
-   * DollhouseMCP-specific security rules
+   * SensusSkillsLab-specific security rules
    */
-  getDollhouseMCPRules(): SecurityRule[] {
+  getSensusSkillsLabRules(): SecurityRule[] {
     return [
       {
         id: 'DMCP-SEC-001',
@@ -146,7 +146,7 @@ export class SecurityRules {
         category: 'custom',
         pattern: /loadPersona\s*\([^)]*\)\s*(?!.*validate)/g,
         remediation: 'Always validate personas before loading using PersonaValidator',
-        references: ['DollhouseMCP Security Guidelines']
+        references: ['SensusSkillsLab Security Guidelines']
       },
       {
         id: 'DMCP-SEC-002',
@@ -156,7 +156,7 @@ export class SecurityRules {
         category: 'custom',
         pattern: /(?:getToken|useToken|token\.use)\s*\([^)]*\)(?!.*(?:validate|verify|check))/gi,
         remediation: 'Always validate tokens using TokenManager.validateToken()',
-        references: ['DollhouseMCP Security Guidelines']
+        references: ['SensusSkillsLab Security Guidelines']
       },
       {
         id: 'DMCP-SEC-003',
@@ -220,7 +220,7 @@ export class SecurityRules {
         category: 'custom',
         pattern: /yaml\.load\s*\(|parse\s*\([^)]*\.ya?ml/gi,
         remediation: 'Use SecureYamlParser for all YAML parsing',
-        references: ['DollhouseMCP Security Guidelines']
+        references: ['SensusSkillsLab Security Guidelines']
       },
       {
         id: 'DMCP-SEC-006',
@@ -247,7 +247,7 @@ export class SecurityRules {
           return findings;
         },
         remediation: 'Log all security-relevant operations for audit trail',
-        references: ['DollhouseMCP Security Guidelines']
+        references: ['SensusSkillsLab Security Guidelines']
       }
     ];
   }

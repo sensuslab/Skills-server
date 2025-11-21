@@ -12,14 +12,14 @@ import { PortfolioManager, ElementType } from '../../../src/portfolio/PortfolioM
 describe('Portfolio Filtering Performance', () => {
   let testDir: string;
   let portfolioManager: PortfolioManager;
-  const originalEnv = process.env.DOLLHOUSE_PORTFOLIO_DIR;
+  const originalEnv = process.env.SENSUS_PORTFOLIO_DIR;
 
   beforeEach(async () => {
     // Create a unique test directory
     testDir = path.join(tmpdir(), `portfolio-perf-test-${Date.now()}-${Math.random().toString(36).slice(2)}`);
     
     // Clear environment variable
-    delete process.env.DOLLHOUSE_PORTFOLIO_DIR;
+    delete process.env.SENSUS_PORTFOLIO_DIR;
     
     // Reset singleton
     (PortfolioManager as any).instance = undefined;
@@ -33,9 +33,9 @@ describe('Portfolio Filtering Performance', () => {
   afterEach(async () => {
     // Restore environment variable
     if (originalEnv) {
-      process.env.DOLLHOUSE_PORTFOLIO_DIR = originalEnv;
+      process.env.SENSUS_PORTFOLIO_DIR = originalEnv;
     } else {
-      delete process.env.DOLLHOUSE_PORTFOLIO_DIR;
+      delete process.env.SENSUS_PORTFOLIO_DIR;
     }
     
     // Clean up test directory

@@ -248,7 +248,7 @@ async function generateVersionHistory() {
 
     // Add footer
     lines.push('For complete release history prior to v' + CONFIG.minVersion +
-               ', see the [GitHub Releases](https://github.com/DollhouseMCP/mcp-server/releases) page.');
+               ', see the [GitHub Releases](https://github.com/SensusSkillsLab/mcp-server/releases) page.');
 
     // Write output
     const output = lines.join('\n');

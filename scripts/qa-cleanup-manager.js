@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 
 /**
- * QA Test Data Cleanup Manager for DollhouseMCP
+ * QA Test Data Cleanup Manager for SensusSkillsLab
  * 
  * Implements comprehensive test data cleanup mechanisms to prevent
  * accumulation of test artifacts in both local and CI environments.

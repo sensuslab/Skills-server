@@ -36,7 +36,7 @@ export interface CollectionIndexManagerConfig {
 
 export class CollectionIndexManager {
   // Use GitHub Pages index which is automatically updated by workflow
-  // Old URL was stale: https://raw.githubusercontent.com/DollhouseMCP/collection/main/public/collection-index.json
+  // Old URL was stale: https://raw.githubusercontent.com/SensusSkillsLab/collection/main/public/collection-index.json
   private readonly INDEX_URL = 'https://dollhousemcp.github.io/collection/collection-index.json';
   private readonly TTL_MS: number;
   private readonly FETCH_TIMEOUT_MS: number;
@@ -313,7 +313,7 @@ export class CollectionIndexManager {
       // Build headers for conditional requests
       const headers: Record<string, string> = {
         'Accept': 'application/json',
-        'User-Agent': 'DollhouseMCP/1.0',
+        'User-Agent': 'SensusSkillsLab/1.0',
         'Cache-Control': 'no-cache'
       };
       

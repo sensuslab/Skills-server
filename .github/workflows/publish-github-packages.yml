@@ -36,7 +36,7 @@ jobs:
         with:
           node-version: '20.x'
           registry-url: 'https://npm.pkg.github.com'
-          scope: '@DollhouseMCP'
+          scope: '@SensusSkillsLab'
           cache: 'npm'
 
       - name: Install dependencies
@@ -52,7 +52,7 @@ jobs:
           # GitHub Packages requires the package name to match the org/repo format
           node -e "
           const pkg = require('./package.json');
-          pkg.name = '@DollhouseMCP/mcp-server';
+          pkg.name = '@SensusSkillsLab/mcp-server';
           pkg.publishConfig = {
             registry: 'https://npm.pkg.github.com'
           };
@@ -77,12 +77,12 @@ jobs:
 
           # Try to fetch package info from GitHub Packages
           # Capture both stdout and exit code to distinguish between errors
-          if npm view @DollhouseMCP/mcp-server@$PACKAGE_VERSION --registry=https://npm.pkg.github.com version 2>&1 | grep -q "$PACKAGE_VERSION"; then
+          if npm view @SensusSkillsLab/mcp-server@$PACKAGE_VERSION --registry=https://npm.pkg.github.com version 2>&1 | grep -q "$PACKAGE_VERSION"; then
             echo "✓ Version $PACKAGE_VERSION already exists on GitHub Packages"
             echo "already_published=true" >> $GITHUB_OUTPUT
           else
             # Check if it was an authentication error vs package not found
-            CHECK_OUTPUT=$(npm view @DollhouseMCP/mcp-server@$PACKAGE_VERSION --registry=https://npm.pkg.github.com version 2>&1 || true)
+            CHECK_OUTPUT=$(npm view @SensusSkillsLab/mcp-server@$PACKAGE_VERSION --registry=https://npm.pkg.github.com version 2>&1 || true)
             if echo "$CHECK_OUTPUT" | grep -qi "unauthorized\|forbidden\|authentication"; then
               echo "⚠️ Warning: Authentication issue checking package existence"
               echo "Proceeding with publication attempt (will fail safely if already exists)"

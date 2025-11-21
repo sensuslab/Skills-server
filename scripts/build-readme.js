@@ -5,8 +5,8 @@
  * This script combines markdown chunks into complete README files
  * for different targets (NPM, GitHub, etc.)
  * 
- * @fileoverview Modular README builder for DollhouseMCP
- * @author DollhouseMCP Team
+ * @fileoverview Modular README builder for SensusSkillsLab
+ * @author SensusSkillsLab Team
  * @version 1.0.0
  */
 
@@ -195,7 +195,7 @@ async function buildReadme(target, targetConfig, config) {
  * @returns {Promise<void>}
  */
 async function main() {
-  log('\n📚 DollhouseMCP README Builder', 'bright');
+  log('\n📚 SensusSkillsLab README Builder', 'bright');
   log('================================\n');
   
   try {

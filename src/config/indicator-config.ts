@@ -88,8 +88,8 @@ export const BRACKETS = {
  * @example
  * ```typescript
  * // Set environment variables before loading
- * process.env.DOLLHOUSE_INDICATOR_STYLE = 'minimal';
- * process.env.DOLLHOUSE_INDICATOR_EMOJI = '🤖';
+ * process.env.SENSUS_INDICATOR_STYLE = 'minimal';
+ * process.env.SENSUS_INDICATOR_EMOJI = '🤖';
  * 
  * const config = loadIndicatorConfig();
  * // config.style === 'minimal'
@@ -100,44 +100,44 @@ export function loadIndicatorConfig(): IndicatorConfig {
   const config = { ...DEFAULT_INDICATOR_CONFIG };
   
   // Check environment variables for overrides
-  if (process.env.DOLLHOUSE_INDICATOR_ENABLED !== undefined) {
-    config.enabled = process.env.DOLLHOUSE_INDICATOR_ENABLED === 'true';
+  if (process.env.SENSUS_INDICATOR_ENABLED !== undefined) {
+    config.enabled = process.env.SENSUS_INDICATOR_ENABLED === 'true';
   }
   
-  if (process.env.DOLLHOUSE_INDICATOR_STYLE) {
-    const style = process.env.DOLLHOUSE_INDICATOR_STYLE;
+  if (process.env.SENSUS_INDICATOR_STYLE) {
+    const style = process.env.SENSUS_INDICATOR_STYLE;
     if (['full', 'minimal', 'compact', 'custom'].includes(style)) {
       config.style = style as IndicatorConfig['style'];
     }
   }
   
-  if (process.env.DOLLHOUSE_INDICATOR_FORMAT) {
-    config.customFormat = process.env.DOLLHOUSE_INDICATOR_FORMAT;
+  if (process.env.SENSUS_INDICATOR_FORMAT) {
+    config.customFormat = process.env.SENSUS_INDICATOR_FORMAT;
     config.style = 'custom';
   }
   
-  if (process.env.DOLLHOUSE_INDICATOR_EMOJI) {
-    config.emoji = process.env.DOLLHOUSE_INDICATOR_EMOJI;
+  if (process.env.SENSUS_INDICATOR_EMOJI) {
+    config.emoji = process.env.SENSUS_INDICATOR_EMOJI;
   }
   
-  if (process.env.DOLLHOUSE_INDICATOR_BRACKETS) {
-    const bracketStyle = process.env.DOLLHOUSE_INDICATOR_BRACKETS;
+  if (process.env.SENSUS_INDICATOR_BRACKETS) {
+    const bracketStyle = process.env.SENSUS_INDICATOR_BRACKETS;
     if (['square', 'round', 'curly', 'angle', 'none'].includes(bracketStyle)) {
       config.bracketStyle = bracketStyle as IndicatorConfig['bracketStyle'];
     }
   }
   
   // Parse show flags from environment
-  if (process.env.DOLLHOUSE_INDICATOR_SHOW_VERSION !== undefined) {
-    config.showVersion = process.env.DOLLHOUSE_INDICATOR_SHOW_VERSION === 'true';
+  if (process.env.SENSUS_INDICATOR_SHOW_VERSION !== undefined) {
+    config.showVersion = process.env.SENSUS_INDICATOR_SHOW_VERSION === 'true';
   }
   
-  if (process.env.DOLLHOUSE_INDICATOR_SHOW_AUTHOR !== undefined) {
-    config.showAuthor = process.env.DOLLHOUSE_INDICATOR_SHOW_AUTHOR === 'true';
+  if (process.env.SENSUS_INDICATOR_SHOW_AUTHOR !== undefined) {
+    config.showAuthor = process.env.SENSUS_INDICATOR_SHOW_AUTHOR === 'true';
   }
   
-  if (process.env.DOLLHOUSE_INDICATOR_SHOW_CATEGORY !== undefined) {
-    config.showCategory = process.env.DOLLHOUSE_INDICATOR_SHOW_CATEGORY === 'true';
+  if (process.env.SENSUS_INDICATOR_SHOW_CATEGORY !== undefined) {
+    config.showCategory = process.env.SENSUS_INDICATOR_SHOW_CATEGORY === 'true';
   }
   
   return config;

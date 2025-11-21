@@ -75,7 +75,7 @@ export function getPortfolioTools(server: IToolHandler): Array<{ tool: ToolDefin
     {
       tool: {
         name: "init_portfolio",
-        description: "Initialize a new GitHub portfolio repository for storing your DollhouseMCP elements. Creates the repository structure with proper directories and README.",
+        description: "Initialize a new GitHub portfolio repository for storing your SensusSkillsLab elements. Creates the repository structure with proper directories and README.",
         inputSchema: {
           type: "object",
           properties: {
@@ -89,7 +89,7 @@ export function getPortfolioTools(server: IToolHandler): Array<{ tool: ToolDefin
             },
             description: {
               type: "string",
-              description: "Repository description. Defaults to 'My DollhouseMCP element portfolio'.",
+              description: "Repository description. Defaults to 'My SensusSkillsLab element portfolio'.",
             },
           },
         },
@@ -232,7 +232,7 @@ export function getPortfolioTools(server: IToolHandler): Array<{ tool: ToolDefin
     {
       tool: {
         name: "search_all",
-        description: "Search across all available sources (local portfolio, GitHub portfolio, and collection) for elements. This provides unified search with duplicate detection and version comparison across all three tiers of the DollhouseMCP ecosystem.",
+        description: "Search across all available sources (local portfolio, GitHub portfolio, and collection) for elements. This provides unified search with duplicate detection and version comparison across all three tiers of the SensusSkillsLab ecosystem.",
         inputSchema: {
           type: "object",
           properties: {

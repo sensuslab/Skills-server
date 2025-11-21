@@ -1,5 +1,5 @@
 /**
- * Size and limit constants for DollhouseMCP
+ * Size and limit constants for SensusSkillsLab
  */
 
 // Export/Import limits

@@ -1,20 +1,20 @@
 #!/bin/bash
 
-# DollhouseMCP NPM Setup Script
-# Automatically configures Claude Desktop for NPM-installed DollhouseMCP
+# SensusSkillsLab NPM Setup Script
+# Automatically configures Claude Desktop for NPM-installed SensusSkillsLab
 
 set -e
 
-echo "🎭 DollhouseMCP NPM Setup Script"
+echo "🎭 SensusSkillsLab NPM Setup Script"
 echo "================================"
 echo
 
-# Check if DollhouseMCP is installed globally
+# Check if SensusSkillsLab is installed globally
 if ! command -v dollhousemcp &> /dev/null && ! npm list -g @dollhousemcp/mcp-server &> /dev/null; then
-    echo "📦 Installing DollhouseMCP globally..."
+    echo "📦 Installing SensusSkillsLab globally..."
     npm install -g @dollhousemcp/mcp-server
 else
-    echo "✅ DollhouseMCP is already installed"
+    echo "✅ SensusSkillsLab is already installed"
 fi
 
 echo
@@ -123,7 +123,7 @@ echo "2. 🎭 Test with: list_personas"
 echo "3. 🏪 Browse collection: browse_collection"
 echo "4. 🔄 Check for updates: check_for_updates"
 echo
-echo "📚 Documentation: https://github.com/DollhouseMCP/mcp-server"
+echo "📚 Documentation: https://github.com/SensusSkillsLab/mcp-server"
 echo "📦 NPM Package: https://www.npmjs.com/package/@dollhousemcp/mcp-server"
 echo
 echo "Happy persona management! 🎭"

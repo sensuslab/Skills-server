@@ -39,12 +39,12 @@ describe('PortfolioIndexManager Memory Indexing (Issue #1188)', () => {
 
     // Save original environment variables
     originalHomeDir = process.env.HOME || '';
-    originalPortfolioDir = process.env.DOLLHOUSE_PORTFOLIO_DIR;
+    originalPortfolioDir = process.env.SENSUS_PORTFOLIO_DIR;
 
     // Override environment BEFORE any singleton initialization
     // This ensures PortfolioManager uses our test directory
     process.env.HOME = tempDir;
-    process.env.DOLLHOUSE_PORTFOLIO_DIR = path.join(tempDir, '.dollhouse', 'portfolio');
+    process.env.SENSUS_PORTFOLIO_DIR = path.join(tempDir, '.dollhouse', 'portfolio');
 
     // Create portfolio structure with memories
     const memoriesDir = path.join(tempDir, '.dollhouse', 'portfolio', 'memories');
@@ -136,9 +136,9 @@ shardInfo:
     process.env.HOME = originalHomeDir;
     // Fix: Avoid negated condition (SonarCloud)
     if (originalPortfolioDir === undefined) {
-      delete process.env.DOLLHOUSE_PORTFOLIO_DIR;
+      delete process.env.SENSUS_PORTFOLIO_DIR;
     } else {
-      process.env.DOLLHOUSE_PORTFOLIO_DIR = originalPortfolioDir;
+      process.env.SENSUS_PORTFOLIO_DIR = originalPortfolioDir;
     }
 
     // Clean up temp directory

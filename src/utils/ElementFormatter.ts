@@ -1,7 +1,7 @@
 /**
  * Element Formatter/Cleaner Tool
  *
- * Fixes common issues with malformed DollhouseMCP elements:
+ * Fixes common issues with malformed SensusSkillsLab elements:
  * - Escaped newlines (\n instead of actual line breaks)
  * - Malformed metadata (embedded in content instead of top-level)
  * - Broken YAML structure
@@ -666,7 +666,7 @@ export class ElementFormatter {
    * @public
    * @static
    * @since 1.9.21
-   * @see {@link https://github.com/DollhouseMCP/mcp-server/issues/874 | Issue #874}
+   * @see {@link https://github.com/SensusSkillsLab/mcp-server/issues/874 | Issue #874}
    */
   public static unescapeContent(text: string): string {
     // Input validation: Handle edge cases

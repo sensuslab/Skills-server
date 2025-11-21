@@ -9,7 +9,7 @@ import { setupTestEnvironment } from './setup-test-env.js';
 import { GitHubTestClient } from '../utils/github-api-client.js';
 
 async function cleanupTestData() {
-  console.log('\n🧹 DollhouseMCP Test Data Cleanup\n');
+  console.log('\n🧹 SensusSkillsLab Test Data Cleanup\n');
   
   try {
     // Setup environment

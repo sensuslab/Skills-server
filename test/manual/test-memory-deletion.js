@@ -7,7 +7,7 @@
  * SECURITY NOTES:
  * 1. This is a test script that creates test data internally - no external user input
  * 2. Unicode normalization is handled by the server's createElement method
- * 3. All inputs are properly sanitized by the DollhouseMCPServer
+ * 3. All inputs are properly sanitized by the SensusSkillsLabServer
  * 4. Template literals are used for string construction (no SQL queries exist)
  * 5. Audit logging occurs within the server's deleteElement method
  *
@@ -17,13 +17,13 @@
  * - CWE-89-001: No SQL queries in this file
  */
 
-import { DollhouseMCPServer } from './dist/index.js';
+import { SensusSkillsLabServer } from './dist/index.js';
 
 async function testMemoryDeletion() {
   console.log('🧪 Testing Memory Deletion Fix (v1.9.8)');
   console.log('=' .repeat(50));
 
-  const server = new DollhouseMCPServer();
+  const server = new SensusSkillsLabServer();
 
   try {
     // Initialize the server

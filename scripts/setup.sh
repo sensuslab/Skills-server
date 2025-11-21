@@ -1,11 +1,11 @@
 #!/bin/bash
 
-# DollhouseMCP Setup Script
+# SensusSkillsLab Setup Script
 # Automatically configures and provides Claude Desktop integration instructions
 
 set -e
 
-echo "🎭 DollhouseMCP Setup Script"
+echo "🎭 SensusSkillsLab Setup Script"
 echo "=========================="
 echo
 
@@ -32,7 +32,7 @@ if [[ ! -f "${DIST_PATH}" ]]; then
     exit 1
 fi
 
-echo "✅ DollhouseMCP successfully installed and built!"
+echo "✅ SensusSkillsLab successfully installed and built!"
 echo
 
 # Detect platform and set config file path
@@ -125,13 +125,13 @@ echo
 echo "🔄 After updating the configuration:"
 echo "   1. Save the configuration file"
 echo "   2. Restart Claude Desktop completely"
-echo "   3. All 23 DollhouseMCP tools will be available in your next conversation"
+echo "   3. All 23 SensusSkillsLab tools will be available in your next conversation"
 echo
 echo "🎯 Quick Test:"
 echo "   Try using 'list_personas' tool in Claude to verify the installation works"
 echo
 echo "📚 Documentation:"
-echo "   Repository: https://github.com/DollhouseMCP/mcp-server"
-echo "   Marketplace: https://github.com/DollhouseMCP/personas"
+echo "   Repository: https://github.com/SensusSkillsLab/mcp-server"
+echo "   Marketplace: https://github.com/SensusSkillsLab/personas"
 echo
 echo "🎭 Happy persona management!"

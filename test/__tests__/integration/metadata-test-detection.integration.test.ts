@@ -119,7 +119,7 @@ This is a regular element that should not be blocked.`
       // Step 1: Verify files are not initially detected as test files
       for (const file of testFiles.slice(0, 2)) { // First two are test files
         const filePath = path.join(testDataDir, file.name);
-        const isTest = await (provider as any).isDollhouseMCPTestElement(filePath);
+        const isTest = await (provider as any).isSensusSkillsLabTestElement(filePath);
         expect(isTest).toBe(false);
       }
 
@@ -137,12 +137,12 @@ This is a regular element that should not be blocked.`
       await fs.writeFile(testFile2Path, content2);
 
       // Step 3: Verify files are now detected as test files
-      expect(await (provider as any).isDollhouseMCPTestElement(testFile1Path)).toBe(true);
-      expect(await (provider as any).isDollhouseMCPTestElement(testFile2Path)).toBe(true);
+      expect(await (provider as any).isSensusSkillsLabTestElement(testFile1Path)).toBe(true);
+      expect(await (provider as any).isSensusSkillsLabTestElement(testFile2Path)).toBe(true);
       
       // Regular file should still not be a test file
       const regularPath = path.join(testDataDir, 'regular-element.md');
-      expect(await (provider as any).isDollhouseMCPTestElement(regularPath)).toBe(false);
+      expect(await (provider as any).isSensusSkillsLabTestElement(regularPath)).toBe(false);
 
       // Step 4: Test production environment blocking
       process.env.NODE_ENV = 'production';
@@ -176,7 +176,7 @@ type: persona
       await fs.writeFile(testFile, migratedContent);
 
       // Verify metadata was added
-      expect(await (provider as any).isDollhouseMCPTestElement(testFile)).toBe(true);
+      expect(await (provider as any).isSensusSkillsLabTestElement(testFile)).toBe(true);
 
       // Remove metadata (rollback)
       content = await fs.readFile(testFile, 'utf-8');
@@ -184,7 +184,7 @@ type: persona
       await fs.writeFile(testFile, rolledBackContent);
 
       // Verify metadata was removed
-      expect(await (provider as any).isDollhouseMCPTestElement(testFile)).toBe(false);
+      expect(await (provider as any).isSensusSkillsLabTestElement(testFile)).toBe(false);
 
       // Content should be close to original (may have formatting differences)
       const finalContent = await fs.readFile(testFile, 'utf-8');
@@ -232,7 +232,7 @@ This is test element number ${i}.`;
 
       for (const file of files) {
         const filePath = path.join(largeTestDir, file);
-        if (await (provider as any).isDollhouseMCPTestElement(filePath)) {
+        if (await (provider as any).isSensusSkillsLabTestElement(filePath)) {
           detectedCount++;
         }
       }
@@ -372,7 +372,7 @@ invalid: {broken yaml
       for (const file of files) {
         try {
           const filePath = path.join(mixedDir, file.name);
-          if (await (provider as any).isDollhouseMCPTestElement(filePath)) {
+          if (await (provider as any).isSensusSkillsLabTestElement(filePath)) {
             detectedCount++;
           }
         } catch (error) {
@@ -412,7 +412,7 @@ _testMetadata:
       const files = await fs.readdir(concurrentDir);
       const detectionPromises = files.map(file => {
         const filePath = path.join(concurrentDir, file);
-        return (provider as any).isDollhouseMCPTestElement(filePath);
+        return (provider as any).isSensusSkillsLabTestElement(filePath);
       });
 
       const results = await Promise.all(detectionPromises);
@@ -447,7 +447,7 @@ _testMetadata:
         const filePath = path.join(tempDir, test.name);
         await fs.writeFile(filePath, test.content);
         
-        const isTest = await (provider as any).isDollhouseMCPTestElement(filePath);
+        const isTest = await (provider as any).isSensusSkillsLabTestElement(filePath);
         expect(isTest).toBe(test.expected);
       }
     });
@@ -467,7 +467,7 @@ This contains various Unicode characters: αβγδε Ω ∑ ∞`;
 
       await fs.writeFile(unicodeFile, content, 'utf-8');
       
-      const isTest = await (provider as any).isDollhouseMCPTestElement(unicodeFile);
+      const isTest = await (provider as any).isSensusSkillsLabTestElement(unicodeFile);
       expect(isTest).toBe(true);
       
       const metadata = await (provider as any).readMetadataOnly(unicodeFile);

@@ -53,7 +53,7 @@ describe('ConfigManager', () => {
     (os.homedir as jest.Mock).mockReturnValue(mockHomedir);
     
     // Clear environment variables
-    delete process.env.DOLLHOUSE_GITHUB_CLIENT_ID;
+    delete process.env.SENSUS_GITHUB_CLIENT_ID;
   });
   
   describe('Singleton Pattern', () => {
@@ -306,7 +306,7 @@ sync:
     
     it('should prefer environment variable over config file', async () => {
       // Set environment variable
-      process.env.DOLLHOUSE_GITHUB_CLIENT_ID = 'Ov23liEnvVarClient111';
+      process.env.SENSUS_GITHUB_CLIENT_ID = 'Ov23liEnvVarClient111';
       
       // Mock config file with different ID in YAML format
       const mockReadFile = fs.readFile as jest.MockedFunction<typeof fs.readFile>;

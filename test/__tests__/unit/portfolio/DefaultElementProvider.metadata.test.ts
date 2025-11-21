@@ -124,7 +124,7 @@ Content here`;
     });
   });
 
-  describe('isDollhouseMCPTestElement', () => {
+  describe('isSensusSkillsLabTestElement', () => {
     it('should return true for file with _dollhouseMCPTest: true', async () => {
       const testFile = path.join(tempDir, 'test-element.md');
       const content = `---
@@ -135,7 +135,7 @@ Content`;
 
       await fs.writeFile(testFile, content);
 
-      const isTest = await (provider as any).isDollhouseMCPTestElement(testFile);
+      const isTest = await (provider as any).isSensusSkillsLabTestElement(testFile);
 
       expect(isTest).toBe(true);
     });
@@ -150,7 +150,7 @@ Content`;
 
       await fs.writeFile(testFile, content);
 
-      const isTest = await (provider as any).isDollhouseMCPTestElement(testFile);
+      const isTest = await (provider as any).isSensusSkillsLabTestElement(testFile);
 
       expect(isTest).toBe(false);
     });
@@ -165,7 +165,7 @@ Content`;
 
       await fs.writeFile(testFile, content);
 
-      const isTest = await (provider as any).isDollhouseMCPTestElement(testFile);
+      const isTest = await (provider as any).isSensusSkillsLabTestElement(testFile);
 
       expect(isTest).toBe(false);
     });
@@ -177,7 +177,7 @@ No frontmatter here.`;
 
       await fs.writeFile(testFile, content);
 
-      const isTest = await (provider as any).isDollhouseMCPTestElement(testFile);
+      const isTest = await (provider as any).isSensusSkillsLabTestElement(testFile);
 
       expect(isTest).toBe(false);
     });
@@ -185,7 +185,7 @@ No frontmatter here.`;
     it('should return false for non-existent file', async () => {
       const nonExistentFile = path.join(tempDir, 'does-not-exist.md');
 
-      const isTest = await (provider as any).isDollhouseMCPTestElement(nonExistentFile);
+      const isTest = await (provider as any).isSensusSkillsLabTestElement(nonExistentFile);
 
       expect(isTest).toBe(false);
     });
@@ -200,7 +200,7 @@ Content`;
 
       await fs.writeFile(testFile, content);
 
-      const isTest = await (provider as any).isDollhouseMCPTestElement(testFile);
+      const isTest = await (provider as any).isSensusSkillsLabTestElement(testFile);
 
       // String "true" should not be considered the same as boolean true
       expect(isTest).toBe(false);
@@ -327,7 +327,7 @@ eval(maliciousCode())
       });
 
       // Verify it correctly identifies as non-test
-      const isTest = await (provider as any).isDollhouseMCPTestElement(testFile);
+      const isTest = await (provider as any).isSensusSkillsLabTestElement(testFile);
       expect(isTest).toBe(false);
     });
 
@@ -347,7 +347,7 @@ Content`;
       expect(metadata).toBeNull();
 
       // Should return false for test detection
-      const isTest = await (provider as any).isDollhouseMCPTestElement(testFile);
+      const isTest = await (provider as any).isSensusSkillsLabTestElement(testFile);
       expect(isTest).toBe(false);
     });
   });

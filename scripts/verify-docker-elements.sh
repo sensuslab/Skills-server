@@ -1,8 +1,8 @@
 #!/bin/bash
 
-# Verify what DollhouseMCP elements are available in Docker Claude Code instance
+# Verify what SensusSkillsLab elements are available in Docker Claude Code instance
 
-echo "🐳 Checking DollhouseMCP elements in Docker instance..."
+echo "🐳 Checking SensusSkillsLab elements in Docker instance..."
 echo "=========================================="
 echo ""
 
@@ -11,11 +11,11 @@ docker run --rm \
   -v $(pwd):/workspace \
   dollhousemcp:latest \
   node -e "
-const { DollhouseMCPServer } = require('./dist');
+const { SensusSkillsLabServer } = require('./dist');
 
 async function checkElements() {
   try {
-    const server = new DollhouseMCPServer();
+    const server = new SensusSkillsLabServer();
     await server.initialize();
 
     console.log('📋 Checking available MCP tools...');
@@ -51,7 +51,7 @@ echo "Trying MCP protocol query..."
 echo ""
 
 docker run --rm \
-  -e DOLLHOUSE_PORTFOLIO_DIR=/tmp/portfolio \
+  -e SENSUS_PORTFOLIO_DIR=/tmp/portfolio \
   dollhousemcp:latest \
   /bin/sh -c '
     # Start server and send MCP commands

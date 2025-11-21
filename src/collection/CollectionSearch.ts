@@ -79,7 +79,7 @@ export class CollectionSearch {
     
     try {
       // First, try GitHub API search if authenticated
-      const searchUrl = `${this.searchBaseUrl}?q=${encodeURIComponent(query)}+repo:DollhouseMCP/collection+path:library+extension:md`;
+      const searchUrl = `${this.searchBaseUrl}?q=${encodeURIComponent(query)}+repo:SensusSkillsLab/collection+path:library+extension:md`;
       logger.debug(`Attempting GitHub API search with URL: ${searchUrl}`);
       const data = await this.githubClient.fetchFromGitHub(searchUrl, false); // Don't require auth for search
       
@@ -218,11 +218,11 @@ export class CollectionSearch {
       name: item.name,
       path: item.path,
       sha: item.sha,
-      url: `https://api.github.com/repos/DollhouseMCP/collection/contents/${item.path}`,
-      html_url: `https://github.com/DollhouseMCP/collection/blob/main/${item.path}`,
+      url: `https://api.github.com/repos/SensusSkillsLab/collection/contents/${item.path}`,
+      html_url: `https://github.com/SensusSkillsLab/collection/blob/main/${item.path}`,
       repository: {
         name: 'collection',
-        full_name: 'DollhouseMCP/collection'
+        full_name: 'SensusSkillsLab/collection'
       }
     }));
   }

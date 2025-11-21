@@ -1,14 +1,14 @@
 #!/usr/bin/env node
 
 /**
- * CLI command for converting between Anthropic Skills and DollhouseMCP Skills
+ * CLI command for converting between Anthropic Skills and SensusSkillsLab Skills
  *
  * Usage:
  *   dollhouse convert to-anthropic <input> [options]
  *   dollhouse convert from-anthropic <input> [options]
  *
  * Input formats:
- *   to-anthropic:   DollhouseMCP skill file (.md)
+ *   to-anthropic:   SensusSkillsLab skill file (.md)
  *   from-anthropic: Anthropic skill directory or ZIP file
  *
  * Options:
@@ -26,7 +26,7 @@
  *   # Convert Anthropic skill directory
  *   dollhouse convert from-anthropic ~/Downloads/my-skill-folder
  *
- *   # Export DollhouseMCP skill to share
+ *   # Export SensusSkillsLab skill to share
  *   dollhouse convert to-anthropic ~/.dollhouse/portfolio/skills/my-skill.md -o ./exported
  */
 
@@ -62,7 +62,7 @@ const MAX_EXTRACTED_SIZE_BYTES = 500 * 1024 * 1024; // 500MB
 const PROGRESS_THRESHOLD_BYTES = 10 * 1024 * 1024; // 10MB
 
 /**
- * Get the default DollhouseMCP portfolio skills directory
+ * Get the default SensusSkillsLab portfolio skills directory
  * SECURITY FIX (DMCP-SEC-004): Normalize HOME environment variable to prevent Unicode attacks
  * Previously: Used process.env.HOME directly without normalization
  * Now: Validate and normalize all path components including environment variables
@@ -277,9 +277,9 @@ interface ConversionReport {
 
 program
     .name('convert')
-    .description('Convert between Anthropic Skills and DollhouseMCP Skills formats')
+    .description('Convert between Anthropic Skills and SensusSkillsLab Skills formats')
     .command('to-anthropic <input>')
-    .description('Convert DollhouseMCP skill to Anthropic Skills format')
+    .description('Convert SensusSkillsLab skill to Anthropic Skills format')
     .option('-o, --output <dir>', 'Output directory', './anthropic-skills')
     .option('-v, --verbose', 'Show detailed conversion steps', false)
     .option('-r, --report', 'Generate conversion report', false)
@@ -290,7 +290,7 @@ program
 
 program
     .command('from-anthropic <input>')
-    .description('Convert Anthropic Skills to DollhouseMCP skill format (input can be a directory or ZIP file)')
+    .description('Convert Anthropic Skills to SensusSkillsLab skill format (input can be a directory or ZIP file)')
     .option('-o, --output <dir>', 'Output directory', getDefaultSkillsDirectory())
     .option('-v, --verbose', 'Show detailed conversion steps', false)
     .option('-r, --report', 'Generate conversion report', false)
@@ -300,7 +300,7 @@ program
     });
 
 /**
- * Convert DollhouseMCP skill to Anthropic format
+ * Convert SensusSkillsLab skill to Anthropic format
  */
 async function convertToAnthropic(input: string, options: ConvertOptions): Promise<void> {
     // SECURITY FIX (DMCP-SEC-004): Use UnicodeValidator to normalize all user input
@@ -327,7 +327,7 @@ async function convertToAnthropic(input: string, options: ConvertOptions): Promi
         const skillName = path.basename(input, path.extname(input));
 
         if (options.verbose) {
-            console.log(chalk.blue('\nReading DollhouseMCP skill...'));
+            console.log(chalk.blue('\nReading SensusSkillsLab skill...'));
             console.log(chalk.gray(`  Input: ${input}`));
             console.log(chalk.gray(`  Size: ${inputContent.length} bytes`));
         }
@@ -415,7 +415,7 @@ function cleanupTempDirectory(tempDir: string | null, verbose: boolean): void {
 }
 
 /**
- * Convert Anthropic skill to DollhouseMCP format
+ * Convert Anthropic skill to SensusSkillsLab format
  */
 async function convertFromAnthropic(input: string, options: ConvertOptions): Promise<void> {
     // SECURITY FIX (DMCP-SEC-004): Use UnicodeValidator to normalize all user input
@@ -452,7 +452,7 @@ async function convertFromAnthropic(input: string, options: ConvertOptions): Pro
         const operationsLog: string[] = [];
 
         if (options.verbose) {
-            console.log(chalk.blue('\nConverting to DollhouseMCP Skills format...'));
+            console.log(chalk.blue('\nConverting to SensusSkillsLab Skills format...'));
         }
 
         const dollhouseSkill = await converter.convertSkill(actualInput);
@@ -471,7 +471,7 @@ async function convertFromAnthropic(input: string, options: ConvertOptions): Pro
 
         // Write output
         if (options.verbose) {
-            console.log(chalk.blue(`\nWriting DollhouseMCP skill to: ${outputFile}`));
+            console.log(chalk.blue(`\nWriting SensusSkillsLab skill to: ${outputFile}`));
         }
 
         if (!fs.existsSync(outputDir)) {
@@ -614,7 +614,7 @@ function logConversionSteps(
 
     // Log metadata preservation
     if (structure['metadata/']) {
-        operationsLog.push('Preserved full DollhouseMCP metadata to metadata/dollhouse.yaml');
+        operationsLog.push('Preserved full SensusSkillsLab metadata to metadata/dollhouse.yaml');
         if (verbose) {
             console.log(chalk.gray('  ✓ Preserved metadata for perfect roundtrip'));
         }
@@ -649,7 +649,7 @@ function logReverseConversionSteps(
     operationsLog: string[],
     verbose: boolean
 ): void {
-    operationsLog.push('Read SKILL.md metadata', 'Enriched metadata with DollhouseMCP fields');
+    operationsLog.push('Read SKILL.md metadata', 'Enriched metadata with SensusSkillsLab fields');
 
     // Log directory operations using helper
     logReverseDirectoryOperation(inputDir, 'scripts', 'script', operationsLog, verbose);
@@ -659,7 +659,7 @@ function logReverseConversionSteps(
 
     // Handle metadata restoration
     if (fs.existsSync(path.join(inputDir, 'metadata'))) {
-        operationsLog.push('Restored original DollhouseMCP metadata from metadata/dollhouse.yaml');
+        operationsLog.push('Restored original SensusSkillsLab metadata from metadata/dollhouse.yaml');
         if (verbose) {
             console.log(chalk.gray('  ✓ Restored original metadata (perfect roundtrip)'));
         }
@@ -776,7 +776,7 @@ function generateReport(data: ConversionReport): string {
         lines.push('## Error', '', '```', data.error, '```', '');
     }
 
-    lines.push('---', '', '*Generated by DollhouseMCP Converter*');
+    lines.push('---', '', '*Generated by SensusSkillsLab Converter*');
 
     return lines.join('\n');
 }

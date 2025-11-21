@@ -624,7 +624,7 @@ export class SecureDownloader {
       const response = await fetch(url, {
         signal: abortController.signal,
         headers: {
-          'User-Agent': 'DollhouseMCP-SecureDownloader/1.0',
+          'User-Agent': 'SensusSkillsLab-SecureDownloader/1.0',
           ...headers
         }
       });

@@ -1,5 +1,5 @@
 /**
- * Security-specific error class for DollhouseMCP
+ * Security-specific error class for SensusSkillsLab
  * 
  * Used to indicate security violations, validation failures,
  * and other security-related issues.

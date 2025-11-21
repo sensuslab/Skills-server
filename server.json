@@ -1,13 +1,13 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-10-17/server.schema.json",
-  "name": "io.github.DollhouseMCP/mcp-server",
-  "title": "DollhouseMCP",
-  "description": "OSS to create Personas, Skills, Templates, Agents, and Memories to customize your AI experience.",
+  "name": "io.github.sensuslab/sensusskillslab",
+  "title": "SensusSkillsLab",
+  "description": "Extensible MCP server framework for creating and managing Personas, Skills, Templates, Agents, Memories, and Ensembles to customize AI experiences. Based on DollhouseMCP.",
   "version": "1.9.26",
-  "homepage": "https://dollhousemcp.com",
+  "homepage": "https://github.com/sensuslab/Skills-server",
   "repository": {
     "type": "git",
-    "url": "https://github.com/DollhouseMCP/mcp-server",
+    "url": "https://github.com/sensuslab/Skills-server",
     "source": "github"
   },
   "license": "AGPL-3.0",
@@ -16,19 +16,25 @@
     "model-context-protocol",
     "ai",
     "persona",
+    "skills",
+    "agents",
+    "templates",
+    "memories",
+    "ensembles",
     "prompt",
     "claude",
     "ai-assistant",
+    "ai-customization",
     "behavioral-profiles",
     "dynamic-prompting",
     "typescript",
-    "dollhouse",
-    "marketplace"
+    "sensus",
+    "skillslab"
   ],
   "packages": [
     {
       "registryType": "npm",
-      "identifier": "@dollhousemcp/mcp-server",
+      "identifier": "@sensusskillslab/mcp-server",
       "version": "1.9.26",
       "transport": {
         "type": "stdio"

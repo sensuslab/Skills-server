@@ -82,11 +82,11 @@ const WORKFLOW_STEPS = {
 
 // Logging configuration
 const LOGGING_CONFIG = {
-  // Set DOLLHOUSE_VERBOSE_LOGGING=true for detailed step-by-step logs
-  isVerbose: process.env.DOLLHOUSE_VERBOSE_LOGGING?.toLowerCase() === 'true',
-  // Set DOLLHOUSE_LOG_TIMING=true for timing measurements
-  shouldLogTiming: process.env.DOLLHOUSE_LOG_TIMING?.toLowerCase() === 'true' || 
-                   process.env.DOLLHOUSE_VERBOSE_LOGGING?.toLowerCase() === 'true'
+  // Set SENSUS_VERBOSE_LOGGING=true for detailed step-by-step logs
+  isVerbose: process.env.SENSUS_VERBOSE_LOGGING?.toLowerCase() === 'true',
+  // Set SENSUS_LOG_TIMING=true for timing measurements
+  shouldLogTiming: process.env.SENSUS_LOG_TIMING?.toLowerCase() === 'true' || 
+                   process.env.SENSUS_VERBOSE_LOGGING?.toLowerCase() === 'true'
 } as const;
 
 export class SubmitToPortfolioTool {
@@ -1140,7 +1140,7 @@ export class SubmitToPortfolioTool {
         headers: {
           'Accept': 'application/vnd.github.v3+json',
           'Authorization': `Bearer ${token}`,
-          'User-Agent': 'DollhouseMCP/1.0'
+          'User-Agent': 'SensusSkillsLab/1.0'
         }
       });
 
@@ -1203,14 +1203,14 @@ export class SubmitToPortfolioTool {
     try {
       // Search for existing issues with this element name
       // Using both title and author to ensure it's the same submission
-      const query = `repo:DollhouseMCP/collection is:issue "${elementName}" in:title author:${username}`;
+      const query = `repo:SensusSkillsLab/collection is:issue "${elementName}" in:title author:${username}`;
       const url = `https://api.github.com/search/issues?q=${encodeURIComponent(query)}&sort=created&order=desc`;
       
       const response = await fetch(url, {
         headers: {
           'Accept': 'application/vnd.github.v3+json',
           'Authorization': `Bearer ${token}`,
-          'User-Agent': 'DollhouseMCP/1.0'
+          'User-Agent': 'SensusSkillsLab/1.0'
         }
       });
 
@@ -1385,14 +1385,14 @@ export class SubmitToPortfolioTool {
         message += `📋 Collection issue already exists (no new submission needed)\n`;
         message += `🔗 Issue: ${collectionSubmissionResult.issueUrl}`;
       } else {
-        message += `🎉 Also submitted to DollhouseMCP collection for community review!\n`;
+        message += `🎉 Also submitted to SensusSkillsLab collection for community review!\n`;
         message += `📋 Issue: ${collectionSubmissionResult.issueUrl}`;
       }
     } else if (collectionSubmissionResult.declined) {
       message += `💡 You can submit to the collection later using the same command.`;
     } else if (collectionSubmissionResult.error) {
       message += `⚠️ Collection submission failed: ${collectionSubmissionResult.error}\n`;
-      message += `💡 You can manually submit at: https://github.com/DollhouseMCP/collection/issues/new`;
+      message += `💡 You can manually submit at: https://github.com/SensusSkillsLab/collection/issues/new`;
     }
 
     return {
@@ -1549,7 +1549,7 @@ export class SubmitToPortfolioTool {
   }
 
   /**
-   * Prompts user to submit content to the DollhouseMCP collection
+   * Prompts user to submit content to the SensusSkillsLab collection
    * ENHANCEMENT (Issue #549): Complete the community contribution workflow
    */
   private async promptForCollectionSubmission(params: {
@@ -1568,17 +1568,17 @@ export class SubmitToPortfolioTool {
       
       // For now, let's check if the user has set an environment variable
       // to auto-submit to collection (opt-in behavior)
-      const autoSubmit = process.env.DOLLHOUSE_AUTO_SUBMIT_TO_COLLECTION === 'true';
+      const autoSubmit = process.env.SENSUS_AUTO_SUBMIT_TO_COLLECTION === 'true';
       
       if (!autoSubmit) {
         // User hasn't opted in to auto-submission
-        logger.info('Collection submission skipped (set DOLLHOUSE_AUTO_SUBMIT_TO_COLLECTION=true to enable)');
+        logger.info('Collection submission skipped (set SENSUS_AUTO_SUBMIT_TO_COLLECTION=true to enable)');
         // Use COLL_CFG_001 error code for auto-submit disabled
         const errorMessage = formatCollectionError(CollectionErrorCode.COLL_CFG_001, 5, 5);
         return { submitted: false, declined: true, error: errorMessage };
       }
 
-      logger.info('Auto-submitting to DollhouseMCP collection...');
+      logger.info('Auto-submitting to SensusSkillsLab collection...');
 
       // Create the issue in the collection repository
       const issueUrl = await this.createCollectionIssue({
@@ -1624,7 +1624,7 @@ export class SubmitToPortfolioTool {
   }
 
   /**
-   * Creates an issue in the DollhouseMCP/collection repository
+   * Creates an issue in the SensusSkillsLab/collection repository
    * ENHANCEMENT (Issue #549): GitHub API integration for collection submission
    */
   private async createCollectionIssue(params: {
@@ -1798,7 +1798,7 @@ ${elementContent}
 - [ ] No duplicate of existing collection content
 
 ---
-*This submission was created automatically via the DollhouseMCP submit_collection_content tool (v1.6.9-beta1-collection-fix).*`;
+*This submission was created automatically via the SensusSkillsLab submit_collection_content tool (v1.6.9-beta1-collection-fix).*`;
 
       // Determine labels based on element type
       const labels = [
@@ -1814,7 +1814,7 @@ ${elementContent}
       const issueUrl = await githubRateLimiter.queueRequest(
         'create-collection-issue',
         async () => {
-          const url = 'https://api.github.com/repos/DollhouseMCP/collection/issues';
+          const url = 'https://api.github.com/repos/SensusSkillsLab/collection/issues';
           
           // Create AbortController for timeout
           const controller = new AbortController();
@@ -1827,7 +1827,7 @@ ${elementContent}
                 'Accept': 'application/vnd.github.v3+json',
                 'Authorization': `Bearer ${params.token}`,
                 'Content-Type': 'application/json',
-                'User-Agent': 'DollhouseMCP/1.0'
+                'User-Agent': 'SensusSkillsLab/1.0'
               },
               body: JSON.stringify({
                 title,

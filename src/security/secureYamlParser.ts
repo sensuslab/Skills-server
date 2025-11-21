@@ -1,5 +1,5 @@
 /**
- * Secure YAML Parser for DollhouseMCP - For Markdown Files with YAML Frontmatter
+ * Secure YAML Parser for SensusSkillsLab - For Markdown Files with YAML Frontmatter
  * 
  * IMPORTANT: This parser is specifically designed for Markdown files with YAML frontmatter
  * (the format used by personas, skills, templates, and other elements).

@@ -195,7 +195,7 @@ async function createTestRepository(config: TestEnvironment): Promise<void> {
     },
     body: JSON.stringify({
       name: repoName,
-      description: 'Test repository for DollhouseMCP QA testing',
+      description: 'Test repository for SensusSkillsLab QA testing',
       private: false,
       auto_init: true
     })

@@ -29,7 +29,7 @@ describe('SkillManager', () => {
     testDir = path.join(os.tmpdir(), `skill-manager-test-${Date.now()}-${Math.random().toString(36).slice(2)}`);
     
     // Set up portfolio directory
-    process.env.DOLLHOUSE_PORTFOLIO_DIR = testDir;
+    process.env.SENSUS_PORTFOLIO_DIR = testDir;
     
     // Reset singleton
     (PortfolioManager as any).instance = undefined;
@@ -58,7 +58,7 @@ describe('SkillManager', () => {
   afterEach(async () => {
     // Clean up test directory
     await fs.rm(testDir, { recursive: true, force: true });
-    delete process.env.DOLLHOUSE_PORTFOLIO_DIR;
+    delete process.env.SENSUS_PORTFOLIO_DIR;
   });
 
   describe('load', () => {

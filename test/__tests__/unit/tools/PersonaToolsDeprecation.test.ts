@@ -9,7 +9,7 @@
  * @related PR #637 - PersonaTools Removal
  */
 
-import { DollhouseMCPServer } from '../../../../src/index.js';
+import { SensusSkillsLabServer } from '../../../../src/index.js';
 import path from 'path';
 import { promises as fs } from 'fs';
 import { homedir } from 'os';
@@ -19,7 +19,7 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 describe('PersonaTools Deprecation Tests', () => {
-    let server: DollhouseMCPServer;
+    let server: SensusSkillsLabServer;
     let tempDir: string;
 
     beforeEach(async () => {
@@ -28,10 +28,10 @@ describe('PersonaTools Deprecation Tests', () => {
         await fs.mkdir(tempDir, { recursive: true });
 
         // Set environment for test
-        process.env.DOLLHOUSE_PORTFOLIO_DIR = tempDir;
+        process.env.SENSUS_PORTFOLIO_DIR = tempDir;
 
         // Initialize server
-        server = new DollhouseMCPServer();
+        server = new SensusSkillsLabServer();
     });
 
     afterEach(async () => {

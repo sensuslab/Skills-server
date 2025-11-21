@@ -149,8 +149,8 @@ export async function createTestPortfolio(config: PortfolioTestConfig = {}): Pro
   
   // Store original environment variables
   const originalEnv = {
-    DOLLHOUSE_PORTFOLIO_DIR: process.env.DOLLHOUSE_PORTFOLIO_DIR,
-    DOLLHOUSE_PERSONAS_DIR: process.env.DOLLHOUSE_PERSONAS_DIR, // Legacy, should not be used
+    SENSUS_PORTFOLIO_DIR: process.env.SENSUS_PORTFOLIO_DIR,
+    SENSUS_PERSONAS_DIR: process.env.SENSUS_PERSONAS_DIR, // Legacy, should not be used
     NODE_ENV: process.env.NODE_ENV,
     CI: process.env.CI
   };
@@ -167,12 +167,12 @@ export async function createTestPortfolio(config: PortfolioTestConfig = {}): Pro
     }
     
     // Set environment to use test directory
-    process.env.DOLLHOUSE_PORTFOLIO_DIR = portfolioDir;
+    process.env.SENSUS_PORTFOLIO_DIR = portfolioDir;
     process.env.NODE_ENV = 'test';
     process.env.CI = 'true'; // Mark as CI environment to prevent production behaviors
     
     // Remove legacy environment variable if present
-    delete process.env.DOLLHOUSE_PERSONAS_DIR;
+    delete process.env.SENSUS_PERSONAS_DIR;
     
     // Register for cleanup
     tempDirectoryRegistry.add(portfolioDir);

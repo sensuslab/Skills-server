@@ -1,5 +1,5 @@
 /**
- * Default personas that ship with DollhouseMCP
+ * Default personas that ship with SensusSkillsLab
  */
 export const DEFAULT_PERSONAS = [
   'business-consultant.md',

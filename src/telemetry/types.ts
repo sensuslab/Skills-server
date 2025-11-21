@@ -6,7 +6,7 @@
  * - No personally identifiable information
  * - No telemetry from elements or user content
  * - Anonymous installation tracking only
- * - Easy opt-out via DOLLHOUSE_TELEMETRY=false
+ * - Easy opt-out via SENSUS_TELEMETRY=false
  *
  * Data collected:
  * - Installation ID (anonymous UUID)
@@ -48,7 +48,7 @@ export interface InstallationEvent {
  * Telemetry system configuration
  */
 export interface TelemetryConfig {
-  /** Whether telemetry is enabled (respects DOLLHOUSE_TELEMETRY env var) */
+  /** Whether telemetry is enabled (respects SENSUS_TELEMETRY env var) */
   enabled: boolean;
 
   /** Path to persistent installation ID file */

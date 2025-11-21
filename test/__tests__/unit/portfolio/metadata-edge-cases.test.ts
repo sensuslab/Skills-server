@@ -75,7 +75,7 @@ _dollhouseMCPTest: false
       expect(metadata?.name).toBe('First Block');
       expect(metadata?._dollhouseMCPTest).toBe(true);
 
-      const isTest = await (provider as any).isDollhouseMCPTestElement(testFile);
+      const isTest = await (provider as any).isSensusSkillsLabTestElement(testFile);
       expect(isTest).toBe(true);
     });
 
@@ -120,7 +120,7 @@ _dollhouseMCPTest: true
         await fs.writeFile(filePath, testCase.content);
 
         const metadata = await (provider as any).readMetadataOnly(filePath);
-        const isTest = await (provider as any).isDollhouseMCPTestElement(filePath);
+        const isTest = await (provider as any).isSensusSkillsLabTestElement(filePath);
 
         if (testCase.name === 'standard-markers.md') {
           // Only standard format should work
@@ -171,7 +171,7 @@ version: 1.0.0
       await fs.writeFile(testFile, content);
 
       const metadata = await (provider as any).readMetadataOnly(testFile);
-      const isTest = await (provider as any).isDollhouseMCPTestElement(testFile);
+      const isTest = await (provider as any).isSensusSkillsLabTestElement(testFile);
 
       expect(metadata?.name).toBe('Complex YAML');
       expect(metadata?._dollhouseMCPTest).toBe(true);
@@ -196,7 +196,7 @@ description: This file has no content after frontmatter
       await fs.writeFile(testFile, content);
 
       const metadata = await (provider as any).readMetadataOnly(testFile);
-      const isTest = await (provider as any).isDollhouseMCPTestElement(testFile);
+      const isTest = await (provider as any).isSensusSkillsLabTestElement(testFile);
 
       expect(metadata?.name).toBe('Only Frontmatter');
       expect(isTest).toBe(true);
@@ -215,7 +215,7 @@ description: This file has no content after frontmatter
         await fs.writeFile(filePath, testCase.content);
 
         const metadata = await (provider as any).readMetadataOnly(filePath);
-        const isTest = await (provider as any).isDollhouseMCPTestElement(filePath);
+        const isTest = await (provider as any).isSensusSkillsLabTestElement(filePath);
 
         expect(metadata).toBeNull();
         expect(isTest).toBe(false);
@@ -249,7 +249,7 @@ version: 1.0.0
         await fs.writeFile(testFile, content);
 
         const metadata = await (provider as any).readMetadataOnly(testFile);
-        const isTest = await (provider as any).isDollhouseMCPTestElement(testFile);
+        const isTest = await (provider as any).isSensusSkillsLabTestElement(testFile);
 
         if (size <= 4096) {
           // Should work for sizes within buffer limit
@@ -278,7 +278,7 @@ another_long_field: "${longLine}"
       await fs.writeFile(testFile, content);
 
       const metadata = await (provider as any).readMetadataOnly(testFile);
-      const isTest = await (provider as any).isDollhouseMCPTestElement(testFile);
+      const isTest = await (provider as any).isSensusSkillsLabTestElement(testFile);
 
       expect(metadata?.name).toBe('Long Lines Test');
       expect(metadata?.very_long_field).toBe(longLine);
@@ -300,7 +300,7 @@ another_long_field: "${longLine}"
       await fs.writeFile(testFile, frontmatter);
 
       const metadata = await (provider as any).readMetadataOnly(testFile);
-      const isTest = await (provider as any).isDollhouseMCPTestElement(testFile);
+      const isTest = await (provider as any).isSensusSkillsLabTestElement(testFile);
 
       if (metadata) {
         expect(metadata.name).toBe('Many Fields Test');
@@ -327,7 +327,7 @@ another_long_field: "${longLine}"
 
       // Should handle corruption gracefully
       const metadata = await (provider as any).readMetadataOnly(testFile);
-      const isTest = await (provider as any).isDollhouseMCPTestElement(testFile);
+      const isTest = await (provider as any).isSensusSkillsLabTestElement(testFile);
 
       // Should either work or fail gracefully
       expect(typeof isTest).toBe('boolean');
@@ -367,7 +367,7 @@ _dollhouseMCPTest: false
 
       // Should complete without errors
       const metadata = await metadataPromise;
-      const isTest = await (provider as any).isDollhouseMCPTestElement(testFile);
+      const isTest = await (provider as any).isSensusSkillsLabTestElement(testFile);
 
       // Results may vary depending on timing, but should not crash
       expect(typeof isTest).toBe('boolean');
@@ -402,7 +402,7 @@ _dollhouseMCPTest: true
 
       // Should handle deletion gracefully
       const metadata = await metadataPromise;
-      const isTest = await (provider as any).isDollhouseMCPTestElement(testFile);
+      const isTest = await (provider as any).isSensusSkillsLabTestElement(testFile);
 
       // File descriptor should be handled properly
       expect(typeof isTest).toBe('boolean');
@@ -415,7 +415,7 @@ _dollhouseMCPTest: true
 
       // Test non-existent file
       const metadata1 = await (provider as any).readMetadataOnly(nonExistentFile);
-      const isTest1 = await (provider as any).isDollhouseMCPTestElement(nonExistentFile);
+      const isTest1 = await (provider as any).isSensusSkillsLabTestElement(nonExistentFile);
 
       expect(metadata1).toBeNull();
       expect(isTest1).toBe(false);
@@ -423,7 +423,7 @@ _dollhouseMCPTest: true
       // Test invalid path (null bytes)
       try {
         const metadata2 = await (provider as any).readMetadataOnly(invalidPath);
-        const isTest2 = await (provider as any).isDollhouseMCPTestElement(invalidPath);
+        const isTest2 = await (provider as any).isSensusSkillsLabTestElement(invalidPath);
 
         expect(metadata2).toBeNull();
         expect(isTest2).toBe(false);
@@ -490,7 +490,7 @@ _dollhouseMCPTest: true
         await fs.writeFile(filePath, test.content, 'utf8');
 
         const metadata = await (provider as any).readMetadataOnly(filePath);
-        const isTest = await (provider as any).isDollhouseMCPTestElement(filePath);
+        const isTest = await (provider as any).isSensusSkillsLabTestElement(filePath);
 
         if (test.name === 'zero-width.md') {
           // Zero-width characters are blocked by security validator - this is expected behavior
@@ -519,7 +519,7 @@ _dollhouseMCPTest: true
 
       // Should handle malformed UTF-8 gracefully
       const metadata = await (provider as any).readMetadataOnly(testFile);
-      const isTest = await (provider as any).isDollhouseMCPTestElement(testFile);
+      const isTest = await (provider as any).isSensusSkillsLabTestElement(testFile);
 
       // May work with replacement characters or fail gracefully
       expect(typeof isTest).toBe('boolean');
@@ -556,8 +556,8 @@ _dollhouseMCPTest: true
       const metadata1 = await (provider as any).readMetadataOnly(testFile1);
       const metadata2 = await (provider as any).readMetadataOnly(testFile2);
       
-      const isTest1 = await (provider as any).isDollhouseMCPTestElement(testFile1);
-      const isTest2 = await (provider as any).isDollhouseMCPTestElement(testFile2);
+      const isTest1 = await (provider as any).isSensusSkillsLabTestElement(testFile1);
+      const isTest2 = await (provider as any).isSensusSkillsLabTestElement(testFile2);
 
       expect(metadata1?.name).toContain('é');
       // Fix: normalize Unicode for comparison since char2 is decomposed form (e + combining acute)
@@ -598,7 +598,7 @@ _dollhouseMCPTest: true
       for (const filePath of files) {
         try {
           const metadata = await (provider as any).readMetadataOnly(filePath);
-          const isTest = await (provider as any).isDollhouseMCPTestElement(filePath);
+          const isTest = await (provider as any).isSensusSkillsLabTestElement(filePath);
           results.push({ file: path.basename(filePath), metadata, isTest, error: null });
         } catch (error) {
           results.push({ file: path.basename(filePath), metadata: null, isTest: false, error: String(error) });
@@ -647,7 +647,7 @@ _dollhouseMCPTest: true
       const iterations = 100;
       for (let i = 0; i < iterations; i++) {
         const metadata = await (provider as any).readMetadataOnly(testFile);
-        const isTest = await (provider as any).isDollhouseMCPTestElement(testFile);
+        const isTest = await (provider as any).isSensusSkillsLabTestElement(testFile);
         
         expect(metadata?.name).toBe('Memory Pressure Test');
         expect(isTest).toBe(true);
@@ -689,7 +689,7 @@ _dollhouseMCPTest: true
       await fs.writeFile(testFile, content);
 
       const metadata = await (provider as any).readMetadataOnly(testFile);
-      const isTest = await (provider as any).isDollhouseMCPTestElement(testFile);
+      const isTest = await (provider as any).isSensusSkillsLabTestElement(testFile);
 
       expect(metadata?.name).toBe('Unicode Nested Test');
       expect(isTest).toBe(true);
@@ -716,7 +716,7 @@ _dollhouseMCPTest: true
       await fs.writeFile(testFile, content);
 
       const metadata = await (provider as any).readMetadataOnly(testFile);
-      const isTest = await (provider as any).isDollhouseMCPTestElement(testFile);
+      const isTest = await (provider as any).isSensusSkillsLabTestElement(testFile);
 
       expect(metadata?.name).toBe('Long Path Test');
       expect(isTest).toBe(true);
@@ -734,7 +734,7 @@ _dollhouseMCPTest: true
         await fs.writeFile(filePath, variation.content);
 
         const metadata = await (provider as any).readMetadataOnly(filePath);
-        const isTest = await (provider as any).isDollhouseMCPTestElement(filePath);
+        const isTest = await (provider as any).isSensusSkillsLabTestElement(filePath);
 
         expect(metadata?.name).toBeDefined();
         expect(isTest).toBe(true);

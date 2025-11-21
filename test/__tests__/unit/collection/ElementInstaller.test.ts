@@ -39,7 +39,7 @@ describe('ElementInstaller - Source Priority Support (Issue #1447)', () => {
     // Create test portfolio directory
     const tempDir = os.tmpdir();
     testPortfolioDir = path.join(tempDir, `test-portfolio-${Date.now()}`);
-    process.env.DOLLHOUSE_PORTFOLIO_DIR = testPortfolioDir;
+    process.env.SENSUS_PORTFOLIO_DIR = testPortfolioDir;
 
     // Create portfolio directories with proper structure
     const portfolioRoot = testPortfolioDir;

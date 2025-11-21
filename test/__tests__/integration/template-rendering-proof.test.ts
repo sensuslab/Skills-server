@@ -20,7 +20,7 @@ describe('Template Rendering - PROOF OF FIX', () => {
   beforeEach(async () => {
     // Create temporary directory for test templates
     tempDir = await fs.mkdtemp(path.join(os.tmpdir(), 'template-test-'));
-    process.env.DOLLHOUSE_PORTFOLIO_DIR = tempDir;
+    process.env.SENSUS_PORTFOLIO_DIR = tempDir;
     
     // Create templates directory
     const templatesDir = path.join(tempDir, 'templates');

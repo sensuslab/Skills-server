@@ -332,8 +332,8 @@ jobs:
             --tmpfs /app/tmp:noexec,nosuid,mode=1777 \
             --memory 512m \
             --cpus 0.5 \
-            --env DOLLHOUSE_PORTFOLIO_DIR=/app/tmp/portfolio \
-            --env DOLLHOUSE_CACHE_DIR=/app/tmp/cache \
+            --env SENSUS_PORTFOLIO_DIR=/app/tmp/portfolio \
+            --env SENSUS_CACHE_DIR=/app/tmp/cache \
             dollhousemcp:latest-${PLATFORM_TAG}"
           
           echo "\nDocker Command: $DOCKER_CMD"
@@ -515,8 +515,8 @@ jobs:
             --tmpfs /app/tmp:noexec,nosuid,mode=1777 \
             --memory 512m \
             --cpus 0.5 \
-            --env DOLLHOUSE_PORTFOLIO_DIR=/app/tmp/portfolio \
-            --env DOLLHOUSE_CACHE_DIR=/app/tmp/cache \
+            --env SENSUS_PORTFOLIO_DIR=/app/tmp/portfolio \
+            --env SENSUS_CACHE_DIR=/app/tmp/cache \
             dollhousemcp:latest-${PLATFORM_TAG} 2>&1" || true)
           
           tools_exit_code=$?

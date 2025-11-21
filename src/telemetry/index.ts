@@ -1,7 +1,7 @@
 /**
  * Telemetry Module
  *
- * Privacy-first operational analytics for DollhouseMCP
+ * Privacy-first operational analytics for SensusSkillsLab
  *
  * Exports:
  * - Type definitions for telemetry events and configuration
